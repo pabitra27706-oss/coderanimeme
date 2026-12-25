@@ -19,6 +19,11 @@
       "featured": false
     },
     {
+      "id": "video-003",
+      "file": "assets/data/videos/video-003.json",
+      "featured": true
+    },
+    {
       "id": "video-001",
       "file": "assets/data/videos/video-001.json",
       "featured": true

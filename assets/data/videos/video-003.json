@@ -1,0 +1,25 @@
+{
+  "id": "video-003",
+  "title": "Welcome to CoderAnimeMe 🚀 | CSS Animated Page in Seconds",
+  "description": "A beginner-friendly welcome video: watch a few lines of CSS bring a glowing, floating hero card to life — no video-editing skills required.",
+  "longDescription": "Your very first CoderAnimeMe video. I show how a small CSS file with keyframe animations creates a floating, glowing gradient card using our brand pink and cyan. The animation is produced with CodeType Studio, so you can make coding videos without any video-editing experience. Subscribe for Python projects, web experiments, and the tools I build along the way.",
+  "category": "intro",
+  "tags": ["css", "animation", "welcome", "webdev", "creative-coding", "beginner"],
+  "thumbnail": "assets/images/videos/video-003/thumbnail-clean.jpg",
+  "youtubeUrl": "",
+  "youtubeId": null,
+  "datePublished": "2026-12-25",
+  "duration": "00:28",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/Code-writer",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "welcome.css",
+      "path": "assets/code/video/video-003/welcome.css",
+      "language": "css"
+    }
+  ]
+}
