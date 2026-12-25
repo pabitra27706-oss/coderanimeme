@@ -1,0 +1,30 @@
+{
+  "id": "video-003",
+  "title": "Welcome to CoderAnimeMe 🚀 | CSS Animated Page in Seconds",
+  "description": "Welcome to CoderAnimeMe! Watch a few lines of CSS bring a glowing, floating card to life—no video-editing skills required.",
+  "longDescription": "Welcome to CoderAnimeMe! In this first video, I show how a few lines of CSS can bring a glowing, floating hero card to life. No video-editing skills required—just code doing the work. Learn about CSS keyframe animations and how to create coding videos with CodeType Studio. CodeType Studio: https://pabitra27706-oss.github.io/Code-writer/ Code repository: https://github.com/pabitra27706-oss/coderanimeme Subscribe for Python projects, web experiments, and the tools I build along the way.",
+  "category": "intro",
+  "tags": ["coderanimeme", "css", "css animation", "css tutorial", "animation", "welcome", "web development", "webdev", "creative coding", "coding for beginners", "beginner"],
+  "thumbnail": "assets/images/videos/video-003/thumbnail-final.jpg",
+  "youtubeUrl": "https://www.youtube.com/shorts/XqP2HrRU2WQ",
+  "youtubeId": "XqP2HrRU2WQ",
+  "datePublished": "2026-12-25",
+  "duration": "00:28",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/Code-writer",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "welcome.css",
+      "path": "assets/code/video/video-003/welcome.css",
+      "language": "css"
+    },
+    {
+      "name": "welcome.html",
+      "path": "assets/code/video/video-003/welcome.html",
+      "language": "html"
+    }
+  ]
+}
