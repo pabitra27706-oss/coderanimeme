@@ -20,6 +20,11 @@
       "name": "welcome.css",
       "path": "assets/code/video/video-003/welcome.css",
       "language": "css"
+    },
+    {
+      "name": "welcome.html",
+      "path": "assets/code/video/video-003/welcome.html",
+      "language": "html"
     }
   ]
 }
