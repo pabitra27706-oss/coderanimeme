@@ -37,7 +37,7 @@ IDEA ──▶ 0 Brief ──▶ 1 Script+Code ──▶ 🚦 GATE 1 ──▶ 2
 ## Phase 2 — Drive pack · *Arena*
 
 - Arena creates/reuses the folder `CoderAnimeMe - Video-XXX - ShortName`
-  (existing: Video-003 ✅ published, Video-004 & Video-005 pre-created) with:
+  (existing: Video-003 ✅ published, Video-004 Lotus ✅ published 26 Dec 2026 — long-form + Short, Video-005 pre-created) with:
   `01_code/` (source + runnable demo + CodeType share-link/settings),
   `02_recordings-from-you/` (empty — your drop zone), `03_exports/`,
   `04_upload-package/` (title, description, tags, script, pinned comment).

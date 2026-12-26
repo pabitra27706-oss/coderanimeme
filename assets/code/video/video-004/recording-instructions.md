@@ -1,5 +1,7 @@
 # 🎥 Record this — Video-004 Lotus (long-form) · ~10 minutes total
 
+> Status: ✅ completed — clips recorded, video published 26 Dec 2026 (https://youtu.be/vBZ3SB-QHrM). Kept as the reusable record of exactly what was recorded.
+
 Download everything from the Drive folder `01_code/` first.
 Then make these clips and upload them to `02_recordings-from-you/`:
 

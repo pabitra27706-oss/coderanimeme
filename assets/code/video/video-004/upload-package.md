@@ -44,7 +44,7 @@ Which flower should I code next — a sunflower 🌻 or a rose 🌹? The full lo
 - File: `Video-004_Lotus_longform_1080p.mp4` (Drive `03_exports/`, 3:37, 1920×1080)
 - Voiceover is AI-generated (channel voice picked at Gate 2) — tick YouTube's altered/AI content disclosure honestly if asked.
 - Code link above uses this working branch; switch `arena/af90f38f-coderanimeme` → `main` in the URL after the branch merges.
-- After publishing, send Arena the YouTube URL → site JSON + index updated (Phase 7).
+- ✅ Published 26 Dec 2026: https://youtu.be/vBZ3SB-QHrM — Phase 7 site updated same day.
 
 ---
 

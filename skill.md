@@ -45,10 +45,18 @@ Drive+Git rules: [`06-drive-and-git.md`](docs/youtube-workflow/06-drive-and-git.
 Checklist: [`checklist.md`](docs/youtube-workflow/checklist.md) ·
 Scaffold: `python3 tools/video/new-video.py <n> "<Title>"`
 
+## Lessons from Video-004 (first full long + Short run, 26 Dec 2026)
+
+- **Creator cannot preview MP4s in the Arena viewer** — always send the Google Drive file-preview link for Gate 2/3 decisions.
+- **Shorts get their own clean folder** (`short/` locally, separate Drive folder): comment-free code file + a Shorts-only `GUIDE.md`, nothing unnecessary.
+- **Narration sentence order must match the typing clip's code order** (file order), not topic order.
+- **Looping Shorts:** last frame = first frame (same still) for a seamless loop; publish the long video first, then set it as the Short's related video + link it in the description.
+- Record every gate approval and both published URLs in `edit-notes.md` the same day; Phase 7 (site JSON) closes the loop.
+
 ## Tools & links
 
 - CodeType Studio (verified fixed & live, 26 Dec 2026 — evidence in `02-code-writer-verified.md`):
   https://pabitra27706-oss.github.io/Code-writer/ · repo https://github.com/pabitra27706-oss/Code-writer
 - Channel palette: pink `#ff4d6d` → cyan `#00c2ff` · tagline: *Code. Create. Grow.*
-- Reference video (done correctly): Video-003, YouTube Shorts `XqP2HrRU2WQ`
-- Next folders already in Drive: Video-004 (topic TBD), Video-005 "Recursive Geometry" (confirm at Gate 1)
+- Reference videos (done correctly): Video-003, YouTube Shorts `XqP2HrRU2WQ` · Video-004 Lotus — first full long-form + Short run, published 26 Dec 2026 (long `vBZ3SB-QHrM`, Short `raetueC1Tgc`)
+- Next folder already in Drive: Video-005 "Recursive Geometry" (confirm at Gate 1)

@@ -1,7 +1,6 @@
 # Video-004 Short — plan (vertical atomised cut, after long-form)
 
-Status: creator chose **record_compact** (26 Dec 2026) — Arena awaits `03-typing-short.mp4`.
-Long-form Gate 3 is deferred until creator previews the long draft in Drive.
+Status: ✅ **COMPLETED — published 26 Dec 2026** (https://youtube.com/shorts/raetueC1Tgc). Creator recorded the compact typing clip; Arena edited, creator approved at Gate 2, creator published. Clean Shorts-only pack now lives in `short/` (`lotus-short.py` + `GUIDE.md`) and its own Drive folder `CoderAnimeMe - Video-004S - Lotus Short`. Long-form Gate 3 was approved by the creator after previewing in Drive.
 
 ## Format
 YouTube Shorts · 9:16 · 1080×1920 · target **35–45 s** · loop ending (final lotus → back to hook frame)

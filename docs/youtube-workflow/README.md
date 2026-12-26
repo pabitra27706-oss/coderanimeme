@@ -41,9 +41,9 @@
 
 ## Start the next video (one sentence is enough)
 
-Say e.g. *"Make Video-004: a Python turtle star that draws itself"* and Arena
+Say e.g. *"Make Video-005: Recursive Geometry"* and Arena
 runs Phase 0–2 (brief + script + Drive folder) and stops at Gate 1.
 
-Ready-made folders already exist in Drive: `CoderAnimeMe - Video-004` and
-`CoderAnimeMe - Video-005 - Recursive Geometry` (both empty on 26 Dec 2026 —
-see WORKLOG). Video-005's slug only promises a topic; confirm it at Gate 1 before recording.
+Video-004 (Lotus) is complete and published (long + Short, 26 Dec 2026).
+A ready-made folder still exists in Drive: `CoderAnimeMe - Video-005 - Recursive Geometry`
+(empty — see WORKLOG). Its slug only promises a topic; confirm it at Gate 1 before recording.

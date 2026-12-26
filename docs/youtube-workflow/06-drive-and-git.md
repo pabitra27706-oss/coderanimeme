@@ -17,7 +17,8 @@ CoderAnimeMe - Video-004 - <slug>/
 | Folder | State |
 |---|---|
 | `CoderAnimeMe - Video-003` | ✅ Published (Shorts `XqP2HrRU2WQ`); contains recordings, typing MP4, voiceover MP4, thumbnail, upload-package |
-| `CoderAnimeMe - Video-004` | Pre-created, **empty** — slug/topic to be decided at Gate 1 |
+| `CoderAnimeMe - Video-004 - Lotus Flower with Python Turtle` | ✅ Published 26 Dec 2026 (long `vBZ3SB-QHrM` + Short `raetueC1Tgc`); code, recordings, exports and upload package inside |
+| `CoderAnimeMe - Video-004S - Lotus Short` | ✅ Published Short's own folder: clean comment-free code + Shorts-only guide in `01_code/`, creator's typing clip in `02_recordings-from-you/`, finished Short in `03_exports/` |
 | `CoderAnimeMe - Video-005 - Recursive Geometry` | Pre-created, **empty** — confirm the topic really is recursive geometry at Gate 1, otherwise rename before recording |
 
 Rules: large recordings live **only** in Drive. Share code files with direct

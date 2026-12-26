@@ -1,5 +1,7 @@
 # 📱 Shorts Guide — Lotus (Video-004S)
 
+> Status: ✅ completed — Short recorded, edited, approved and published 26 Dec 2026 (https://youtube.com/shorts/raetueC1Tgc).
+
 One Short. One file to record. Nothing else needed.
 
 ## You record (5 minutes)

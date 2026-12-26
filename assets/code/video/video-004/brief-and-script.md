@@ -1,6 +1,6 @@
 # Video-004 — Lotus with Python Turtle 🪷 (LONG-FORM · Gate 1 approved)
 
-Status: **Gate 2 draft built 26 Dec 2026** (3:37 long-form, see `edit-notes.md`) — awaiting creator approval + thumbnail pick. Next: Gate 3 final approval → publish → site JSON (Phase 7).
+Status: ✅ **COMPLETED — published 26 Dec 2026.** Long: https://youtu.be/vBZ3SB-QHrM (3:37) · Short: https://youtube.com/shorts/raetueC1Tgc (0:42) · Phase 7 site entries done (`video-004.json`, `video-004s.json`). Full record in `edit-notes.md`.
 
 ## Brief
 - **Working title:** Lotus Flower with Python Turtle 🪷 | Full Beginner Tutorial
