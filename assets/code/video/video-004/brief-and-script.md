@@ -1,6 +1,6 @@
 # Video-004 — Lotus with Python Turtle 🪷 (LONG-FORM · Gate 1 approved)
 
-Status: **Gate 1 approved by creator as LONG-FORM** (26 Dec 2026). Next: Drive pack → creator records → Arena edits (Gate 2) → final approval (Gate 3) → publish.
+Status: **Gate 2 draft built 26 Dec 2026** (3:37 long-form, see `edit-notes.md`) — awaiting creator approval + thumbnail pick. Next: Gate 3 final approval → publish → site JSON (Phase 7).
 
 ## Brief
 - **Working title:** Lotus Flower with Python Turtle 🪷 | Full Beginner Tutorial

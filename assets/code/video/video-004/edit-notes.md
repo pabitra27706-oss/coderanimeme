@@ -1,0 +1,34 @@
+# Video-004 — Edit notes (Gate 2 draft, 26 Dec 2026)
+
+**Long-form draft built:** `final-1080p.mp4` · 1920×1080 · 30 fps · **3:37** · voice loudness −14 LUFS ·
+Status: **awaiting creator approval + thumbnail pick (Gate 2)** — not yet published, no site JSON yet.
+
+## Actual timeline / YouTube chapters
+| Time | Chapter (burned-in label) |
+|---|---|
+| 00:00 | The finished lotus (hook) |
+| 00:25 | 1 - Imports, origin and rotate |
+| 00:54 | 2 - One petal from a sine curve |
+| 01:26 | 3 - Draw the petal: curl and vein |
+| 01:52 | 4 - Ellipses, sparkles and curved stem |
+| 02:16 | 5 - Setup, ripples and leaves |
+| 02:39 | 6 - Three layers of petals |
+| 03:05 | Run it + make it yours (payoff, variations, recap) |
+
+## Sources & build
+- Typing: `Lotas_1080p_landscape-16-9.mp4` (creator's 16:9 CodeType export, 2:03) — segments stretched/frozen to narration; faint keyboard audio stripped.
+- Output: creator's Pydroid screen recording (0:03.5) — shown at the payoff (cropped, phone bars removed).
+- Hook/payoff stills: `lotus-preview.png` (real render of the code's drawing calls) on channel navy, slow zoom.
+- Voice: channel voice `voice-00` (creator-picked at Gate 2 audition), 8 chunks reordered to typing order
+  (helpers first, `main()` setup later — matching the actual clip).
+- Chapters: paste the table above into the YouTube description at publish (Gate 3 package).
+
+## Final voiceover script (as generated)
+1. This lotus was drawn entirely by Python code. No images, no drawing app, just Turtle, one sine curve, and fifteen rotations of the same petal. In this tutorial I will build it with you, layer by layer. First, one petal. Then, the rotation that fans it out. Then three layers of pink, a curved stem, leaves, and ripples on dark water.
+2. Every flower here starts from a single point, the origin, right in the middle of the window. The imports give us maths and Turtle. Then comes the most important little function in the whole program: rotate. It takes any point and any angle in degrees, and returns that point turned clockwise around the centre. Zero degrees points straight up. Fifty eight degrees leans a petal far out to the side.
+3. Now the heart of the flower, one petal. As s moves from zero to one, we climb from base to tip. Sideways, the half width is our width times the sine of pi times s, raised to the power 1.15. Sine starts at zero, peaks in the middle, and returns to zero at the tip. That is exactly a pointed petal: narrow at the base, full in the middle, pointed at the end. We walk up the left edge, then back down the right.
+4. Draw petal puts it all together. It rotates every outline point, fills the shape with pink, and strokes it with a darker vein colour. Two details make it feel alive. The bend value pushes each tip gently outward, more for the outer petals, so the flower opens instead of standing stiff. And the vein draws one fine line from the base toward the tip, the centre crease of a real petal.
+5. Ellipses are closed curves, cousins of the petal. We use them for sparkles, water ripples, and the little cup at the base. The stem is different: a quadratic Bezier curve through three points. Twenty small steps along that curve, and Turtle draws a smooth green stem from the flower down to the water.
+6. Now the main function sets the stage: a tall window, deep navy background, and colours in 255 mode, so hex codes like our channel pink just work. Sixteen deterministic sparkles appear first. Then two cyan ellipses become ripples, and the leaves are simply petals rotated sideways at the waterline, in green.
+7. Now the bloom itself. Three layers, drawn back to front. Seven tall petals in deep pink at the back. Five softer petals in the middle. Three pale petals in front. One petal function, called fifteen times, with three sizes and a pink gradient. That is the whole secret of most generative flowers. Finally, a dark pink cup hides every petal base.
+8. Run the file, and the layers bloom in order, back to front. Now make it yours. Change the angles for a tighter bud. Swap the pinks for white and gold. Or add a fourth layer. Every experiment is a one line change. So remember: sine makes the petal, rotation makes the fan, layers make the flower. The full code is linked below. Copy it, run it, and make your own lotus. Code. Create. Grow.
