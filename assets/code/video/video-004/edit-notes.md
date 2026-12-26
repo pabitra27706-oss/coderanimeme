@@ -1,7 +1,7 @@
 # Video-004 — Edit notes (Gate 2 draft, 26 Dec 2026)
 
 **Long-form draft built:** `final-1080p.mp4` · 1920×1080 · 30 fps · **3:37** · voice loudness −14 LUFS ·
-Status: **awaiting creator approval + thumbnail pick (Gate 2)** — not yet published, no site JSON yet.
+Status: **Gate 2 complete** — draft approved visually, thumbnail picked (option 1, `thumbnail-final.jpg`). Awaiting Gate 3 final approval to publish — no site JSON yet.
 
 ## Actual timeline / YouTube chapters
 | Time | Chapter (burned-in label) |

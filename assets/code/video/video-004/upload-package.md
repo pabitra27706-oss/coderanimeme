@@ -1,0 +1,47 @@
+# Video-004 — YouTube Upload Package (Gate 3 draft)
+
+## Title
+Lotus Flower with Python Turtle 🪷 | Full Beginner Tutorial
+
+## Thumbnail
+`assets/images/videos/video-004/thumbnail-final.jpg` (1280×720, Gate 2 pick — option 1)
+Backup: `thumbnail-clean.jpg` (text-free lotus on navy)
+
+## Description (paste into YouTube Studio)
+Draw a layered pink lotus in Python Turtle — no images, just one sine-curve petal rotated fifteen times. 🪷
+
+In this tutorial you'll learn:
+- Turn a sine curve into a pointed petal
+- Rotate any point around a centre with simple maths
+- Curl petal tips outward and add a centre vein
+- Stack three petal layers from deep pink to pale
+- Draw a curved Bézier stem, leaves and water ripples
+
+⏱ CHAPTERS
+00:00 The finished lotus
+00:25 Imports, origin & rotate
+00:54 One petal from a sine curve
+01:26 Draw the petal: curl & vein
+01:52 Ellipses & the curved stem
+02:16 Setup, ripples & leaves
+02:39 Three layers of petals
+03:05 Run it + make it yours
+
+Get the full code: https://github.com/pabitra27706-oss/coderanimeme/blob/arena/af90f38f-coderanimeme/assets/code/video/video-004/lotus.py
+Typing animations by CodeType Studio: https://pabitra27706-oss.github.io/Code-writer/
+
+New code-art every week — subscribe and code with me. Code. Create. Grow. 🚀
+
+#Python #TurtleGraphics #CreativeCoding #CoderAnimeMe #BeginnerFriendly
+
+## Tags
+python turtle, lotus flower python, python turtle graphics, python tutorial for beginners, creative coding, generative art, code art, draw with python, coderanimeme
+
+## Pinned comment (post after publishing)
+Which flower should I code next — a sunflower 🌻 or a rose 🌹? The full lotus code is linked above — try swapping the pinks for white and gold!
+
+## Uploader notes (do not paste)
+- File: `Video-004_Lotus_longform_1080p.mp4` (Drive `03_exports/`, 3:37, 1920×1080)
+- Voiceover is AI-generated (channel voice picked at Gate 2) — tick YouTube's altered/AI content disclosure honestly if asked.
+- Code link above uses this working branch; switch `arena/af90f38f-coderanimeme` → `main` in the URL after the branch merges.
+- After publishing, send Arena the YouTube URL → site JSON + index updated (Phase 7), then we cut the Short.
