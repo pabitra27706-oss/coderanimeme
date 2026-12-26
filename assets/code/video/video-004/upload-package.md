@@ -53,8 +53,21 @@ Which flower should I code next — a sunflower 🌻 or a rose 🌹? The full lo
 ## Title (paste — becomes the Short's caption)
 Watch a few lines of Python bloom into a lotus 🪷 Full tutorial linked!
 
-## Description / hashtags (paste)
-#Python #TurtleGraphics #CreativeCoding #CoderAnimeMe #Shorts
+## Description (paste — replace the bracketed link with the long video's YouTube URL after publishing it)
+Watch a few lines of Python bloom into a lotus 🪷
+
+One sine curve becomes a petal. Rotate it, and fifteen petals fan out in three pink layers — deep pink at the back, soft pink in the middle, pale pink in front — with a curved stem, two leaves and ripples on dark water.
+
+👉 For the FULL step-by-step tutorial, see the full video: [paste your long video YouTube link here]
+
+💻 Get the code:
+Full tutorial code (with explanation): https://github.com/pabitra27706-oss/coderanimeme/blob/arena/af90f38f-coderanimeme/assets/code/video/video-004/lotus.py
+Clean Short code (no comments): https://github.com/pabitra27706-oss/coderanimeme/blob/arena/af90f38f-coderanimeme/assets/code/video/video-004/short/lotus-short.py
+Typing animation by CodeType Studio: https://pabitra27706-oss.github.io/Code-writer/
+
+New code-art every week — subscribe and code with me. Code. Create. Grow. 🚀
+
+#Python #TurtleGraphics #CreativeCoding #CoderAnimeMe #Shorts #BeginnerFriendly
 
 ## Tags
 python turtle, lotus flower, python shorts, creative coding, code art, coderanimeme
