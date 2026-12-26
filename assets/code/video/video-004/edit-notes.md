@@ -39,3 +39,5 @@ Short: clean folder `short/` (`lotus-short.py` — no comments, nothing unnecess
 - Timeline (42.3s): 00:00 hook still "PURE PYTHON LOTUS" (3.2s) · 00:03 typing (34.8s @1.04x) · 00:38 payoff = same hook still (4.2s) — last frame = first frame, seamless loop.
 - Voice: `voice-00`, 40.4s, sentences reordered to clip order (stem/leaves before colour layers, matching file order); burned phrase captions word-weighted to voice; loudness ~-15 LUFS measured.
 - File: `videos-work/video-004/short-final-1080p.mp4` (5.67MB) → Drive Short folder `03_exports/` as `Video-004S_Lotus_short_1080p.mp4` (`1ew6GkFQIast61XzgOdnTN1rnYohF7bx2`). Creator approved the draft (26 Dec 2026) and uploads it themselves with the GUIDE caption/hashtags; send the Shorts URL back for the Phase 7 site update (together with the long-video URL).
+- **Published 2026-12-26:** long https://youtu.be/vBZ3SB-QHrM · Short https://youtube.com/shorts/raetueC1Tgc
+- **Phase 7 done:** `assets/data/videos/video-004.json` + `video-004s.json` registered (featured, newest first) in `assets/data/index.json`; Short thumbnail `thumbnail-short.jpg` added.

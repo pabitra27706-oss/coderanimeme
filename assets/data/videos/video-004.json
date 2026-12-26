@@ -1,0 +1,26 @@
+{
+  "id": "video-004",
+  "title": "Lotus Flower with Python Turtle 🪷 | Full Beginner Tutorial",
+  "description": "Draw a layered pink lotus in Python Turtle — no images, just one sine-curve petal rotated fifteen times. Full beginner tutorial.",
+  "longDescription": "In this full tutorial, draw a layered pink lotus with Python Turtle — no images and no drawing app, just one sine-curve petal rotated fifteen times. Learn how to turn a sine curve into a pointed petal, rotate any point around a centre with simple maths, curl petal tips outward and add a centre vein, stack three petal layers from deep pink to pale, and draw a curved Bezier stem, leaves and water ripples. Chapters: 00:00 The finished lotus · 00:25 Imports, origin and rotate · 00:54 One petal from a sine curve · 01:26 Draw the petal: curl and vein · 01:52 Ellipses and the curved stem · 02:16 Setup, ripples and leaves · 02:39 Three layers of petals · 03:05 Run it and make it yours. Typing animations by CodeType Studio: https://pabitra27706-oss.github.io/Code-writer/ — watch the 42-second Short version (Video-004S) for the quick bloom, then code your own lotus. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": ["python turtle", "lotus flower python", "python turtle graphics", "python tutorial for beginners", "creative coding", "generative art", "code art", "draw with python", "coderanimeme"],
+  "thumbnail": "assets/images/videos/video-004/thumbnail-final.jpg",
+  "youtubeUrl": "https://www.youtube.com/watch?v=vBZ3SB-QHrM",
+  "youtubeId": "vBZ3SB-QHrM",
+  "datePublished": "2026-12-26",
+  "duration": "03:37",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "lotus.py",
+      "path": "assets/code/video/video-004/lotus.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-004/lotus.py"
+    }
+  ]
+}

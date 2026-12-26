@@ -14,6 +14,16 @@
   ],
   "videos": [
     {
+      "id": "video-004",
+      "file": "assets/data/videos/video-004.json",
+      "featured": true
+    },
+    {
+      "id": "video-004s",
+      "file": "assets/data/videos/video-004s.json",
+      "featured": true
+    },
+    {
       "id": "video-002",
       "file": "assets/data/videos/video-002.json",
       "featured": false
