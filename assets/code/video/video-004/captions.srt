@@ -1,0 +1,199 @@
+1
+00:00:00,000 --> 00:00:03,302
+This lotus was drawn entirely by Python code.
+
+2
+00:00:03,302 --> 00:00:10,320
+No images, no drawing app, just Turtle, one sine curve, and fifteen rotations of the same petal.
+
+3
+00:00:10,320 --> 00:00:15,273
+In this tutorial I will build it with you, layer by layer.
+
+4
+00:00:15,273 --> 00:00:16,511
+First, one petal.
+
+5
+00:00:16,511 --> 00:00:19,401
+Then, the rotation that fans it out.
+
+6
+00:00:19,401 --> 00:00:25,180
+Then three layers of pink, a curved stem, leaves, and ripples on dark water.
+
+7
+00:00:25,530 --> 00:00:32,366
+Every flower here starts from a single point, the origin, right in the middle of the window.
+
+8
+00:00:32,366 --> 00:00:35,181
+The imports give us maths and Turtle.
+
+9
+00:00:35,181 --> 00:00:40,007
+Then comes the most important little function in the whole program: rotate.
+
+10
+00:00:40,007 --> 00:00:47,246
+It takes any point and any angle in degrees, and returns that point turned clockwise around the centre.
+
+11
+00:00:47,246 --> 00:00:49,256
+Zero degrees points straight up.
+
+12
+00:00:49,256 --> 00:00:53,680
+Fifty eight degrees leans a petal far out to the side.
+
+13
+00:00:54,030 --> 00:00:57,089
+Now the heart of the flower, one petal.
+
+14
+00:00:57,089 --> 00:01:02,060
+As s moves from zero to one, we climb from base to tip.
+
+15
+00:01:02,060 --> 00:01:09,325
+Sideways, the half width is our width times the sine of pi times s, raised to the power 1.15.
+
+16
+00:01:09,325 --> 00:01:15,061
+Sine starts at zero, peaks in the middle, and returns to zero at the tip.
+
+17
+00:01:15,061 --> 00:01:21,944
+That is exactly a pointed petal: narrow at the base, full in the middle, pointed at the end.
+
+18
+00:01:21,944 --> 00:01:26,150
+We walk up the left edge, then back down the right.
+
+19
+00:01:26,500 --> 00:01:28,676
+Draw petal puts it all together.
+
+20
+00:01:28,676 --> 00:01:35,204
+It rotates every outline point, fills the shape with pink, and strokes it with a darker vein colour.
+
+21
+00:01:35,204 --> 00:01:37,380
+Two details make it feel alive.
+
+22
+00:01:37,380 --> 00:01:44,996
+The bend value pushes each tip gently outward, more for the outer petals, so the flower opens instead of standing stiff.
+
+23
+00:01:44,996 --> 00:01:52,250
+And the vein draws one fine line from the base toward the tip, the centre crease of a real petal.
+
+24
+00:01:52,600 --> 00:01:56,150
+Ellipses are closed curves, cousins of the petal.
+
+25
+00:01:56,150 --> 00:02:02,363
+We use them for sparkles, water ripples, and the little cup at the base.
+
+26
+00:02:02,363 --> 00:02:07,245
+The stem is different: a quadratic Bezier curve through three points.
+
+27
+00:02:07,245 --> 00:02:16,120
+Twenty small steps along that curve, and Turtle draws a smooth green stem from the flower down to the water.
+
+28
+00:02:16,470 --> 00:02:28,371
+Now the main function sets the stage: a tall window, deep navy background, and colours in 255 mode, so hex codes like our channel pink just work.
+
+29
+00:02:28,371 --> 00:02:30,575
+Sixteen deterministic sparkles appear first.
+
+30
+00:02:30,575 --> 00:02:38,950
+Then two cyan ellipses become ripples, and the leaves are simply petals rotated sideways at the waterline, in green.
+
+31
+00:02:39,300 --> 00:02:41,002
+Now the bloom itself.
+
+32
+00:02:41,002 --> 00:02:43,554
+Three layers, drawn back to front.
+
+33
+00:02:43,554 --> 00:02:47,383
+Seven tall petals in deep pink at the back.
+
+34
+00:02:47,383 --> 00:02:49,935
+Five softer petals in the middle.
+
+35
+00:02:49,935 --> 00:02:52,062
+Three pale petals in front.
+
+36
+00:02:52,062 --> 00:02:57,593
+One petal function, called fifteen times, with three sizes and a pink gradient.
+
+37
+00:02:57,593 --> 00:03:01,421
+That is the whole secret of most generative flowers.
+
+38
+00:03:01,421 --> 00:03:05,250
+Finally, a dark pink cup hides every petal base.
+
+39
+00:03:05,600 --> 00:03:10,700
+Run the file, and the layers bloom in order, back to front.
+
+40
+00:03:10,700 --> 00:03:12,400
+Now make it yours.
+
+41
+00:03:12,400 --> 00:03:15,375
+Change the angles for a tighter bud.
+
+42
+00:03:15,375 --> 00:03:18,350
+Swap the pinks for white and gold.
+
+43
+00:03:18,350 --> 00:03:20,475
+Or add a fourth layer.
+
+44
+00:03:20,475 --> 00:03:23,450
+Every experiment is a one line change.
+
+45
+00:03:23,450 --> 00:03:29,400
+So remember: sine makes the petal, rotation makes the fan, layers make the flower.
+
+46
+00:03:29,400 --> 00:03:31,950
+The full code is linked below.
+
+47
+00:03:31,950 --> 00:03:35,775
+Copy it, run it, and make your own lotus.
+
+48
+00:03:35,775 --> 00:03:36,200
+Code.
+
+49
+00:03:36,200 --> 00:03:36,625
+Create.
+
+50
+00:03:36,625 --> 00:03:37,050
+Grow.

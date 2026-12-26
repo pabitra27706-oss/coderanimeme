@@ -1,0 +1,26 @@
+{
+  "id": "video-004s",
+  "title": "Watch a few lines of Python bloom into a lotus 🪷 Full tutorial linked!",
+  "description": "Watch a few lines of Python bloom into a lotus. One sine curve becomes a petal, rotated fifteen times in three pink layers.",
+  "longDescription": "One sine curve becomes a petal. Rotate it, and fifteen petals fan out in three pink layers — deep pink at the back, soft pink in the middle, pale pink in front — with a curved stem, two leaves and ripples on dark water. For the full step-by-step tutorial, see the full video: https://www.youtube.com/watch?v=vBZ3SB-QHrM Typing animations by CodeType Studio: https://pabitra27706-oss.github.io/Code-writer/ Grab the clean Short code (no comments) below and make it bloom yourself. Code. Create. Grow.",
+  "category": "short",
+  "tags": ["python turtle", "lotus flower", "python shorts", "creative coding", "code art", "coderanimeme"],
+  "thumbnail": "assets/images/videos/video-004/thumbnail-short.jpg",
+  "youtubeUrl": "https://www.youtube.com/shorts/raetueC1Tgc",
+  "youtubeId": "raetueC1Tgc",
+  "datePublished": "2026-12-26",
+  "duration": "00:42",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "lotus-short.py",
+      "path": "assets/code/video/video-004/short/lotus-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-004/short/lotus-short.py"
+    }
+  ]
+}

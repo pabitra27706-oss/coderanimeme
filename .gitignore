@@ -1,0 +1,8 @@
+# Raw video recordings & render intermediates — keep these in Google Drive, never in Git
+*.mp4
+*.mov
+*.webm
+*.mkv
+*_recordings*/
+videos-work/
+__pycache__/
