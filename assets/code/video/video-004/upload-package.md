@@ -44,4 +44,28 @@ Which flower should I code next — a sunflower 🌻 or a rose 🌹? The full lo
 - File: `Video-004_Lotus_longform_1080p.mp4` (Drive `03_exports/`, 3:37, 1920×1080)
 - Voiceover is AI-generated (channel voice picked at Gate 2) — tick YouTube's altered/AI content disclosure honestly if asked.
 - Code link above uses this working branch; switch `arena/af90f38f-coderanimeme` → `main` in the URL after the branch merges.
-- After publishing, send Arena the YouTube URL → site JSON + index updated (Phase 7), then we cut the Short.
+- After publishing, send Arena the YouTube URL → site JSON + index updated (Phase 7).
+
+---
+
+# Video-004S — Short Upload Package (Gate 2 approved)
+
+## Title (paste — becomes the Short's caption)
+Watch a few lines of Python bloom into a lotus 🪷 Full tutorial linked!
+
+## Description / hashtags (paste)
+#Python #TurtleGraphics #CreativeCoding #CoderAnimeMe #Shorts
+
+## Tags
+python turtle, lotus flower, python shorts, creative coding, code art, coderanimeme
+
+## Related video
+In YouTube Studio, set the **long Video-004** as this Short's related video, so viewers can jump straight to the full tutorial.
+
+## Pinned comment (post after publishing)
+Full tutorial + code on the long video 🪷 Which flower next — a sunflower 🌻 or a rose 🌹?
+
+## Uploader notes (do not paste)
+- File: `Video-004S_Lotus_short_1080p.mp4` (Drive Short folder `03_exports/`, 42s, 1080x1920) — captions already burned in, no thumbnail needed (first frame is the cover).
+- Same AI-voice disclosure as the long video.
+- After publishing, send Arena the Shorts URL → site updated (Phase 7).
