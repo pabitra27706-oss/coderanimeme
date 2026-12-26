@@ -1,0 +1,49 @@
+# 🎬 CoderAnimeMe — You & Arena Build Beautiful YouTube Videos Together
+
+> **One workflow, every video.** You record. Arena plans, codes, voices, edits,
+> thumbnails, and publishes the metadata. Nothing is uploaded to YouTube without
+> your approval at three gates.
+>
+> Created: **26 December 2026** · Branch: `arena/af90f38f-coderanimeme`
+
+## The team
+
+| Who | Does what |
+|---|---|
+| **You (creator)** | Approve/build the idea → run the demo on your device → record the screen + CodeType Studio → upload recordings to the video's Drive folder → upload final video to YouTube → paste back the YouTube link |
+| **Arena (assistant)** | Research + script → write the code/demo → CodeType settings → Drive folder + files → voiceover → merge/edit → frames + thumbnail (**you pick**) → title/description/tags → Git/site update |
+
+## Pick your path
+
+| File | Read it when |
+|---|---|
+| [03-step-by-step.md](03-step-by-step.md) | **Every video** — the 9-phase workflow with exactly who does each step |
+| [04-templates.md](04-templates.md) | Starting a video — brief, script, shot-list, thumbnail & upload-package templates (copy-paste) |
+| [05-presets-and-specs.md](05-presets-and-specs.md) | Recording/editing — CodeType Studio settings, sizes, ffmpeg commands, audio rules |
+| [06-drive-and-git.md](06-drive-and-git.md) | Organising files — Drive folder layout, naming, Git/site update rules, `.gitignore` |
+| [checklist.md](checklist.md) | Per-video tick-list (copy into the Drive folder) |
+| [01-research-2026.md](01-research-2026.md) | Why the workflow is shaped this way (2025–2026 YouTube research, with sources) |
+| [02-code-writer-verified.md](02-code-writer-verified.md) | Proof Code-writer / CodeType Studio is fixed & live (checked 26 Dec 2026) |
+| [WORKLOG-2026-12-26.md](WORKLOG-2026-12-26.md) | **Everything Arena did today**, in order — what was checked, written, and what is still yours to do |
+
+## The 3 approval gates (you stay in control)
+
+1. **Script approval** — Arena shows the hook (3–5 variants), script, and CodeType plan. *No voiceover is generated before you approve.*
+2. **Visual approval** — Arena shows thumbnail candidates + a short voice sample. *No final render before you pick.*
+3. **Final approval** — Arena shows the finished video file + upload package. *Only then do you upload to YouTube.*
+
+## Default format (matches your working Video-003)
+
+- **YouTube Shorts, 9:16, 1080×1920, 25–45 seconds** — result first, code typing, voiceover, loop ending.
+- Long-form (16:9) only when a topic is too deep for a Short; its best moments are then atomised back into Shorts (see research).
+- **Tools:** [CodeType Studio](https://pabitra27706-oss.github.io/Code-writer/) for typing ·
+  your screen recording for the real output · Arena voiceover + thumbnail · Drive to exchange · GitHub (this repo) for the website.
+
+## Start the next video (one sentence is enough)
+
+Say e.g. *"Make Video-004: a Python turtle star that draws itself"* and Arena
+runs Phase 0–2 (brief + script + Drive folder) and stops at Gate 1.
+
+Ready-made folders already exist in Drive: `CoderAnimeMe - Video-004` and
+`CoderAnimeMe - Video-005 - Recursive Geometry` (both empty on 26 Dec 2026 —
+see WORKLOG). Video-005's slug only promises a topic; confirm it at Gate 1 before recording.

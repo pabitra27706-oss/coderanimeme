@@ -1,47 +1,54 @@
-# CoderAnimeMe Video Production Skill
+# CoderAnimeMe Video Production Skill (agent entry point)
 
-## Purpose
+> **You + Arena build beautiful YouTube videos together.** Full human guide:
+> [`docs/youtube-workflow/README.md`](docs/youtube-workflow/README.md) — agent, start there, then follow this file.
+> Written/verified **26 Dec 2026**. Keep per-video artefacts in Drive + the site JSON, never as new workflow docs.
 
-This is the reusable workflow for **every CoderAnimeMe video**. Keep the workflow in this single `skill.md` file; do not create separate per-video workflow documents.
+## Roles
 
-## Roles and file exchange
+- **Arena (assistant):** research, brief, script (voice-clock timed), code + runnable demo,
+  CodeType settings, Drive folder/files, voiceover (audition once, reuse channel voice),
+  editing/assembly, frames + thumbnail candidates, title/description/tags/upload-package,
+  Git/site metadata. Commits **only to the current branch**.
+- **User (creator):** approves at 3 gates, runs the demo, records output + CodeType typing,
+  uploads recordings to Drive, plays & approves the final file, uploads to YouTube, sends the URL.
 
-- **Assistant:** plan the video, create a new Google Drive folder, save a copy of the code there, check and edit recordings, create the voiceover, add framing/effects, extract frames, create the thumbnail, prepare the video name and description, and update Git/metadata.
-- **User:** download the code from Drive, run the demo, make the screen recording and code-writing recording, upload those recordings back to the same Drive folder, and upload the finished video to YouTube.
-- Use the video’s Drive folder for recordings and file exchange. Keep large recorded videos out of Git unless they are specifically required.
-- Provide direct raw-file download links when sharing code files.
+## Non-negotiables
 
-## Standard workflow
+1. **Proof-first hook:** frame 1 = the finished result. Shorts hook ≤2 s; long-form payoff ≤15–35 s.
+2. **Script before recording**, sized to voice (≈130–150 wpm; 30 s ≈ 65–75 words).
+   CodeType speed = `code_chars ÷ typing_seconds` (see presets doc).
+3. **Real output only:** AI may style a thumbnail *background*; it must never fake the program's result.
+4. **3 approval gates:** ① script+code+title ② thumbnail + voice sample ③ final file. Never skip.
+5. **Honest rendering:** say when ffmpeg/tooling is missing (it was absent in the Arena
+   sandbox on 26 Dec 2026) — use `tools/video/inspect-and-build.sh` where ffmpeg exists;
+   never claim a render that didn't happen. Tick AI-voice disclosure on upload.
+6. **Large recordings stay in Drive** (`.gitignore` blocks mp4/mov/webm/mkv in Git).
+   Small voiceover mp3 + thumbnail jpg + code + JSON may be committed (Video-003 pattern).
 
-1. **Plan and decide.** Decide the video concept, title, source code, rendered output, aspect ratio, and thumbnail style.
-2. **Create the Drive folder — assistant.** Create a new Google Drive folder for the video with a clear name such as `CoderAnimeMe - Video-XXX`.
-3. **Save a code copy — assistant.** Upload a copy of the source code to that Drive folder. For a CSS-only demo, include a self-contained HTML file with inline CSS and the required HTML markup so the animation can run in a browser. Keep the source needed for CodeType Studio.
-4. **Download and record — user.** Download the code from Drive, run the HTML demo, and make the screen recording and code-writing/CodeType Studio recording.
-5. **Upload recordings — user.** Upload the screen recording, code-writing recording, and any other required assets back to the same Drive folder.
-6. **Inspect and merge — assistant.** Download and inspect the recordings. Check duration, resolution, audio, and key frames. Merge the typing and rendered-output clips, crop or frame them correctly, and keep the final video at the intended aspect ratio.
-7. **Create the voiceover — assistant.** Generate or adjust the AI voiceover to match the final video length. Keep it clear, natural, and synchronized with the visuals.
-8. **Edit and add voice/framing — assistant.** Add the voiceover to the merged video, apply the required framing or visual adjustments, and ensure the ending is not cut off.
-9. **Extract frames and create thumbnail — assistant.** Extract key-frame screenshots from the finished video and create the final thumbnail using the selected style.
-10. **Prepare video name and description — assistant.** Prepare the title, description, tags, and other metadata for approval.
-11. **Update Git and metadata — assistant.** Add the required source files and metadata, update the video JSON and index, and commit/push only to the current branch. Do not commit large recordings unless required.
-12. **Publish — user and assistant.** The user uploads the finished video to YouTube and provides the URL. The assistant updates the YouTube URL and final video metadata.
+## Standard workflow (9 phases — detail: `docs/youtube-workflow/03-step-by-step.md`)
 
-## Per-video checklist
+0. **Brief** — one-line promise, title options, format (Short 9:16 default). → templates §A
+1. **Script + code + CodeType plan** → 🚦 **Gate 1** (user approves)
+2. **Drive pack** — `CoderAnimeMe - Video-XXX - Slug/{01_code,02_recordings-from-you,03_exports,04_upload-package}`;
+   upload code + settings/share-link; send shot list (templates §C)
+3. **User records** — `01-output.mp4` (demo result) + `02-typing.mp4` (CodeType's own MP4 export, `R`/`Space`) → Drive
+4. **Arena edits** — inspect (ffprobe) → voiceover → hook/typing/payoff assembly, captions,
+   −14 LUFS → frames → 2 thumbnail candidates from the *real* result frame → 🚦 **Gate 2**
+5. **Final render + upload package** → 🚦 **Gate 3** (user plays the file)
+6. **User publishes** on YouTube, sends URL
+7. **Arena archives** — site JSON/index/code/thumbnail, validate JSON, commit+push (current branch)
+8. **Review at 7 days** — Shorts: viewed-vs-swiped + %viewed/loop; Long: CTR + retention. Log the lesson.
 
-- [ ] Video concept and title decided
-- [ ] New Drive folder created
-- [ ] Code copy uploaded to Drive
-- [ ] User downloaded code and made recordings
-- [ ] User uploaded recordings to Drive
-- [ ] Recordings inspected and merged
-- [ ] Voiceover matched to video length and added
-- [ ] Framing/visual edits completed
-- [ ] Frame screenshots extracted
-- [ ] Thumbnail created
-- [ ] Video name and description prepared
-- [ ] Git and metadata updated
-- [ ] YouTube upload completed and URL added
+Presets/specs/ffmpeg: [`05-presets-and-specs.md`](docs/youtube-workflow/05-presets-and-specs.md) ·
+Drive+Git rules: [`06-drive-and-git.md`](docs/youtube-workflow/06-drive-and-git.md) ·
+Checklist: [`checklist.md`](docs/youtube-workflow/checklist.md) ·
+Scaffold: `python3 tools/video/new-video.py <n> "<Title>"`
 
-## Tool
+## Tools & links
 
-- CodeType Studio live app: https://pabitra27706-oss.github.io/Code-writer/
+- CodeType Studio (verified fixed & live, 26 Dec 2026 — evidence in `02-code-writer-verified.md`):
+  https://pabitra27706-oss.github.io/Code-writer/ · repo https://github.com/pabitra27706-oss/Code-writer
+- Channel palette: pink `#ff4d6d` → cyan `#00c2ff` · tagline: *Code. Create. Grow.*
+- Reference video (done correctly): Video-003, YouTube Shorts `XqP2HrRU2WQ`
+- Next folders already in Drive: Video-004 (topic TBD), Video-005 "Recursive Geometry" (confirm at Gate 1)
