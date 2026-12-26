@@ -18,9 +18,10 @@ Then make these clips and upload them to `02_recordings-from-you/`:
 4. Press **`R`** to record, then **`Space`** to play the typing. When it finishes, download the MP4.
    (≈90 seconds of typing is perfect — Arena adds the voiceover and chapters in the edit.)
 
-## Clip 3 — OPTIONAL `03-typing-short.mp4` (only if you want the bonus Short)
-Same as Clip 2, but: Ratio **9:16** · import **`lotus-video.py`** · Speed **85** (≈34 s).
-Arena can also atomise the Short from Clip 2, so skip this if you're short on time.
+## Clip 3 — `03-typing-short.mp4` (the Short — creator chose to record this, 26 Dec 2026)
+Same as Clip 2, but: Ratio **9:16** · import **`lotus-video.py`** (compact cut, in `01_code/`) · Speed **85** (≈34 s typing).
+Everything else identical: 1080p · MP4 · Humanize ON · Typos OFF · Sound OFF · Font Large · Tokyo Night · End buffer 2s.
+Press `R` → `Space` → download the MP4, rename it `03-typing-short.mp4`, upload to `02_recordings-from-you/`.
 
 ## Upload
 Put the files in `02_recordings-from-you/` with those exact names, then message Arena: **"uploaded"**.

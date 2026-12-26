@@ -1,7 +1,8 @@
 # Video-004 — Edit notes (Gate 2 draft, 26 Dec 2026)
 
 **Long-form draft built:** `final-1080p.mp4` · 1920×1080 · 30 fps · **3:37** · voice loudness −14 LUFS ·
-Status: **Gate 2 complete** — draft approved visually, thumbnail picked (option 1, `thumbnail-final.jpg`). Awaiting Gate 3 final approval to publish — no site JSON yet.
+Status: **Gate 2 complete** — thumbnail picked (option 1, `thumbnail-final.jpg`). **Gate 3 deferred** (26 Dec 2026): creator will preview the MP4 in Drive `03_exports/` (`1AjvZpQ85SSl-WXwUG41Wb-nvlp2d6KVB`) and decide after watching — no site JSON yet.
+Short decision (same day): creator will record the compact portrait typing clip (`03-typing-short.mp4`, 9:16 @ 85 cps) — see `short-plan.md`.
 
 ## Actual timeline / YouTube chapters
 | Time | Chapter (burned-in label) |
