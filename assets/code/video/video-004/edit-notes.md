@@ -1,8 +1,8 @@
 # Video-004 — Edit notes (Gate 2 draft, 26 Dec 2026)
 
 **Long-form draft built:** `final-1080p.mp4` · 1920×1080 · 30 fps · **3:37** · voice loudness −14 LUFS ·
-Status: **Gate 2 complete** — thumbnail picked (option 1, `thumbnail-final.jpg`). **Gate 3 deferred** (26 Dec 2026): creator will preview the MP4 in Drive `03_exports/` (`1AjvZpQ85SSl-WXwUG41Wb-nvlp2d6KVB`) and decide after watching — no site JSON yet.
-Short decision (same day): creator will record the compact portrait typing clip (`03-typing-short.mp4`, 9:16 @ 85 cps) — see `short-plan.md`.
+Status: **Gate 3 approved by creator** ("It's great, I am going to upload it", 26 Dec 2026) — creator publishing with `upload-package.md` + `captions.srt`; send the YouTube URL back for Phase 7 site update.
+Short: clean folder `short/` (`lotus-short.py` — no comments, nothing unnecessary — + `GUIDE.md`) mirrored to a new Drive folder `CoderAnimeMe - Video-004S - Lotus Short`. Creator records `typing-short.mp4` (9:16 @ 85 cps) into its `02_recordings-from-you/`.
 
 ## Actual timeline / YouTube chapters
 | Time | Chapter (burned-in label) |
