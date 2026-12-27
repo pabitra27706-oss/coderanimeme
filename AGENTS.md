@@ -1,0 +1,68 @@
+# CoderAnimeMe agent rules
+
+## Persistent agent handoff
+
+- Read `docs/youtube-workflow/08-agent-handoff.md` before starting a new agent
+  session. It contains the reusable workflow, completed-package exclusions, and
+  approval/safety gates. A private Drive copy is maintained in the folder
+  `CoderAnimeMe - Agent Handoff` as `README.md`.
+- A handoff document is not upload authorization. Always verify the exact new
+  package and obtain the creator's separate approval before any upload.
+
+## Drive and folder layout
+
+- Keep one Drive pack root per video using the existing structure:
+  `01_code/`, `02_recordings-from-you/`, `03_exports/`, and
+  `04_upload-package/`.
+- For a long + Short pair, use separate config directories (for example
+  `03_exports/long/` and `03_exports/short/`) so each video has its own
+  `publish-result.json` and earlier results cannot be overwritten.
+- Raw MP4s and other large recordings stay in Drive, never in Git.
+
+## Public Drive sharing
+
+- Public sharing requires explicit creator approval naming the exact folder or
+  files. Never make the whole Drive public by implication.
+- Use read-only, link-only access by default; do not grant public writer access.
+- Before sharing, inspect the contents. Never put `client_secrets.json`,
+  `token.json`, `.env`, credentials, or other secrets in a public folder.
+- Share only the whitelisted non-secret files needed by the workflow. Keep the
+  existing private test folder and unrelated Drive files unchanged.
+
+## Drive-to-Termux validation
+
+- The AI chat must provide every command the creator runs in Termux. Do not
+  claim to execute commands on the creator's phone.
+- A Drive downloader must use explicit file IDs, safe relative paths, expected
+  sizes, and SHA-256 hashes. It must refuse mismatches and must not overwrite an
+  existing different file.
+- Google Drive can return an HTML virus-scan warning instead of `.py` or `.sh`
+  bytes. Store helper copies with a `.txt` suffix and save them locally under
+  safe names; verify the public URL returns the pinned content, not a warning page.
+- Retry only transient Drive connection/selected HTTP failures, with at most
+  three total attempts and a fresh temporary file each time. Refuse hash
+  mismatches without retrying or installing partial content.
+- Validation must invoke `tools.youtube.publish_video` with `--dry-run`, report
+  `apiCallsMade: 0`, and verify the expected config and video counts. Never
+  trust exit status alone: an incomplete one-video result is a refusal. Run
+  configs separately when needed for older repository checkouts. A
+  validation-only tool must not accept live-upload flags or read OAuth credentials.
+- If the video already exists in YouTube Studio, use download + validation only.
+  Do not upload it again or provide a live-upload command for that package.
+
+## YouTube safety
+
+- Gate 3 requires the creator to watch the final MP4 and explicitly approve it.
+- Uploads start private. Public visibility, scheduling, publishing, captions,
+  thumbnails, Related video, and website updates are separate stages requiring
+  their own explicit authorization.
+- Preserve earlier results, refuse duplicate/collision cases, and never
+  automatically repeat a successful upload after a partial failure.
+- Use separate per-video result files where a pair is uploaded.
+
+## Repository work
+
+- Work only on the current branch. Keep generated media and credentials out of
+  Git. Update the relevant rules and documentation when the workflow changes.
+- Run offline tests with standard-library `unittest`; do not use live API calls
+  for tests.
