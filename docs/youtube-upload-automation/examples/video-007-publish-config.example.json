@@ -1,0 +1,63 @@
+{
+  "_about": "EXAMPLE ONLY — worked shape of a future publish-config.json for the real Video-007 pack (see docs/youtube-upload-automation/07-coderanimeme-integration-plan.md). Values come from assets/code/video/video-007/upload-package-descriptions-captions.md. gate3Approved stays false in this example: the creator flips it to true only after watching the final MP4s at Gate 3. File paths are repo-relative examples — on the creator PC they may be absolute local paths to the Drive-downloaded masters. No secrets belong in this file, ever.",
+  "channel": "CoderAnimeMe",
+  "categoryIdDefault": "27",
+  "videos": [
+    {
+      "id": "video-007",
+      "kind": "long",
+      "file": "assets/code/video/video-007/Video-007_Long_LoveHearts_1080p.mp4",
+      "durationSeconds": 143.02,
+      "title": "Draw Love Hearts in Python ❤️ | Falling Mini Hearts & a Starry Sky",
+      "descriptionFile": "assets/code/video/video-007/publish/long-description.txt",
+      "tags": [
+        "python turtle",
+        "love heart python",
+        "draw heart with code",
+        "falling hearts python",
+        "python tutorial for beginners",
+        "creative coding",
+        "tracer update animation",
+        "coderanimeme"
+      ],
+      "categoryId": "27",
+      "privacyStatus": "private",
+      "publishAt": null,
+      "selfDeclaredMadeForKids": false,
+      "containsSyntheticMedia": true,
+      "thumbnailFile": "assets/images/videos/video-007/thumbnail-final.jpg",
+      "captionsFile": "assets/code/video/video-007/captions.srt",
+      "playlistId": null,
+      "notifySubscribers": true,
+      "gate3Approved": false
+    },
+    {
+      "id": "video-007s",
+      "kind": "short",
+      "file": "assets/code/video/video-007/Video-007S_LoveHearts_1080p.mp4",
+      "durationSeconds": 30.64,
+      "title": "I Love You 🐱💘 drawn with code #shorts",
+      "descriptionFile": "assets/code/video/video-007/publish/short-description.txt",
+      "tags": [
+        "python turtle",
+        "love heart",
+        "i love you cat",
+        "python shorts",
+        "coding for beginners",
+        "creative coding"
+      ],
+      "categoryId": "27",
+      "privacyStatus": "private",
+      "publishAt": null,
+      "selfDeclaredMadeForKids": false,
+      "containsSyntheticMedia": true,
+      "thumbnailFile": "assets/images/videos/video-007/short-thumbnail-final.jpg",
+      "captionsFile": null,
+      "playlistId": null,
+      "notifySubscribers": false,
+      "relatedLongVideoId": null,
+      "_relatedLongVideoNote": "Informational only: the API cannot set a Short's Related video. After the long video is public/unlisted and this Short is uploaded, the creator sets it manually in Studio (docs/youtube-upload-automation/05-shorts-specifics-and-manual-steps.md) using the long video's ID from publish-result.json.",
+      "gate3Approved": false
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "video-007",
+  "title": "Draw Love Hearts in Python ❤️ | Falling Mini Hearts & a Starry Sky",
+  "description": "One heart function draws a perfect heart — reused five times under a starry sky with 18 falling mini hearts and an I Love You message. No images, just Python Turtle.",
+  "longDescription": "This love letter was not drawn by hand — it was coded, one heart at a time. Learn the heart trick (lt(40) + two 210° arcs + rt(138)), reusable place_heart() functions, a seeded starry sky with dot(), and 18 mini heart turtles falling as rain with tracer(0)/update() animation — outline first, fill second, rain last. Chapters: 00:00 The finished love letter · 00:16 Stage, sky and message · 00:35 The heart trick · 01:02 Stars and falling rain · 01:26 Five hearts · 01:43 Message + rain loop · 02:03 Payoff. Grab the full code below, change MESSAGE to your own words (+ an emoji), and make it yours. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "python turtle",
+    "love heart python",
+    "draw heart with code",
+    "falling hearts python",
+    "python tutorial for beginners",
+    "creative coding",
+    "tracer update animation",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-007/thumbnail-final.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2026-12-29",
+  "duration": "02:23",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "love_hearts.py",
+      "path": "assets/code/video/video-007/love_hearts.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-007/love_hearts.py"
+    }
+  ]
+}

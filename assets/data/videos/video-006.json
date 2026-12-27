@@ -1,0 +1,37 @@
+{
+  "id": "video-006",
+  "title": "Rainbow Mandala with 150 Arcs 🌈 | Python Turtle Tutorial",
+  "description": "150 rainbow arcs weave a glowing mandala on one invisible ring — sine, cosine and a 270° arc, with the hue shifting through the rainbow. No images, just Python.",
+  "longDescription": "One small loop weaves a glowing mandala: setpos(110·cos, 110·sin) places every arc on the ring, setheading(angle + 270) aims it inward, circle(90, 270) weaves the next strand, and hsv_to_rgb creeps hue +0.004 per arc — violet → pink → red → orange → yellow → green. The hollow centre is never drawn; it is what the weave leaves behind. Chapters: 00:00 The finished mandala · 00:15 Setup and settings · 00:38 The ring trick + weave · 01:03 main() · 01:17 It weaves itself · 01:33 Remix the numbers · 01:47 Recap. Full code below — try heading 225° for a galaxy swirl. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "python turtle",
+    "rainbow mandala python",
+    "hsv_to_rgb",
+    "python tutorial for beginners",
+    "creative coding",
+    "generative art",
+    "draw with python",
+    "python mandala",
+    "rainbow spiral python",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-006/thumbnail-final.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2026-12-28",
+  "duration": "02:02",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "rainbow_spiral.py",
+      "path": "assets/code/video/video-006/rainbow_spiral.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-006/rainbow_spiral.py"
+    }
+  ]
+}

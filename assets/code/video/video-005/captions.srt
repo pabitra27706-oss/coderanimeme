@@ -1,0 +1,203 @@
+1
+00:00:00.000 --> 00:00:03.298
+This cherry blossom tree was not drawn.
+
+2
+00:00:03.298 --> 00:00:08.202
+It grew, from one small Python function that calls itself.
+
+3
+00:00:08.202 --> 00:00:10.316
+No image, no drawing app.
+
+4
+00:00:10.316 --> 00:00:13.613
+Just Turtle, one branch, and recursion.
+
+5
+00:00:13.613 --> 00:00:17.030
+Watch it bloom, then let its petals fall.
+
+6
+00:00:17.080 --> 00:00:22.769
+Everything starts with imports, then the numbers we can experiment with.
+
+7
+00:00:22.769 --> 00:00:24.033
+Max depth eight.
+
+8
+00:00:24.033 --> 00:00:29.090
+Each child branch shrinks to about three quarters of its parent.
+
+9
+00:00:29.090 --> 00:00:31.066
+Turn twenty five degrees.
+
+10
+00:00:31.066 --> 00:00:33.120
+Trunk brown, blossom pink.
+
+11
+00:00:33.120 --> 00:00:35.491
+Then a tiny helper called mix.
+
+12
+00:00:35.491 --> 00:00:40.627
+It blends two colours, step by step, so brown can melt into pink.
+
+13
+00:00:40.627 --> 00:00:45.950
+And blossom stamps soft dots around a branch tip, in shades of pink.
+
+14
+00:00:46.000 --> 00:00:47.370
+Now branch itself.
+
+15
+00:00:47.370 --> 00:00:51.022
+It walks forward one segment, coloured by depth.
+
+16
+00:00:51.022 --> 00:00:53.686
+Near the trunk the colour is brown.
+
+17
+00:00:53.686 --> 00:00:59.545
+Near the tips, it has melted almost fully to pink, and the line gets thinner.
+
+18
+00:00:59.545 --> 00:01:06.090
+At depth zero, this tip joins a saved list called tips, and receives its blossom dots.
+
+19
+00:01:06.090 --> 00:01:08.677
+Depth one gets a few smaller dots.
+
+20
+00:01:08.677 --> 00:01:10.910
+Then, the most important part.
+
+21
+00:01:10.960 --> 00:01:12.367
+Here is the secret.
+
+22
+00:01:12.367 --> 00:01:15.033
+Branch turns left, and calls itself.
+
+23
+00:01:15.033 --> 00:01:18.439
+Same function, smaller length, one depth less.
+
+24
+00:01:18.439 --> 00:01:21.697
+Then it turns right, and calls itself again.
+
+25
+00:01:21.697 --> 00:01:24.585
+A function calling itself is recursion.
+
+26
+00:01:24.585 --> 00:01:28.066
+Depth eight becomes two, then four, then eight.
+
+27
+00:01:28.066 --> 00:01:32.361
+Five hundred and eleven branches, from a handful of lines.
+
+28
+00:01:32.361 --> 00:01:39.790
+The turns and lengths are slightly random, but the seed is fixed, so this exact tree grows every run.
+
+29
+00:01:39.840 --> 00:01:40.687
+Now motion.
+
+30
+00:01:40.687 --> 00:01:43.769
+Fall petals picks thirty six saved tips.
+
+31
+00:01:43.769 --> 00:01:45.541
+Most are pink blossoms.
+
+32
+00:01:45.541 --> 00:01:47.313
+A few are green leaves.
+
+33
+00:01:47.313 --> 00:01:53.244
+Each one drifts down at its own speed, swaying side to side with a sine wave.
+
+34
+00:01:53.244 --> 00:01:58.021
+One hundred small steps, updating as it goes, until they land.
+
+35
+00:01:58.021 --> 00:02:02.670
+That is the whole animation cycle, from code anyone can read.
+
+36
+00:02:02.720 --> 00:02:04.747
+Finally main sets the stage.
+
+37
+00:02:04.747 --> 00:02:11.481
+A nine hundred by seven hundred window, deep navy background, colours in two fifty five mode.
+
+38
+00:02:11.481 --> 00:02:19.012
+The turtle starts at the bottom, points up, and tracer is switched off, so nothing appears until update.
+
+39
+00:02:19.012 --> 00:02:21.039
+The tree blooms all at once.
+
+40
+00:02:21.039 --> 00:02:22.510
+Then the petals fall.
+
+41
+00:02:22.560 --> 00:02:28.712
+Change only the blossom colour, and the same code grows four seasons.
+
+42
+00:02:28.712 --> 00:02:30.138
+Pink for spring.
+
+43
+00:02:30.138 --> 00:02:31.743
+Orange for autumn.
+
+44
+00:02:31.743 --> 00:02:35.131
+Snowy white, at depth six, for winter.
+
+45
+00:02:35.131 --> 00:02:37.093
+Cyan for a neon night.
+
+46
+00:02:37.093 --> 00:02:39.411
+One algorithm, four trees.
+
+47
+00:02:39.411 --> 00:02:45.474
+So remember: one branch, called smaller and smaller, makes the tree.
+
+48
+00:02:45.474 --> 00:02:48.594
+Every line of code is linked below.
+
+49
+00:02:48.594 --> 00:02:52.250
+Copy it, run it, and grow your own grove.
+
+50
+00:02:52.250 --> 00:02:54.746
+Subscribe, and code with me.
+
+51
+00:02:54.746 --> 00:02:56.390
+Code. Create. Grow.
