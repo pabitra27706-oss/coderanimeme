@@ -5,11 +5,13 @@
 > how to set it up safely, and how it would slot into the existing
 > [../youtube-workflow/](../youtube-workflow/README.md) Gates/Phases.
 >
-> **Status (27 Dec 2026): DOCS ONLY.** No uploader code, no credentials, and no
-> live API project have been created yet. This folder is the plan to learn from
-> and build against later, in stages.
+> **Status (27 Dec 2026): OFFLINE UPLOAD + FINISH IMPLEMENTATION.** `tools/youtube/`
+> contains the OAuth helper, zero-call validator, private resumable insert, and
+> offline-tested processing/thumbnail finisher. The disposable `api-test` private
+> upload completed; live finishing, publishing, and website updates remain
+> separately gated.
 >
-> Created: **27 December 2026** · Branch: `arena/a601da27-coderanimeme`
+> Created: **27 December 2026** · Branch: `arena/6f6a58aa-coderanimeme`
 
 ## The one-sentence answer
 
@@ -43,7 +45,7 @@ approval. See [07-coderanimeme-integration-plan.md](07-coderanimeme-integration-
 |---|---|---|---|
 | 1 | Google Cloud project | **New dedicated project**, e.g. `coderanimeme-uploader` | Own quota bucket (100 uploads/day), own credentials, easy to revoke/reset |
 | 2 | OAuth audience type | **Personal mode** (new Google option) | Only the creator account that created the app can authorize; no app verification, no unverified-app screen, and **no 7-day refresh-token expiry** that plagues "Testing" mode. One-way choice — see [01](01-google-cloud-project-setup.md) |
-| 3 | OAuth scope | **Start minimal: `youtube.upload`** | Uploads + custom thumbnails only. Broader `youtube.force-ssl` is needed later for captions/playlists/`videos.update` publish — decide *before* first consent, because changing scopes means re-consenting. See scope table in [02](02-oauth-scopes-and-tokens.md) |
+| 3 | OAuth scope | **Start with `youtube.upload` + `youtube.readonly`** | Upload/thumbnail plus channel and processing reads. Broader `youtube.force-ssl` is needed later for captions/playlists/`videos.update` publish — decide *before* first consent, because changing scopes means re-consenting. See scope table in [02](02-oauth-scopes-and-tokens.md) |
 | 4 | Privacy default | **Always upload `private` first** | If `privacyStatus` is omitted the video defaults to **public** — dangerous. Every wrapper must default to private |
 | 5 | AI disclosure | Set `status.containsSyntheticMedia` **at insert**, creator-decided (yes/no), then **verify in Studio** | The field is echoed in write responses but `videos.list` never returns it; community reports say it sometimes doesn't stick on Shorts — Studio check is the truth. See [04](04-processing-thumbnail-captions-playlist-publish.md) |
 | 6 | Code location | Future code in this repo under `tools/youtube/`; **secrets outside the repo** | Code can be shared; `client_secrets.json`/`token.json` are passwords. This repo's `.gitignore` now guards them |
@@ -61,7 +63,7 @@ approval. See [07-coderanimeme-integration-plan.md](07-coderanimeme-integration-
 | [06-quota-costs-and-error-handling.md](06-quota-costs-and-error-handling.md) | 2026 quota buckets & per-method costs, budget maths for one CoderAnimeMe video pair, error table (`quotaExceeded`, `uploadLimitExceeded`, …) and what to do for each |
 | [07-coderanimeme-integration-plan.md](07-coderanimeme-integration-plan.md) | How it plugs into Gate 3/Phase 6/Phase 7: publish-config JSON schema, safety refusals in the future wrapper, publish-result handoff to the website JSON |
 | [08-testing-checklist-and-safety.md](08-testing-checklist-and-safety.md) | Private-test-first checklist, secret-safety checks before every commit, verify-in-Studio list, revoke/rotate procedure |
-| [09-build-plan-and-learning-roadmap.md](09-build-plan-and-learning-roadmap.md) | Staged lessons 0–8 with acceptance criteria, dependencies, planned (not yet built) `tools/youtube/` file tree |
+| [09-build-plan-and-learning-roadmap.md](09-build-plan-and-learning-roadmap.md) | Staged lessons 0–8 with acceptance criteria, dependencies, and current/future `tools/youtube/` file tree |
 | [examples/video-007-publish-config.example.json](examples/video-007-publish-config.example.json) | Worked example config from the real Video-007 (Love Hearts) pack |
 | [SOURCES.md](SOURCES.md) | Every source used, what it proved, and its date — re-check before building |
 
@@ -91,3 +93,12 @@ approval. See [07-coderanimeme-integration-plan.md](07-coderanimeme-integration-
   disclosure, captions, publish toggle)
 - Only then: first real Gate-3-approved video uploaded private via the script,
   reviewed by the creator, published, URLs handed to Phase 7
+
+**Built since this doc set was written:** the staged tools in `tools/youtube/`
+now include the batch preparer, the Drive download + zero-call validator, and
+`pipeline.py` — one strict, resume-safe orchestrator (prepare → validate →
+private upload → processing/thumbnail → optional Stage-2 captions →
+optional publish/schedule → optional playlist → website handoff files).
+Terms are in `tools/youtube/README.md` §"Strict full pipeline". Live
+finishing/publishing still require their own explicit authorization flags
+and, for publish/captions/playlist, a deliberate Stage-2 re-consent.

@@ -1,18 +1,24 @@
-# 09 — Build plan & learning roadmap (staged; nothing built yet)
+# 09 — Build plan & learning roadmap (staged; auth + dry-run foundation built)
 
 > Goal: turn the research into skill, one safe lesson at a time. Each
 > lesson ends with an acceptance check. **Do not skip ahead** — the ordering
 > is the safety system (auth → dry-run → private test → real draft).
 
-**Status: planning only.** No `tools/youtube/` code exists yet. When
-building starts, it happens on the creator's computer (see doc 01 for where
-secrets live); this repo receives the code + docs, never the secrets.
+**Status: Lessons 1–4 are implemented and offline-tested** (auth helper,
+zero-call dry-run validator, private resumable insert executor, and the
+processing/thumbnail finisher), plus the batch preparation, Drive download +
+zero-call validation, and the strict end-to-end `pipeline.py` orchestrator.
+The one disposable `api-test` private upload completed live (`d6IF_1HrPJc`,
+do not repeat); live finishing/publishing remain separately authorized
+stages. Code runs on the creator's computer (see doc 01 for where secrets
+live); this repo receives code + docs, never secrets.
 
 ## Prerequisites
 
-- A computer (Windows/macOS/Linux) with Python 3.9+ and `pip`
-  (Google's guide requires 3.7+; use a current 3.x). Phone-only is fine for
-  recording videos, but OAuth consent + uploads are PC work.
+- Python 3.10+ and `pip` on the creator's computer or in Termux (Google's guide
+  requires 3.7+; use a current 3.x). Phone-only can work for recording, Drive
+  download, OAuth, and foreground uploads; browser consent and Android process
+  suspension may require manual steps, so test on the creator's device.
 - A virtual environment per project habit:
 
 ```bash
@@ -31,10 +37,11 @@ client, save `client_secrets.json` outside the repo.
 **Accept:** quota page shows defaults (100 uploads / 100 search / 10,000);
 `git check-ignore` passes for secret filenames.
 
-### Lesson 1 — Auth hello-world *(scope: start with `youtube.upload`)*
-Script: load-or-consent (`InstalledAppFlow.run_local_server(port=0)`),
-cache `token.json`, call `channels.list(part="snippet", mine=True)`,
-print channel title + ID. Study Google's official *Upload a Video* sample's
+### Lesson 1 — Auth hello-world *(scope: `youtube.upload` + `youtube.readonly`)*
+Script: load-or-consent (`InstalledAppFlow.run_local_server(port=0)`, or the
+`--phone` manual redirect flow on Termux), cache `token.json`, call
+`channels.list(part="snippet", mine=True)` only when that read is authorized,
+and print channel title + ID. Study Google's official *Upload a Video* sample's
 auth half; write your own minimal version.
 **Accept:** second run needs no browser (silent refresh); wrong-account
 sign-in fails as expected under Personal mode; token file never printed.
@@ -47,15 +54,19 @@ disclosure flag, `public` without `--publish-now`) are all refused with
 quota page unchanged.
 
 ### Lesson 3 — Private test upload *(the official sample, adapted)*
-Adapt Google's sample `resumable_upload` loop (chunked
-`MediaFileUpload`, backoff on 5xx/network only, cap retries) to upload the
-5–10 s test clip as **private**. Print the returned video ID + URL.
-**Accept:** checklist T2 (doc 08) passes; mid-upload network kill resumes.
+`upload.py` implements the chunked `MediaFileUpload` loop with bounded
+5xx/network retries and no automatic retry before a resumable session URI
+exists. Offline fake-service tests cover the refusal and retry paths. The
+disposable `api-test` private upload completed as `d6IF_1HrPJc`; do not insert
+it again. Checklist T2 (doc 08) still requires Studio visual verification.
 
 ### Lesson 4 — Processing + thumbnail
-Add the poll loop (30–60 s, 1 unit each) and `thumbnails.set` after
-`succeeded`. Verify `hasCustomThumbnail`.
-**Accept:** T3 passes for a landscape test image.
+`finish.py` now provides an offline-tested 30–60 s poll loop (1 unit each),
+thumbnail validation, `thumbnails.set` only after `succeeded`, and
+`hasCustomThumbnail` verification. It has a separate zero-call dry run and
+two-flag live guard. **Accept:** offline fake-service tests pass; live T3 still
+requires separate authorization and Studio verification for a landscape test
+image.
 
 ### Lesson 5 — Full metadata, long-form test config
 Drive title/description-file/tags/category/disclosure from config (mirror
@@ -83,15 +94,18 @@ retry loop clearly attributed (Google samples are Apache-2.0 licensed).
 **Accept:** doc 08 §3 first-real-video gate executed on a Gate-3-approved
 pair; Arena completes Phase 7 from `publish-result.json` alone.
 
-## Planned file tree (future — do not create until Lesson 1)
+## File tree (current foundation + future stages)
 
 ```
 tools/youtube/
-├─ publish_video.py        # CLI entry: --config, --dry-run, --publish-now
-├─ auth.py                 # load-or-consent, silent refresh, invalid_grant → relogin msg
-├─ upload.py               # resumable insert with backoff (adapted from Google sample)
-├─ finish.py               # processing poll, thumbnails.set, (Stage 2) captions/playlist/update
-├─ config.py               # publish-config validation + refusal rules (Lesson 2)
+├─ publish_video.py        # implemented: zero-call dry run + two-flag private execution
+├─ auth.py                 # implemented Lesson 1 load-or-consent + identity helper
+├─ upload.py               # implemented Lesson 3: resumable private insert + offline tests
+├─ finish.py               # implemented Lesson 4 offline processing/thumbnail finisher
+├─ config.py               # implemented Lesson 2 validation + refusal rules
+├─ prepare_batch.py        # implemented: manifest -> one combined private config (zero-call)
+├─ drive_validate.py       # implemented: pinned Drive download + zero-call validation only
+├─ pipeline.py             # implemented: strict orchestrator prepare->upload->finish->captions?->publish?->playlist?->site handoff
 ├─ requirements.txt        # google-api-python-client, google-auth-oauthlib, google-auth-httplib2
 └─ README.md               # usage + pointer back to docs/youtube-upload-automation/
 
@@ -102,8 +116,8 @@ tools/youtube/
 
 Design notes for whoever builds it:
 
-- One retry owner: set the HTTP transport's own retries to 1 (as Google's
-  sample does) and let `upload.py` own backoff policy.
+- One retry owner: leave `next_chunk()` transport retries at zero and let
+  `upload.py` own the bounded backoff policy.
 - All secret paths come from `--secrets-dir` (default
   `~/.coderanimeme-youtube`), never from the config JSON.
 - Modules stay small and independently runnable (each lesson's script

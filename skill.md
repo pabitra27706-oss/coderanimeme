@@ -23,8 +23,26 @@
 5. **Honest rendering:** say when ffmpeg/tooling is missing (it was absent in the Arena
    sandbox on 26 Dec 2026) — use `tools/video/inspect-and-build.sh` where ffmpeg exists;
    never claim a render that didn't happen. Tick AI-voice disclosure on upload.
-6. **Large recordings stay in Drive** (`.gitignore` blocks mp4/mov/webm/mkv in Git).
-   Small voiceover mp3 + thumbnail jpg + code + JSON may be committed (Video-003 pattern).
+6. **GitHub = website only; Drive = everything else.** Only files referenced
+   by `assets/data/videos/video-XXX.json` (listed code files + referenced
+   thumbnail) plus website code/data and governance docs may enter Git.
+   ALL audio, ALL video, ALL working notes (briefs/scripts/edit notes/upload
+   packages), captions, previews and candidates live **only in the Drive
+   pack** — no "small mp3" exception. `.gitignore` blocks these patterns;
+   run `python3 tools/check_boundary.py` before every commit (CI enforces
+   it too). Full rules: `docs/youtube-workflow/06-drive-and-git.md` +
+   `AGENTS.md` boundary/preflight sections.
+7. **Preflight before any video:** Drive pack folders exist, branch/pipeline
+   confirmed, boundary checker passes, handoff values + gate statuses
+   recorded (see `AGENTS.md` §Preflight) — set everything before anything.
+8. **Drive is exchange-only, 15 GB, no backups:** keep the newest **20**
+   video packs; when a new pack would exceed 20, delete the **oldest 10**
+   published+archived packs (creator confirms the list in chat first;
+   permanent delete). Agent Handoff folder exempt; in-flight packs never
+   deleted. **Log before you delete:** write one `docs/project-log/<slug>.md`
+   per pack (IDs, URLs, contents, lesson) and commit+push it *before*
+   deleting — history carries on in Git after the pack is gone. See
+   `AGENTS.md` §Drive retention.
 
 ## Standard workflow (9 phases — detail: `docs/youtube-workflow/03-step-by-step.md`)
 
@@ -36,8 +54,16 @@
 4. **Arena edits** — inspect (ffprobe) → voiceover → hook/typing/payoff assembly, captions,
    −14 LUFS → frames → 2 thumbnail candidates from the *real* result frame → 🚦 **Gate 2**
 5. **Final render + upload package** → 🚦 **Gate 3** (user plays the file)
-6. **User publishes** on YouTube, sends URL
-7. **Arena archives** — site JSON/index/code/thumbnail, validate JSON, commit+push (current branch)
+6. **User publishes** on YouTube, sends URL — **or** runs the one strict pipeline
+   command (`tools/youtube/pipeline.py`: private upload → processing/thumbnail →
+   optional captions/publish/playlist → site handoff files) after Gate 3, with
+   each live stage explicitly authorized in that command; minimum creator work
+   is: record clips → place finals in the Drive pack → watch/approve → run the
+   single command Arena gives → spot-check Studio. Never both routes for one video.
+7. **Arena archives** — copy ONLY site-needed files into Git (JSON-listed code
+   + referenced thumbnail + `video-XXX.json` + `index.json` registration);
+   all notes/audio/video/captions stay in Drive. Validate JSON, run
+   `tools/check_boundary.py`, then commit+push (current branch)
 8. **Review at 7 days** — Shorts: viewed-vs-swiped + %viewed/loop; Long: CTR + retention. Log the lesson.
 
 Presets/specs/ffmpeg: [`05-presets-and-specs.md`](docs/youtube-workflow/05-presets-and-specs.md) ·

@@ -26,8 +26,9 @@ GET /youtube/v3/videos?part=processingDetails,status&id=<VIDEO_ID>
   with a generous cap (e.g. 30–60 min for a long-form 1080p master; Shorts
   are usually minutes). Don't poll every second.
 - Owner-only parts (`processingDetails`, `fileDetails`, `suggestions`) are
-  visible only to an authorized request from the video owner — our OAuth
-  token qualifies.
+  visible only to an authorized request from the video owner. These
+  `videos.list` calls require `youtube.readonly` or a broader scope;
+  `youtube.upload` alone cannot perform the processing/verification poll.
 
 ## 2. Custom thumbnail (`thumbnails.set`, 50 units)
 

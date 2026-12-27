@@ -73,6 +73,10 @@ for validation failures) when:
 7. A `publish-result.json` already exists for this config with a different
    file hash (prevents double-upload of the same pair on accidental re-run;
    re-runs require `--force-new` and still default to private).
+8. In a multi-config invocation, a video ID is duplicated across configs or
+   two configs resolve to the same `publish-result.json`. Every config is
+   preflighted before OAuth or the first API request; use separate package
+   folders for separate result files or one combined `videos` config.
 
 `--dry-run` prints the validated request bodies + estimated quota cost and
 makes no calls. These refusals are the learning project's core safety
@@ -115,6 +119,11 @@ unchanged. `duration` comes from the local masters (already in
    preview.
 4. Script prints both Studio edit URLs for step 3.
 5. Creator sends confirmation → Arena does Phase 7 from publish-result.
+
+Multiple config files can be uploaded sequentially in one explicitly authorized
+command. That batch interface covers only the private insert stage: processing,
+thumbnails, captions, publishing/scheduling, Shorts manual steps, and website
+updates remain separate stages with their own approvals.
 
 ## 7. What does NOT change
 
