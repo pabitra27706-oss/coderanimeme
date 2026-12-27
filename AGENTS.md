@@ -2,6 +2,8 @@
 
 ## Persistent agent handoff
 
+- **New chat? Start at `START-HERE.md`** (repo root) — it holds the creator's
+  copy-paste starter prompt and the full reading order for the agent.
 - Read `docs/youtube-workflow/08-agent-handoff.md` before starting a new agent
   session. It contains the reusable workflow, completed-package exclusions, and
   approval/safety gates. A private Drive copy is maintained in the folder

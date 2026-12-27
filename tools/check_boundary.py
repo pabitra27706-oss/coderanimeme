@@ -33,7 +33,7 @@ FORBIDDEN_SUFFIXES = {
 }
 SECRET_NAMES = {"client_secrets.json", "token.json", ".env"}
 MD_ALLOWED_PREFIXES = ("docs/", "tools/")
-MD_ALLOWED_ROOT = {"AGENTS.md", "README.md", "skill.md"}
+MD_ALLOWED_ROOT = {"AGENTS.md", "README.md", "skill.md", "START-HERE.md"}
 MAX_BYTES = 5 * 1024 * 1024
 
 
