@@ -44,8 +44,34 @@ python3 -m tools.youtube.auth --secrets-dir ~/.coderanimeme-youtube
 ```
 
 The helper loads or refreshes `token.json`, or starts the installed-app consent
-flow. On a phone/Termux, use `--no-browser` to print the consent URL for manual
-opening. It prints only the channel title and ID, never token contents.
+flow. It prints only the channel title and ID, never token contents.
+
+For **Termux with Android Browser**, use the manual phone flow and consent-only
+mode first:
+
+```bash
+python3 -m tools.youtube.auth \
+  --secrets-dir ~/.coderanimeme-youtube \
+  --phone \
+  --consent-only
+```
+
+This prints a Google consent URL. Open it in the phone browser and approve only
+the two requested scopes. After approval, copy the **full address-bar URL**, even
+if the browser shows a loopback connection error, and paste it into the hidden
+Termux prompt. Do not paste that URL into chat. The command exchanges the code,
+saves `token.json` with owner-only permissions, and **does not call
+`channels.list`**.
+
+After that setup succeeds, the separate identity check is:
+
+```bash
+python3 -m tools.youtube.auth --secrets-dir ~/.coderanimeme-youtube
+```
+
+That second command makes the explicit read-only `channels.list` request. The
+older `--no-browser` option remains available for desktop/loopback setups; it
+still requires the browser to reach the local redirect server.
 
 ## Lesson 2 — zero-call dry run
 

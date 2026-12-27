@@ -34,9 +34,10 @@ client, save `client_secrets.json` outside the repo.
 `git check-ignore` passes for secret filenames.
 
 ### Lesson 1 — Auth hello-world *(scope: `youtube.upload` + `youtube.readonly`)*
-Script: load-or-consent (`InstalledAppFlow.run_local_server(port=0)`),
-cache `token.json`, call `channels.list(part="snippet", mine=True)`,
-print channel title + ID. Study Google's official *Upload a Video* sample's
+Script: load-or-consent (`InstalledAppFlow.run_local_server(port=0)`, or the
+`--phone` manual redirect flow on Termux), cache `token.json`, call
+`channels.list(part="snippet", mine=True)` only when that read is authorized,
+and print channel title + ID. Study Google's official *Upload a Video* sample's
 auth half; write your own minimal version.
 **Accept:** second run needs no browser (silent refresh); wrong-account
 sign-in fails as expected under Personal mode; token file never printed.

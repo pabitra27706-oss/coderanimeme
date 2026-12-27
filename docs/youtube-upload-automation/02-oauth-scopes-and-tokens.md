@@ -85,6 +85,12 @@ Using Google's Python libraries (`google-auth-oauthlib`):
 5. Every later run: load `token.json`, silently use the access token, and
    refresh it via the refresh token when expired. No browser needed.
 
+For a phone running Termux, use `tools.youtube.auth --phone --consent-only`.
+That mode prints a consent URL and asks for the full loopback redirect URL to be
+pasted into a hidden prompt when Android Browser cannot reach Termux's local
+server. It saves the token without calling `channels.list`; run the identity
+check separately only when that read request is wanted.
+
 Notes & traps:
 
 - The **authorization code** in the redirect (`4/0A...`) is single-use and

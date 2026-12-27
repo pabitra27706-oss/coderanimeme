@@ -5,18 +5,23 @@ Run this module explicitly only when you want to authenticate:
 
     python3 -m tools.youtube.auth --secrets-dir ~/.coderanimeme-youtube
 
-The default scopes are youtube.upload + youtube.readonly.  The read scope is
-needed for channels.list and videos.list; upload alone cannot perform those
-calls.  Token contents are never printed.
+For Termux, use ``--phone --consent-only`` to create the token without a
+`channels.list` request. The default scopes are youtube.upload +
+youtube.readonly. The read scope is needed for channels.list and videos.list;
+upload alone cannot perform those calls. Token contents are never printed.
 """
 
 from __future__ import annotations
 
 import argparse
+import getpass
+import hmac
 import os
+import socket
 import sys
 from pathlib import Path
-from typing import Any, Dict, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, Optional, Sequence, Tuple
+from urllib.parse import parse_qs, urlparse
 
 
 DEFAULT_SCOPES: Tuple[str, ...] = (
@@ -32,6 +37,97 @@ class AuthError(RuntimeError):
 
 class ReloginRequired(AuthError):
     """The saved grant is invalid or needs deliberate re-consent."""
+
+
+def _manual_authorization_code(
+    response: str, *, expected_state: str, redirect_uri: str
+) -> str:
+    """Validate a copied loopback redirect and return its authorization code.
+
+    The callback URL contains a single-use authorization code. It is never
+    included in an error message or printed by this module.
+    """
+
+    if not isinstance(expected_state, str) or not expected_state:
+        raise AuthError("authorization state is missing")
+    try:
+        parsed = urlparse(response.strip())
+        expected = urlparse(redirect_uri)
+        if (
+            parsed.scheme != expected.scheme
+            or parsed.netloc != expected.netloc
+            or parsed.path != expected.path
+            or parsed.fragment
+        ):
+            raise AuthError(
+                "redirect URL does not match the loopback URL shown by the script"
+            )
+        params = parse_qs(parsed.query, keep_blank_values=True)
+    except AuthError:
+        raise
+    except (AttributeError, TypeError, ValueError):
+        raise AuthError("could not parse the copied redirect URL") from None
+
+    if "error" in params:
+        raise AuthError("Google returned an authorization error; restart consent")
+    states = params.get("state", [])
+    if len(states) != 1 or not hmac.compare_digest(
+        states[0].encode("utf-8"), expected_state.encode("utf-8")
+    ):
+        raise AuthError("authorization state did not match; restart consent")
+    codes = params.get("code", [])
+    if len(codes) != 1 or not codes[0]:
+        raise AuthError("redirect URL must contain exactly one authorization code")
+    return codes[0]
+
+
+def _run_manual_flow(
+    flow: Any, *, input_func: Optional[Callable[[str], str]] = None
+) -> Any:
+    """Run installed-app consent without requiring a reachable local server.
+
+    Android Browser may not be able to connect to Termux's loopback port. In
+    that case the full callback URL remains in the browser address bar; the
+    creator pastes it into the hidden Termux prompt. The token endpoint is the
+    only network operation in this function.
+    """
+
+    if input_func is None:
+        input_func = getpass.getpass
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+        sock.bind(("127.0.0.1", 0))
+        port = sock.getsockname()[1]
+    redirect_uri = f"http://127.0.0.1:{port}/"
+    flow.redirect_uri = redirect_uri
+    auth_url, state = flow.authorization_url()
+    if not isinstance(state, str) or not state:
+        raise AuthError("could not create a safe authorization state")
+
+    print("Open this URL in your phone browser:", flush=True)
+    print(auth_url, flush=True)
+    print(
+        "After approving, copy the FULL address-bar URL. If the browser shows "
+        "a connection error, copy it anyway. Paste it at the hidden prompt; "
+        "do not paste it into chat.",
+        flush=True,
+    )
+    try:
+        response = input_func("Redirect URL: ")
+    except (EOFError, KeyboardInterrupt):
+        raise AuthError("consent cancelled; no token was saved") from None
+    if not isinstance(response, str):
+        raise AuthError("no redirect URL was provided")
+    code = _manual_authorization_code(
+        response.strip(), expected_state=state, redirect_uri=redirect_uri
+    )
+
+    # Passing the validated code avoids rewriting the HTTP callback URL. The
+    # flow retains the matching loopback redirect URI and PKCE verifier.
+    flow.fetch_token(code=code)
+    credentials = flow.credentials
+    if credentials is None:
+        raise AuthError("Google did not return credentials")
+    return credentials
 
 
 def _save_credentials(token_path: Path, credentials: Any) -> None:
@@ -60,11 +156,13 @@ def load_or_consent(
     *,
     scopes: Sequence[str] = DEFAULT_SCOPES,
     open_browser: bool = True,
+    manual_flow: bool = False,
 ) -> Any:
     """Return valid credentials, refreshing or consenting only when needed.
 
     Google imports are lazy so importing this module (or running a config dry
-    run) does not require the Google packages to be installed.
+    run) does not require the Google packages to be installed. ``manual_flow``
+    uses the phone-friendly copied-redirect flow instead of a local listener.
     """
 
     from google.auth.exceptions import RefreshError
@@ -120,9 +218,12 @@ def load_or_consent(
     flow = InstalledAppFlow.from_client_secrets_file(
         str(client_path), list(scopes)
     )
-    # With open_browser=False, google-auth-oauthlib prints the consent URL for
-    # manual opening, which is useful on Termux.  No token is printed either way.
-    credentials = flow.run_local_server(port=0, open_browser=open_browser)
+    if manual_flow:
+        credentials = _run_manual_flow(flow)
+    else:
+        # With open_browser=False, google-auth-oauthlib prints the consent URL
+        # for manual opening. No token is printed in either mode.
+        credentials = flow.run_local_server(port=0, open_browser=open_browser)
     _save_credentials(token_path, credentials)
     return credentials
 
@@ -158,6 +259,16 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Print the consent URL instead of asking the OS to open a browser",
     )
+    parser.add_argument(
+        "--phone",
+        action="store_true",
+        help="Use manual redirect-URL paste flow suitable for Termux/Android Browser",
+    )
+    parser.add_argument(
+        "--consent-only",
+        action="store_true",
+        help="Load or create OAuth credentials without calling channels.list",
+    )
     return parser
 
 
@@ -165,8 +276,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         credentials = load_or_consent(
-            Path(args.secrets_dir), open_browser=not args.no_browser
+            Path(args.secrets_dir),
+            open_browser=not args.no_browser,
+            manual_flow=args.phone,
         )
+        if args.consent_only:
+            print("OAuth credentials are ready; no YouTube API call was made.")
+            return 0
         identity = channel_identity(credentials)
     except (AuthError, FileNotFoundError) as exc:
         print(f"Authentication stopped: {exc}", file=sys.stderr)
