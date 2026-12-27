@@ -1,9 +1,10 @@
 # CoderAnimeMe YouTube upload tools
 
-> **Status: auth helper, zero-call validator, and offline-tested private resumable
-> insert executor.** No live upload has been performed or authorized. Processing
-> checks, thumbnails, captions, publishing, and website updates remain separate
-> manual/staged work; they are not claimed as automated here.
+> **Status: auth helper, zero-call validator, offline-tested private resumable
+> insert executor, and offline-tested processing/thumbnail finisher.** The
+> disposable `api-test` private upload completed successfully. Live processing,
+> thumbnail application, captions, publishing, and website updates remain
+> separately gated; they are not claimed as completed here.
 
 This directory follows `docs/youtube-upload-automation/`. Keep the ordering:
 auth → dry-run → private test → real draft. Do not skip the safety gates.
@@ -17,6 +18,8 @@ auth → dry-run → private test → real draft. Do not skip the safety gates.
 - Dry-run never imports Google auth/client libraries and never makes an API
   call. Live execution requires both `--execute` and `--allow-live-upload`;
   either flag alone refuses before authentication or an API request.
+- Finishing is a separate stage: live processing/thumbnail calls require both
+  `--execute` and `--allow-live-finish`, and never imply another upload.
 - Execution uses a saved token with exactly the two initial scopes and never
   starts a new consent flow. A missing, unreadable, expired-unrefreshable, or
   differently-scoped token requires deliberate re-consent first.
@@ -120,7 +123,7 @@ Validation refuses, with a non-zero exit and no API calls:
 `--publish-now` only relaxes validation of an explicitly public config; it does
 not perform an upload or override the private default.
 
-## Lesson 3 — private resumable insert (offline-tested; not run)
+## Lesson 3 — private resumable insert (offline-tested; api-test completed)
 
 After the separate creator authorization, Gate-3 review, and saved-token check,
 the execution syntax is:
@@ -134,10 +137,13 @@ python3 -m tools.youtube.publish_video \
   --secrets-dir ~/.coderanimeme-youtube-channel
 ```
 
-**This command has not been run for the `api-test` package.** The flags are an
-intentional live-upload authorization mechanism, not a request to run it now.
-Use the secrets directory containing the approved saved token; do not paste its
-contents into chat or this repository.
+The command above is a syntax reference, **not a request to run another insert**.
+The disposable `api-test` upload was run once with explicit authorization and
+returned video ID `d6IF_1HrPJc` and URL
+https://www.youtube.com/watch?v=d6IF_1HrPJc. Do not rerun the insert command;
+the existing result file is the duplicate-upload guard. Use the secrets
+directory containing the approved saved token, and never paste its contents
+into chat or this repository.
 
 The executor sends only `videos.insert` with `snippet,status`, a resumable MP4
 media body, and `privacyStatus: "private"`. It retries only bounded transient
@@ -156,6 +162,34 @@ publishing, or website registration happened. Complete and visually review those
 steps in YouTube Studio, then use the recorded URL for the separate website
 update.
 
+## Lesson 4 — processing + thumbnail finisher (offline-tested; not run)
+
+`finish.py` is separate from the insert command. It requires an existing
+`publish-result.json`, matches the YouTube video ID and local file hash, polls
+`videos.list`, and only then optionally calls `thumbnails.set` and verifies
+`contentDetails.hasCustomThumbnail`. It never inserts, publishes, or updates the
+website. Live finishing requires both `--execute` and `--allow-live-finish`;
+those flags have **not** been authorized for the test video.
+
+The zero-call plan for the completed test upload is:
+
+```bash
+python3 -m tools.youtube.finish \
+  --config "$HOME/youtube-test/publish-config.json" \
+  --video-id d6IF_1HrPJc \
+  --base-dir "$HOME/youtube-test" \
+  --secrets-dir "$HOME/.coderanimeme-youtube-channel" \
+  --dry-run \
+  --apply-thumbnail
+```
+
+The plan reports processing polls at 1 unit each, thumbnail application at 50
+units, and one verification read. Processing must reach `succeeded` before a
+thumbnail request. An existing or unknown thumbnail state is refused rather
+than overwritten. A thumbnail request is never blind-retried after a transport
+error; inspect Studio and the result record first. Processing/thumbnail state
+is saved atomically, while Studio visual review remains manual.
+
 ## Tests
 
 The tests use only Python's standard library and fake services; they make no
@@ -168,15 +202,16 @@ python3 -m unittest discover -s tools/youtube/tests -v
 They cover valid request construction, pair configs, refusal rules, schedule
 parsing, file checks, duplicate IDs, existing-result hashes, CLI exit behavior,
 private insert execution, scope checks, consent refusal, result-file refusal,
-and bounded resumable retries using fake services.
+bounded resumable retries, processing polls, thumbnail ordering/verification,
+and finish-stage authorization using fake services.
 
 ## Next staged work
 
 1. T0 identity and T1 zero-call dry run are complete for the disposable test
    package; the current saved-token directory is
    `~/.coderanimeme-youtube-channel`.
-2. T2 live private upload remains pending separate authorization. Run the
-   offline suite first, review the dry run, and only then authorize the test
-   upload explicitly.
-3. After an authorized upload, perform processing/thumbnail checks and Studio
-   visual review before any later publishing or website update.
+2. T2's private `api-test` upload completed as `d6IF_1HrPJc`; Studio visual
+   review is still required. Do not upload it again.
+3. The T3 processing/thumbnail implementation is offline-tested only. Live
+   finishing requires separate authorization and Studio verification before
+   any later publishing or website update.

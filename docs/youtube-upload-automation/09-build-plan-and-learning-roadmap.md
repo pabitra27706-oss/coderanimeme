@@ -50,16 +50,19 @@ disclosure flag, `public` without `--publish-now`) are all refused with
 quota page unchanged.
 
 ### Lesson 3 — Private test upload *(the official sample, adapted)*
-`upload.py` now implements the chunked `MediaFileUpload` loop with bounded
+`upload.py` implements the chunked `MediaFileUpload` loop with bounded
 5xx/network retries and no automatic retry before a resumable session URI
-exists. Offline fake-service tests cover the refusal and retry paths. The live
-5–10 s test clip remains **unauthorized and unrun** until separate approval;
-checklist T2 (doc 08) still requires Studio verification.
+exists. Offline fake-service tests cover the refusal and retry paths. The
+disposable `api-test` private upload completed as `d6IF_1HrPJc`; do not insert
+it again. Checklist T2 (doc 08) still requires Studio visual verification.
 
 ### Lesson 4 — Processing + thumbnail
-Add the poll loop (30–60 s, 1 unit each) and `thumbnails.set` after
-`succeeded`. Verify `hasCustomThumbnail`.
-**Accept:** T3 passes for a landscape test image.
+`finish.py` now provides an offline-tested 30–60 s poll loop (1 unit each),
+thumbnail validation, `thumbnails.set` only after `succeeded`, and
+`hasCustomThumbnail` verification. It has a separate zero-call dry run and
+two-flag live guard. **Accept:** offline fake-service tests pass; live T3 still
+requires separate authorization and Studio verification for a landscape test
+image.
 
 ### Lesson 5 — Full metadata, long-form test config
 Drive title/description-file/tags/category/disclosure from config (mirror
@@ -94,7 +97,7 @@ tools/youtube/
 ├─ publish_video.py        # implemented: zero-call dry run + two-flag private execution
 ├─ auth.py                 # implemented Lesson 1 load-or-consent + identity helper
 ├─ upload.py               # implemented Lesson 3: resumable private insert + offline tests
-├─ finish.py               # future Lesson 4+: processing/thumbnail/Stage-2 finish
+├─ finish.py               # implemented Lesson 4 offline processing/thumbnail finisher
 ├─ config.py               # implemented Lesson 2 validation + refusal rules
 ├─ requirements.txt        # google-api-python-client, google-auth-oauthlib, google-auth-httplib2
 └─ README.md               # usage + pointer back to docs/youtube-upload-automation/

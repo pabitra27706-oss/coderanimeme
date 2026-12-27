@@ -5,11 +5,13 @@
 > how to set it up safely, and how it would slot into the existing
 > [../youtube-workflow/](../youtube-workflow/README.md) Gates/Phases.
 >
-> **Status (27 Dec 2026): INITIAL AUTH + DRY-RUN FOUNDATION.** `tools/youtube/`
-> now contains an OAuth helper and a zero-call config validator. Upload execution
-> and live API testing are not included yet.
+> **Status (27 Dec 2026): OFFLINE UPLOAD + FINISH IMPLEMENTATION.** `tools/youtube/`
+> contains the OAuth helper, zero-call validator, private resumable insert, and
+> offline-tested processing/thumbnail finisher. The disposable `api-test` private
+> upload completed; live finishing, publishing, and website updates remain
+> separately gated.
 >
-> Created: **27 December 2026** · Branch: `arena/a601da27-coderanimeme`
+> Created: **27 December 2026** · Branch: `arena/6f6a58aa-coderanimeme`
 
 ## The one-sentence answer
 
