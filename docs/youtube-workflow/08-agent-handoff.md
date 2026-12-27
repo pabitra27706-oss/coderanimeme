@@ -10,6 +10,13 @@ A next agent must have access to this repository or the private Drive copy. An
 app being connected does not automatically give another chat access to this
 conversation or workspace.
 
+## Locations
+
+- GitHub repository: https://github.com/pabitra27706-oss/coderanimeme
+- Branch used for this handoff: `arena/6f6a58aa-coderanimeme`
+- Repository file: `docs/youtube-workflow/08-agent-handoff.md`
+- Private Drive copy: folder `CoderAnimeMe - Agent Handoff`, file `README.md`
+
 ## Completed packages — do not repeat
 
 - `real-test-001`: both Long and Short are already in YouTube Studio. Its public
