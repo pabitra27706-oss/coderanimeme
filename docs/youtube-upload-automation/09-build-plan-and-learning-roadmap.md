@@ -1,0 +1,133 @@
+# 09 — Build plan & learning roadmap (staged; nothing built yet)
+
+> Goal: turn the research into skill, one safe lesson at a time. Each
+> lesson ends with an acceptance check. **Do not skip ahead** — the ordering
+> is the safety system (auth → dry-run → private test → real draft).
+
+**Status: planning only.** No `tools/youtube/` code exists yet. When
+building starts, it happens on the creator's computer (see doc 01 for where
+secrets live); this repo receives the code + docs, never the secrets.
+
+## Prerequisites
+
+- A computer (Windows/macOS/Linux) with Python 3.9+ and `pip`
+  (Google's guide requires 3.7+; use a current 3.x). Phone-only is fine for
+  recording videos, but OAuth consent + uploads are PC work.
+- A virtual environment per project habit:
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate   | macOS/Linux: source .venv/bin/activate
+pip install --upgrade google-api-python-client google-auth-oauthlib google-auth-httplib2
+```
+
+- `client_secrets.json` ready per doc 01 (Personal mode recommended).
+
+## The lessons
+
+### Lesson 0 — Cloud setup *(docs 01–02, browser only)*
+Create the dedicated project, enable YouTube Data API v3, Desktop OAuth
+client, save `client_secrets.json` outside the repo.
+**Accept:** quota page shows defaults (100 uploads / 100 search / 10,000);
+`git check-ignore` passes for secret filenames.
+
+### Lesson 1 — Auth hello-world *(scope: start with `youtube.upload`)*
+Script: load-or-consent (`InstalledAppFlow.run_local_server(port=0)`),
+cache `token.json`, call `channels.list(part="snippet", mine=True)`,
+print channel title + ID. Study Google's official *Upload a Video* sample's
+auth half; write your own minimal version.
+**Accept:** second run needs no browser (silent refresh); wrong-account
+sign-in fails as expected under Personal mode; token file never printed.
+
+### Lesson 2 — Dry-run validator *(zero API calls)*
+Script: load a publish-config JSON (doc 07 schema), run every refusal rule
+(doc 07 §4), print the exact `videos.insert` body + quota estimate.
+**Accept:** crafted bad configs (long title, past `publishAt`, missing
+disclosure flag, `public` without `--publish-now`) are all refused with
+quota page unchanged.
+
+### Lesson 3 — Private test upload *(the official sample, adapted)*
+Adapt Google's sample `resumable_upload` loop (chunked
+`MediaFileUpload`, backoff on 5xx/network only, cap retries) to upload the
+5–10 s test clip as **private**. Print the returned video ID + URL.
+**Accept:** checklist T2 (doc 08) passes; mid-upload network kill resumes.
+
+### Lesson 4 — Processing + thumbnail
+Add the poll loop (30–60 s, 1 unit each) and `thumbnails.set` after
+`succeeded`. Verify `hasCustomThumbnail`.
+**Accept:** T3 passes for a landscape test image.
+
+### Lesson 5 — Full metadata, long-form test config
+Drive title/description-file/tags/category/disclosure from config (mirror
+the Video-007 example shape, test values). Save the insert response.
+**Accept:** T4 disclosure Yes/No both verified in Studio; response JSON
+hand-inspected (field present in write response, absent in `videos.list`).
+
+### Lesson 6 — Short test
+Portrait clip + `#shorts`; thumbnail strictly after `succeeded`.
+**Accept:** T6 passes incl. phone preview and `/shorts/` classification.
+
+### Lesson 7 — Stage 2 scopes *(deliberate re-consent)*
+Only if wanted: re-consent adding `youtube.force-ssl`, then add
+`captions.insert` (draft-first), `playlistItems.insert`, and
+`videos.update` publish/fix using read-modify-send-whole-part.
+**Accept:** T5 + T7 pass; title/description survive a publish update
+byte-for-byte; the broader-token leak drill (doc 08 §1) reviewed.
+
+### Lesson 8 — CoderAnimeMe wrapper + Phase-7 handoff
+Single entry point (e.g. `tools/youtube/publish_video.py --config <path>`)
+implementing doc 07 §4 refusals, §6 run order, manual-step reminder
+printouts (Related video edit URL), and `publish-result.json` output.
+Refactor lessons 1–7 into small modules; keep the official-sample-derived
+retry loop clearly attributed (Google samples are Apache-2.0 licensed).
+**Accept:** doc 08 §3 first-real-video gate executed on a Gate-3-approved
+pair; Arena completes Phase 7 from `publish-result.json` alone.
+
+## Planned file tree (future — do not create until Lesson 1)
+
+```
+tools/youtube/
+├─ publish_video.py        # CLI entry: --config, --dry-run, --publish-now
+├─ auth.py                 # load-or-consent, silent refresh, invalid_grant → relogin msg
+├─ upload.py               # resumable insert with backoff (adapted from Google sample)
+├─ finish.py               # processing poll, thumbnails.set, (Stage 2) captions/playlist/update
+├─ config.py               # publish-config validation + refusal rules (Lesson 2)
+├─ requirements.txt        # google-api-python-client, google-auth-oauthlib, google-auth-httplib2
+└─ README.md               # usage + pointer back to docs/youtube-upload-automation/
+
+~/.coderanimeme-youtube/   # OUTSIDE repo — secrets only
+├─ client_secrets.json
+└─ token.json
+```
+
+Design notes for whoever builds it:
+
+- One retry owner: set the HTTP transport's own retries to 1 (as Google's
+  sample does) and let `upload.py` own backoff policy.
+- All secret paths come from `--secrets-dir` (default
+  `~/.coderanimeme-youtube`), never from the config JSON.
+- Modules stay small and independently runnable (each lesson's script
+  remains usable as a diagnostic).
+- No web framework, no database, no scheduler daemon — a CLI the creator
+  runs at Gate 3. Scheduling is YouTube's `publishAt`, not cron.
+
+## Explicitly out of scope (for now)
+
+- Uploading without Gate-3 approval, auto-publishing public, or any
+  scheduled daemon/cron publishing.
+- Related-video setting and comment pinning (impossible via API — doc 05).
+- Multiple channels/projects, quota-extension audit paperwork, monetization
+  features. Revisit only if the channel's scale changes materially.
+- Browser automation of any kind.
+
+## Maintenance
+
+- Re-check SOURCES.md links + quota calculator at each build session;
+  update docs 02/06 if Google changes costs/scopes (they changed in
+  Dec 2025/Jun 2026 — they will change again).
+- Versioned record: note each lesson's completion + test-video cleanup in
+  `docs/youtube-workflow/WORKLOG-*.md` per existing habit.
+
+---
+
+**Sources:** [SOURCES.md](SOURCES.md) · **Index:** [README.md](README.md)

@@ -1,0 +1,33 @@
+{
+  "id": "video-007s",
+  "title": "I Love You 🐱💘 drawn with code #shorts",
+  "description": "One heart function, five hearts, falling mini hearts — and a cat at the end. Drawn entirely with Python Turtle code.",
+  "longDescription": "Turn 40°, walk forward, two 210° arcs… and the path closes into a perfect heart. Reuse it five times at different sizes and tilts, then let 18 tiny hearts rain from a starry sky. Grab the clean Short code (no comments) below, remix the MESSAGE line, and make it yours. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "python turtle",
+    "love heart",
+    "i love you cat",
+    "python shorts",
+    "coding for beginners",
+    "creative coding"
+  ],
+  "thumbnail": "assets/images/videos/video-007/thumbnail-short.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2026-12-29",
+  "duration": "00:31",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "love-hearts-short.py",
+      "path": "assets/code/video/video-007/short/love-hearts-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-007/short/love-hearts-short.py"
+    }
+  ]
+}

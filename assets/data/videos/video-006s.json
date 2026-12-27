@@ -1,0 +1,33 @@
+{
+  "id": "video-006s",
+  "title": "150 Arcs Weave a Rainbow 🌈 #shorts",
+  "description": "150 arcs on one invisible ring weave a glowing rainbow mandala — no images, just a small Python loop.",
+  "longDescription": "Sine and cosine place each arc on the ring, the heading aims it inward, and a 270° arc weaves the next strand — hue shifting violet → pink → red → orange → yellow → green every step. Grab the clean Short code (no comments) below and weave your own pattern. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "python turtle",
+    "rainbow mandala",
+    "python shorts",
+    "creative coding",
+    "generative art",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-006/thumbnail-short.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2026-12-28",
+  "duration": "00:28",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "rainbow-short.py",
+      "path": "assets/code/video/video-006/short/rainbow-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-006/short/rainbow-short.py"
+    }
+  ]
+}

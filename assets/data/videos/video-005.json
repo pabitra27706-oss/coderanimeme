@@ -1,0 +1,39 @@
+{
+  "id": "video-005",
+  "title": "One Recursive Function Grows a Cherry Blossom Tree 🌸 | Python Turtle Tutorial",
+  "description": "One recursive Python function grows a cherry blossom tree branch by branch — 511 branches, falling petals, and four seasons from the same code.",
+  "longDescription": "This cherry blossom tree was not drawn — it grew. One small function calls itself, smaller and smaller, until 511 branches bloom into a full pink canopy, then the petals fall. Learn recursion the visual way, then the magic trick: change ONE colour and the same code grows four seasons — spring, autumn, winter and neon night. Chapters: 00:00 The finished tree · 00:17 Imports, colours & helpers · 00:46 One branch · 01:11 The secret: recursion · 01:40 Falling petals · 02:03 main() & bloom · 02:23 Four seasons · 02:43 One branch makes the whole tree. Full code below — try depth 11 (careful, it explodes!) or a new turn angle for a weeping willow. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "python turtle",
+    "recursion python",
+    "fractal tree python",
+    "python tutorial for beginners",
+    "learn python",
+    "generative art python",
+    "draw with python",
+    "python cherry blossom",
+    "creative coding",
+    "coding for beginners",
+    "python animation",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-005/thumbnail-final.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2026-12-27",
+  "duration": "02:56",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "cherry_tree.py",
+      "path": "assets/code/video/video-005/cherry_tree.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-005/cherry_tree.py"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "video-005sa",
+  "title": "This Tree Grows Itself 🌸 Python Recursion Trick #shorts",
+  "description": "One Python function calling itself grows a whole cherry blossom tree — 511 branches later, a pink canopy with falling petals.",
+  "longDescription": "A branch walks forward, calls itself twice — smaller every time — and 511 branches later: blossom canopy + falling petals. That self-calling trick is recursion, the idea behind fractals and half of programming. Grab the clean Short code (no comments) below and grow your own grove. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "python turtle",
+    "recursion python",
+    "cherry blossom tree",
+    "python shorts",
+    "creative coding",
+    "generative art",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-005/thumbnail-short-a.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2026-12-27",
+  "duration": "00:27",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "tree-short.py",
+      "path": "assets/code/video/video-005/short/tree-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-005/short/tree-short.py"
+    }
+  ]
+}

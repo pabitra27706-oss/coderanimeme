@@ -6,3 +6,13 @@
 *_recordings*/
 videos-work/
 __pycache__/
+
+# YouTube upload automation secrets — NEVER commit (see docs/youtube-upload-automation/)
+client_secrets.json
+client_secret*.json
+token.json
+.env
+tools/youtube/.secrets/
+
+# Creator recordings + reference clips synced from Drive — never in Git
+google_drive/
