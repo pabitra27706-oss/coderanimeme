@@ -23,6 +23,9 @@ Method facts verified against Google's reference pages (Dec 2026):
 - **`videos.insert`** accepts `youtube`, `youtubepartner`,
   `youtube.force-ssl`, **or** `youtube.upload`.
 - **`thumbnails.set`** accepts the same four, including `youtube.upload`.
+- **`channels.list?mine=true`** and **`videos.list`** require `youtube.readonly`
+  or a broader scope; **`youtube.upload` alone is not sufficient** for channel
+  identity checks or processing-status/thumbnail verification polls.
 - **`videos.update`** accepts only `youtube`, `youtubepartner`,
   `youtube.force-ssl` — **not** `youtube.upload`.
 - **`captions.insert`** accepts only `youtube.force-ssl` / `youtubepartner`.
@@ -31,22 +34,24 @@ Method facts verified against Google's reference pages (Dec 2026):
 
 ### Recommended staging for CoderAnimeMe
 
-- **Stage 1 (learning): `youtube.upload` only.** Everything is decided at
-  insert time: title/description/tags/category, `privacyStatus` (use
-  `private` + optional `publishAt` scheduling), `containsSyntheticMedia`,
-  then the thumbnail after processing. No `videos.update` needed. Smallest
-  blast radius if the token ever leaks.
+- **Stage 1 (learning): `youtube.upload` + `youtube.readonly`.** Everything is
+  decided at insert time: title/description/tags/category, `privacyStatus` (use
+  `private` + optional `publishAt` scheduling), `containsSyntheticMedia`, then
+  the thumbnail after processing. The read scope permits the channel identity
+  check and processing/thumbnail verification polls. No `videos.update` is
+  needed. This avoids the broader edit/delete token while keeping the planned
+  checks possible.
 - **Stage 2 (optional, deliberate): add `youtube.force-ssl`** — only when
   you actually want API captions upload, playlist adds, or API-side
   publish/fix (`videos.update`). This is a conscious re-consent with a
   broader token: it can *delete* videos. Re-run consent, save the new
   token, store it with the same care.
 
-> Publishing path depends on this choice: with `youtube.upload` only, the
-> script either schedules at upload (`private` + `publishAt`) or hands a
-> private draft to you to publish in Studio. With `youtube.force-ssl` it
-> can also flip `private → public` itself via `videos.update` — see the
-> traps in [04](04-processing-thumbnail-captions-playlist-publish.md).
+> Publishing path depends on this choice: with Stage-1 scopes, the script either
+> schedules at upload (`private` + `publishAt`) or hands a private draft to you
+> to publish in Studio. With `youtube.force-ssl` it can also flip `private →
+> public` itself via `videos.update` — see the traps in
+> [04](04-processing-thumbnail-captions-playlist-publish.md).
 
 ## 2. Personal vs External/Testing vs Production — token lifetime
 
