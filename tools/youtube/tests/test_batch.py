@@ -243,12 +243,23 @@ class BatchTests(unittest.TestCase):
         error = caught.exception
         self.assertEqual(error.config_path, self.short_package.resolve())
         self.assertTrue(publish_result_path(self.long_package).exists())
-        self.assertFalse(publish_result_path(self.short_package).exists())
+        # The failed package keeps only its pre-upload pending attempt marker
+        # (no videoId): a blind retry is refused until Studio is checked, so
+        # a crash after YouTube accepts an insert cannot cause a duplicate.
+        short_result = json.loads(
+            publish_result_path(self.short_package).read_text(encoding="utf-8")
+        )
+        pending = short_result["videos"]["short-001"]
+        self.assertEqual(pending["attemptState"], "pending")
+        self.assertIsNone(pending["videoId"])
         self.assertIn(
             "long-001", error.results[self.long_package.resolve()]["videos"]
         )
         self.assertEqual(
-            error.results[self.short_package.resolve()]["videos"], {}
+            error.results[self.short_package.resolve()]["videos"]["short-001"][
+                "attemptState"
+            ],
+            "pending",
         )
 
     def test_cli_accepts_multiple_config_paths_and_zero_call_dry_run(self):

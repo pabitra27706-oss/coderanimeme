@@ -281,6 +281,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
+    if args.dry_run and (args.execute or args.allow_live_upload):
+        print(
+            "REFUSED: --dry-run cannot be combined with --execute / "
+            "--allow-live-upload. Choose exactly one mode; no API calls were made.",
+            file=sys.stderr,
+        )
+        return 2
     if not args.dry_run and not (args.execute and args.allow_live_upload):
         print(
             "REFUSED: live upload requires both --execute and --allow-live-upload. "

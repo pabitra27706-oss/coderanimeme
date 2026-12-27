@@ -36,7 +36,12 @@
 4. **Arena edits** — inspect (ffprobe) → voiceover → hook/typing/payoff assembly, captions,
    −14 LUFS → frames → 2 thumbnail candidates from the *real* result frame → 🚦 **Gate 2**
 5. **Final render + upload package** → 🚦 **Gate 3** (user plays the file)
-6. **User publishes** on YouTube, sends URL
+6. **User publishes** on YouTube, sends URL — **or** runs the one strict pipeline
+   command (`tools/youtube/pipeline.py`: private upload → processing/thumbnail →
+   optional captions/publish/playlist → site handoff files) after Gate 3, with
+   each live stage explicitly authorized in that command; minimum creator work
+   is: record clips → place finals in the Drive pack → watch/approve → run the
+   single command Arena gives → spot-check Studio. Never both routes for one video.
 7. **Arena archives** — site JSON/index/code/thumbnail, validate JSON, commit+push (current branch)
 8. **Review at 7 days** — Shorts: viewed-vs-swiped + %viewed/loop; Long: CTR + retention. Log the lesson.
 

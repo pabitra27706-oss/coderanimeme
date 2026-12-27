@@ -147,7 +147,9 @@ class DriveValidateTests(unittest.TestCase):
         self.assertNotIn("--execute", command)
         self.assertNotIn("--allow-live-upload", command)
         self.assertEqual(command.count("--config"), 1)
-        self.assertIn("No YouTube upload was attempted", stdout)
+        # stdout stays pure JSON; the human summary goes to stderr.
+        self.assertIn("No YouTube upload was attempted", stderr)
+        json.loads(stdout)
 
     def test_transient_disconnect_is_retried_with_fresh_download(self):
         class DisconnectingResponse(io.BytesIO):
@@ -219,6 +221,31 @@ class DriveValidateTests(unittest.TestCase):
             self.assertIn("--dry-run", command)
             self.assertNotIn("--execute", command)
             self.assertNotIn("--allow-live-upload", command)
+
+    def test_absolute_asset_paths_inside_package_are_pinned(self):
+        # Configs prepared on another machine may carry absolute asset paths.
+        # They are accepted only when they resolve inside the package and are
+        # then matched against the manifest by package-relative path.
+        raw = json.loads(self.config)
+        raw["file"] = str(self.package / "03_exports/long.mp4")
+        raw["descriptionFile"] = str(
+            self.package / "04_upload-package/description.txt"
+        )
+        raw["thumbnailFile"] = str(
+            self.package / "04_upload-package/thumb.jpg"
+        )
+        absolute_config = json.dumps(raw).encode("utf-8")
+        self.payloads["config-id"] = absolute_config
+        entries = [
+            self.entry("config-id", "04_upload-package/publish-config.json", absolute_config)
+            if e["driveId"] == "config-id"
+            else e
+            for e in self.entries
+        ]
+        self.write_manifest(entries=entries)
+        code, stdout, stderr, _opener, _runner = self.run_main()
+        self.assertEqual(code, 0, stderr)
+        self.assertEqual(json.loads(stdout)["summary"]["videoCount"], 1)
 
     def test_existing_mismatch_is_not_overwritten_and_download_is_not_attempted(self):
         destination = self.package / "03_exports/long.mp4"

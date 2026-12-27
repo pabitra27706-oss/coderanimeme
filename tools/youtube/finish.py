@@ -267,8 +267,16 @@ def _validate_thumbnail(video: VideoConfig) -> Dict[str, Any]:
     width, height = _image_dimensions(path)
     if video.kind == "long" and (width, height) != (1280, 720):
         raise FinishError("long-form thumbnail must be exactly 1280x720")
-    if video.kind == "short" and height <= width:
-        raise FinishError("Short thumbnail must be portrait")
+    if video.kind == "short":
+        if height <= width:
+            raise FinishError("Short thumbnail must be portrait")
+        # Strict workflow: Short covers are 9:16 (e.g. 1080x1920, 720x1280).
+        # Any other portrait ratio would be cropped unpredictably by YouTube
+        # and the (never blind-retried) thumbnails.set call would be wasted.
+        if width * 16 != height * 9:
+            raise FinishError(
+                "Short thumbnail must be 9:16 portrait (e.g. 1080x1920)"
+            )
     return {"width": width, "height": height, "size": size}
 
 
@@ -654,6 +662,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     import sys
 
     args = build_parser().parse_args(argv)
+    if args.dry_run and (args.execute or args.allow_live_finish):
+        print(
+            "REFUSED: --dry-run cannot be combined with --execute / "
+            "--allow-live-finish. Choose exactly one mode; no API calls were made.",
+            file=sys.stderr,
+        )
+        return 2
     if not args.dry_run and not (args.execute and args.allow_live_finish):
         print(
             "REFUSED: live finishing requires both --execute and --allow-live-finish. "

@@ -234,6 +234,7 @@ def make_result_record(
         "fileSha256": file_sha256,
         "fileSize": file_size,
         "uploadedAt": timestamp,
+        "attemptState": "completed",
         "processingStatus": "pending",
         "thumbnailApplied": False,
         "captionsUploaded": False,
@@ -304,6 +305,72 @@ class _PreparedPublish:
     result_path: Path
     result: Dict[str, Any]
     file_metadata: Dict[str, Dict[str, Any]]
+    lock_path: Path
+
+
+def _lock_path_for(result_path: Path) -> Path:
+    return Path(result_path).parent / "publish-result.lock"
+
+
+def _acquire_lock(lock_path: Path) -> None:
+    """Take the exclusive per-package run lock; refuse concurrent runs.
+
+    The lock file is created with O_EXCL and released by the executor. A
+    leftover lock after a crash is deliberate: it forces a human/Studio review
+    before anyone deletes it and retries, instead of risking a duplicate upload.
+    """
+    try:
+        fd = os.open(str(lock_path), os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    except FileExistsError as exc:
+        raise UploadError(
+            f"run lock already exists: {lock_path}; another upload run may be "
+            "in progress or a previous run crashed — inspect YouTube Studio "
+            "and publish-result.json, then remove the lock only after review"
+        ) from exc
+    except OSError as exc:
+        raise UploadError(f"could not create run lock {lock_path}: {exc}") from exc
+    try:
+        stamp = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+        os.write(fd, f"pid={os.getpid()} acquiredAt={stamp}\n".encode("utf-8"))
+    except OSError:
+        pass
+    finally:
+        os.close(fd)
+
+
+def _release_lock(lock_path: Path) -> None:
+    try:
+        Path(lock_path).unlink(missing_ok=True)
+    except OSError:
+        pass
+
+
+def _pending_record(
+    video: VideoConfig, metadata: Dict[str, Any]
+) -> Dict[str, Any]:
+    """Attempt marker written *before* the first upload byte is sent.
+
+    If the process dies after YouTube accepts the insert but before the
+    success record is saved, this marker remains on disk with no videoId, so
+    config validation and the pipeline refuse a blind retry (duplicate risk)
+    until Studio has been checked. Mirrors finish.py's thumbnail attempt
+    marker. It deliberately has no URL/videoId: none is known yet.
+    """
+    timestamp = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    return {
+        "id": video.id,
+        "videoId": None,
+        "url": None,
+        "privacyAtUpload": video.privacy_status,
+        "publishedAt": None,
+        "attemptState": "pending",
+        "attemptedAt": timestamp,
+        "fileSha256": metadata["sha256"],
+        "fileSize": metadata["size"],
+        "processingStatus": "pending",
+        "thumbnailApplied": False,
+        "captionsUploaded": False,
+    }
 
 
 def _prepare_publish(
@@ -351,12 +418,16 @@ def _prepare_publish(
                 f"{config_path}: could not hash input for {video.id}"
             ) from exc
 
+    lock_path = _lock_path_for(result_path)
+    _acquire_lock(lock_path)
+
     return _PreparedPublish(
         config_path=config_path,
         videos=videos,
         result_path=result_path,
         result=result,
         file_metadata=file_metadata,
+        lock_path=lock_path,
     )
 
 
@@ -389,6 +460,17 @@ def _execute_prepared(
     sleep: Callable[[float], None],
 ) -> None:
     for video in prepared.videos:
+        metadata = prepared.file_metadata[video.id]
+        # Persist the attempt marker BEFORE any byte is sent. If saving it
+        # fails, refuse to upload at all (no unrecorded live insert).
+        prepared.result["videos"][video.id] = _pending_record(video, metadata)
+        try:
+            _write_result_atomic(prepared.result_path, prepared.result)
+        except Exception as exc:
+            raise UploadError(
+                f"upload attempt for {video.id} could not be recorded before "
+                "upload; refusing to upload"
+            ) from exc
         upload = upload_private_video(
             service,
             video,
@@ -396,7 +478,6 @@ def _execute_prepared(
             media_factory=media_factory,
             sleep=sleep,
         )
-        metadata = prepared.file_metadata[video.id]
         record = make_result_record(
             video,
             upload,
@@ -408,8 +489,9 @@ def _execute_prepared(
             _write_result_atomic(prepared.result_path, prepared.result)
         except Exception as exc:
             raise UploadError(
-                f"upload {video.id} succeeded but its result could not be saved; "
-                "inspect Studio before retrying"
+                f"upload {video.id} succeeded (videoId={record['videoId']}, "
+                f"url={record['url']}) but its result could not be saved; "
+                "inspect Studio before retrying — do not upload again blindly"
             ) from exc
 
 
@@ -434,15 +516,18 @@ def execute_publish(
     if not allow_live_upload:
         raise UploadError("live upload requires explicit authorization")
     prepared = _prepare_publish(config_path, videos, force_new=force_new)
-    service = _load_service(secrets_dir, credentials_loader, service_factory)
-    _execute_prepared(
-        prepared,
-        service,
-        allow_live_upload=allow_live_upload,
-        media_factory=media_factory,
-        sleep=sleep,
-    )
-    return prepared.result
+    try:
+        service = _load_service(secrets_dir, credentials_loader, service_factory)
+        _execute_prepared(
+            prepared,
+            service,
+            allow_live_upload=allow_live_upload,
+            media_factory=media_factory,
+            sleep=sleep,
+        )
+        return prepared.result
+    finally:
+        _release_lock(prepared.lock_path)
 
 
 def execute_publish_batch(
@@ -477,43 +562,49 @@ def execute_publish_batch(
     prepared_packages = []
     result_paths = set()
     video_ids = set()
-    for config_path, videos in packages:
-        result_path = publish_result_path(config_path)
-        if result_path in result_paths:
-            raise UploadError(
-                f"batch configs {config_path} and an earlier config resolve to "
-                f"the same result file: {result_path}; use separate package "
-                "folders or one combined config"
+    try:
+        for config_path, videos in packages:
+            result_path = publish_result_path(config_path)
+            if result_path in result_paths:
+                raise UploadError(
+                    f"batch configs {config_path} and an earlier config resolve to "
+                    f"the same result file: {result_path}; use separate package "
+                    "folders or one combined config"
+                )
+            prepared = _prepare_publish(config_path, videos, force_new=force_new)
+            prepared_packages.append(prepared)
+            duplicate_ids = video_ids.intersection(
+                video.id for video in prepared.videos
             )
-        prepared = _prepare_publish(config_path, videos, force_new=force_new)
-        duplicate_ids = video_ids.intersection(
-            video.id for video in prepared.videos
-        )
-        if duplicate_ids:
-            raise UploadError(
-                "duplicate video IDs across batch: "
-                + ", ".join(sorted(duplicate_ids))
-            )
-        result_paths.add(prepared.result_path)
-        video_ids.update(video.id for video in prepared.videos)
-        prepared_packages.append(prepared)
+            if duplicate_ids:
+                raise UploadError(
+                    "duplicate video IDs across batch: "
+                    + ", ".join(sorted(duplicate_ids))
+                )
+            result_paths.add(prepared.result_path)
+            video_ids.update(video.id for video in prepared.videos)
 
-    service = _load_service(secrets_dir, credentials_loader, service_factory)
-    results = {
-        prepared.config_path: prepared.result for prepared in prepared_packages
-    }
-    for prepared in prepared_packages:
-        try:
-            _execute_prepared(
-                prepared,
-                service,
-                allow_live_upload=allow_live_upload,
-                media_factory=media_factory,
-                sleep=sleep,
-            )
-        except Exception as exc:
-            # Earlier configs have already written their own atomic results.
-            # Keep those results attached so the CLI can report a partial batch
-            # without printing Google response/credential details.
-            raise BatchUploadError(prepared.config_path, results, exc) from exc
-    return results
+        service = _load_service(secrets_dir, credentials_loader, service_factory)
+        results = {
+            prepared.config_path: prepared.result for prepared in prepared_packages
+        }
+        for prepared in prepared_packages:
+            try:
+                _execute_prepared(
+                    prepared,
+                    service,
+                    allow_live_upload=allow_live_upload,
+                    media_factory=media_factory,
+                    sleep=sleep,
+                )
+            except Exception as exc:
+                # Earlier configs have already written their own atomic results.
+                # Keep those results attached so the CLI can report a partial
+                # batch without printing Google response/credential details.
+                raise BatchUploadError(
+                    prepared.config_path, results, exc
+                ) from exc
+        return results
+    finally:
+        for prepared in prepared_packages:
+            _release_lock(prepared.lock_path)

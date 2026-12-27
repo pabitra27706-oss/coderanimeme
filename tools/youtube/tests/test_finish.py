@@ -255,6 +255,25 @@ class FinishTests(unittest.TestCase):
                 prepare.assert_not_called()
                 self.assertIn("both --execute and --allow-live-finish", stderr.getvalue())
 
+        # --dry-run combined with live flags is refused outright (no prepare).
+        with patch("tools.youtube.finish.prepare_finish") as prepare:
+            stderr = io.StringIO()
+            with redirect_stderr(stderr):
+                code = finish_main(
+                    [
+                        "--config",
+                        str(self.config_path),
+                        "--video-id",
+                        VIDEO_ID,
+                        "--dry-run",
+                        "--execute",
+                        "--allow-live-finish",
+                    ]
+                )
+            self.assertEqual(code, 2)
+            prepare.assert_not_called()
+            self.assertIn("cannot be combined", stderr.getvalue())
+
     def test_processing_success_without_thumbnail_does_not_call_thumbnails(self):
         service = FakeService([video_response("processing"), video_response("succeeded")])
         context = self.prepare()

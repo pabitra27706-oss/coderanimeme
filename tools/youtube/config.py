@@ -28,6 +28,10 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple, cast
 ALLOWED_PRIVACY_STATUSES = {"private", "unlisted", "public"}
 ALLOWED_KINDS = {"long", "short"}
 THUMBNAIL_SUFFIXES = {".jpg", ".jpeg", ".png"}
+VIDEO_SUFFIXES = {".mp4", ".mov", ".webm", ".mkv"}
+CAPTION_SUFFIXES = {".srt"}
+MAX_DESCRIPTION_CHARS = 5000
+MAX_TAGS_CHARS = 500
 SAFE_VIDEO_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]*$")
 
 
@@ -112,6 +116,9 @@ def _parse_rfc3339(value: str) -> datetime:
     """Parse RFC-3339 and require an explicit offset or Z."""
 
     text = value.strip()
+    if " " in text:
+        # datetime.fromisoformat accepts a space separator; RFC 3339 requires T.
+        raise ValueError("timestamp must use the RFC-3339 'T' separator")
     if text.endswith(("Z", "z")):
         text = text[:-1] + "+00:00"
     parsed = datetime.fromisoformat(text)
@@ -196,6 +203,10 @@ def validate_video(
         errors=errors,
     )
     if video_path is not None:
+        if video_path.suffix.lower() not in VIDEO_SUFFIXES:
+            _add_error(
+                errors, label, "file", "must be an .mp4, .mov, .webm, or .mkv file"
+            )
         _check_nonempty_file(video_path, label=label, field="file", errors=errors)
 
     description_path = _path_value(
@@ -215,6 +226,14 @@ def validate_video(
                 _add_error(
                     errors, label, "descriptionFile", "file contains no text"
                 )
+            elif len(description) > MAX_DESCRIPTION_CHARS:
+                _add_error(
+                    errors,
+                    label,
+                    "descriptionFile",
+                    f"must be at most {MAX_DESCRIPTION_CHARS} characters "
+                    f"(got {len(description)})",
+                )
         except (OSError, UnicodeError) as exc:
             _add_error(
                 errors, label, "descriptionFile", f"cannot read UTF-8 text: {exc}"
@@ -222,8 +241,8 @@ def validate_video(
 
     tags_raw = raw.get("tags")
     tags: List[str] = []
-    if not isinstance(tags_raw, list):
-        _add_error(errors, label, "tags", "must be an array of strings")
+    if not isinstance(tags_raw, list) or not tags_raw:
+        _add_error(errors, label, "tags", "must be a non-empty array of strings")
     else:
         for index, tag in enumerate(tags_raw):
             if not isinstance(tag, str) or not tag.strip():
@@ -232,6 +251,13 @@ def validate_video(
                 )
             else:
                 tags.append(tag)
+        if tags and len(",".join(tags)) > MAX_TAGS_CHARS:
+            _add_error(
+                errors,
+                label,
+                "tags",
+                f"combined tags must be at most {MAX_TAGS_CHARS} characters",
+            )
 
     category_id = raw.get("categoryId")
     if category_id is None or (isinstance(category_id, str) and not category_id.strip()):
@@ -332,21 +358,40 @@ def validate_video(
             required=False,
         )
         if captions_path is not None:
+            if captions_path.suffix.lower() not in CAPTION_SUFFIXES:
+                _add_error(
+                    errors, label, "captionsFile", "must be an .srt file"
+                )
             _check_nonempty_file(
                 captions_path, label=label, field="captionsFile", errors=errors
             )
 
     playlist_id = _optional_string(raw, "playlistId", label, errors)
+    if isinstance(playlist_id, str):
+        if not playlist_id.strip():
+            _add_error(errors, label, "playlistId", "must not be empty")
+            playlist_id = None
+        else:
+            playlist_id = playlist_id.strip()
     related_long_video_id = _optional_string(
         raw, "relatedLongVideoId", label, errors
     )
+    if isinstance(related_long_video_id, str):
+        if not related_long_video_id.strip():
+            _add_error(errors, label, "relatedLongVideoId", "must not be empty")
+            related_long_video_id = None
+        else:
+            related_long_video_id = related_long_video_id.strip()
 
-    notify_subscribers = raw.get("notifySubscribers", True)
+    # Private-first default: an omitted flag must never notify subscribers.
+    # This matches prepare_batch's default so the same manifest/config behaves
+    # identically through every entry point.
+    notify_subscribers = raw.get("notifySubscribers", False)
     if type(notify_subscribers) is not bool:
         _add_error(
             errors, label, "notifySubscribers", "must be true or false"
         )
-        notify_subscribers = True
+        notify_subscribers = False
 
     if errors:
         raise ConfigValidationError(errors)
@@ -445,6 +490,16 @@ def _existing_result_errors(videos: Sequence[VideoConfig], result_path: Path) ->
             errors.append(
                 f"{video.id}: publish-result.json already exists but has no entry "
                 "for this video; use --force-new only for an intentional new upload"
+            )
+            continue
+        if entry.get("attemptState") == "pending":
+            # A previous run wrote its attempt marker but never recorded a
+            # completed upload. YouTube may already hold this video: refuse
+            # until the creator checks Studio, even if the hash matches.
+            errors.append(
+                f"{video.id}: publish-result.json shows a pending upload attempt "
+                "with no recorded video; inspect YouTube Studio before any retry; "
+                "use --force-new only after that review"
             )
             continue
         recorded_hash = entry.get("fileSha256") or entry.get("fileHash")

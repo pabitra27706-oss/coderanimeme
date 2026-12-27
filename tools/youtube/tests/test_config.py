@@ -88,6 +88,32 @@ class PublishConfigTests(unittest.TestCase):
         self.assertEqual(payload["apiCallsMade"], 0)
         self.assertEqual(payload["summary"]["videosInsertCalls"], 1)
 
+    def test_overlong_description_and_tags_are_refused(self):
+        long_desc = self.root / "long-description.txt"
+        long_desc.write_text("y" * 5001, encoding="utf-8")
+        self.assert_refused(
+            self.valid_video(descriptionFile="long-description.txt"), "5000"
+        )
+        self.assert_refused(self.valid_video(tags=["t" * 501]), "combined tags")
+
+    def test_empty_tags_non_srt_captions_and_wrong_video_type_are_refused(self):
+        self.assert_refused(self.valid_video(tags=[]), "non-empty array")
+        self.assert_refused(
+            self.valid_video(captionsFile="thumbnail.jpg"), ".srt file"
+        )
+        self.assert_refused(self.valid_video(file="description.txt"), ".mp4")
+
+    def test_publish_at_space_separator_is_refused(self):
+        self.assert_refused(
+            self.valid_video(publishAt="2026-12-28 12:00:00Z"), "T"
+        )
+
+    def test_notify_subscribers_defaults_to_false_when_omitted(self):
+        value = self.valid_video()
+        del value["notifySubscribers"]
+        videos = self.load(value)
+        self.assertFalse(videos[0].notify_subscribers)
+
     def test_missing_privacy_defaults_to_private(self):
         value = self.valid_video()
         del value["privacyStatus"]

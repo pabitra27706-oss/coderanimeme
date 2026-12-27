@@ -93,11 +93,36 @@ def _read_manifest(manifest_path: Path) -> Dict[str, Any]:
     return data
 
 
-def _write_new_text(path: Path, text: str) -> None:
-    """Write a new file without ever replacing an existing user file."""
+def _write_new_text(
+    path: Path, text: str, created: Optional[List[Path]] = None
+) -> None:
+    """Write a new file without ever replacing an existing user file.
+
+    The path is registered in ``created`` immediately after the exclusive
+    open succeeds — before any bytes are written — so a mid-write failure
+    (e.g. disk full) still cleans up the partial file we created, while a
+    pre-existing file (open "x" refuses) is never registered or deleted.
+    """
     with path.open("x", encoding="utf-8") as handle:
+        if created is not None:
+            created.append(path)
         handle.write(text)
         handle.flush()
+
+
+def _config_path_value(source: Path, output_dir: Path) -> str:
+    """Store a portable relative path when the asset lives under the output
+    directory; fall back to the absolute path otherwise.
+
+    Relative paths keep the prepared config usable after the package is moved
+    (PC → Drive → Termux) and let drive_validate pin it by package-relative
+    path. Absolute fallbacks remain supported by the validator's --base-dir
+    resolution and by drive_validate for assets inside the package.
+    """
+    try:
+        return source.resolve().relative_to(output_dir.resolve()).as_posix()
+    except ValueError:
+        return str(source)
 
 
 def _remove_created(paths: Sequence[Path]) -> None:
@@ -224,7 +249,17 @@ def prepare_batch(
 
             output_description = output_path.parent / f"{video.id}-description.txt"
             final_raw = dict(raw)
-            final_raw["descriptionFile"] = str(output_description)
+            final_raw["descriptionFile"] = output_description.name
+            final_raw["file"] = _config_path_value(
+                video_path, output_path.parent
+            )
+            final_raw["thumbnailFile"] = _config_path_value(
+                thumbnail_path, output_path.parent
+            )
+            if final_raw.get("captionsFile") is not None:
+                final_raw["captionsFile"] = _config_path_value(
+                    Path(final_raw["captionsFile"]), output_path.parent
+                )
             prepared.append(
                 {
                     "video": video,
@@ -249,14 +284,15 @@ def prepare_batch(
     try:
         output_path.parent.mkdir(parents=True, exist_ok=True)
         for item in prepared:
-            _write_new_text(item["description_path"], item["description"])
-            created.append(item["description_path"])
+            _write_new_text(
+                item["description_path"], item["description"], created
+            )
         config_data = {"videos": [item["raw"] for item in prepared]}
         _write_new_text(
             output_path,
             json.dumps(config_data, ensure_ascii=False, indent=2) + "\n",
+            created,
         )
-        created.append(output_path)
 
         # Validate the exact files that will be used later, not just the temp
         # representations. This also checks the destination result-file guard.

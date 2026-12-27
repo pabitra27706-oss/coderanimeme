@@ -244,9 +244,23 @@ def _check_config_assets(package_dir: Path, data: Dict[str, Any]) -> List[Dict[s
             for field in ASSET_FIELDS:
                 if field not in video or video[field] is None:
                     continue
-                relative = _relative_path(
-                    video[field], f"{config_relative.as_posix()} videos[{index}].{field}"
-                )
+                raw_value = video[field]
+                if isinstance(raw_value, str) and Path(raw_value).is_absolute():
+                    # Configs prepared on another machine may carry absolute
+                    # paths. Accept them only when they resolve inside this
+                    # package, then pin by the package-relative path.
+                    resolved = Path(raw_value).expanduser().resolve()
+                    try:
+                        relative = resolved.relative_to(package_dir.resolve())
+                    except ValueError as exc:
+                        raise ValidationError(
+                            f"asset outside the package directory: {raw_value}"
+                        ) from exc
+                else:
+                    relative = _relative_path(
+                        raw_value,
+                        f"{config_relative.as_posix()} videos[{index}].{field}",
+                    )
                 if relative.as_posix() not in manifested:
                     raise ValidationError(
                         f"asset is not pinned by the manifest: {relative.as_posix()}"
@@ -350,6 +364,28 @@ def _run_zero_call_validation(package_dir: Path, data: Dict[str, Any], repo: Pat
     print(json.dumps(combined, ensure_ascii=False, indent=2))
 
 
+def download_package(package_dir: Path, manifest_path: Path) -> Dict[str, Any]:
+    """Verify/download every manifest-pinned file; return the manifest.
+
+    Shared with pipeline.py so the strict full-automation command can fetch a
+    Drive package as its first step with exactly the same pinning rules:
+    existing files are verified before anything downloads, hash/size
+    mismatches refuse without installing partial content.
+    """
+    package_dir = Path(package_dir).expanduser().resolve()
+    data = _load_manifest(Path(manifest_path).expanduser().resolve())
+    # Check every existing destination before downloading anything new.
+    for item in data["files"]:
+        destination = _destination(package_dir, item["path"])
+        if destination.exists():
+            _verify(destination, item["size"], item["sha256"])
+    for item in data["files"]:
+        destination = _destination(package_dir, item["path"])
+        if not destination.exists():
+            _download_file(package_dir, item)
+    return data
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         description="Download pinned Drive files and run only zero-call validation."
@@ -362,21 +398,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         package_dir = args.package_dir.expanduser().resolve()
         repo = args.repo.expanduser().resolve()
         _check_repo(repo)
-        data = _load_manifest(args.manifest.expanduser().resolve())
-        # Check every existing destination before downloading anything new.
-        for item in data["files"]:
-            destination = _destination(package_dir, item["path"])
-            if destination.exists():
-                _verify(destination, item["size"], item["sha256"])
-        for item in data["files"]:
-            destination = _destination(package_dir, item["path"])
-            if not destination.exists():
-                _download_file(package_dir, item)
+        data = download_package(package_dir, args.manifest)
         _run_zero_call_validation(package_dir, data, repo)
     except (ValidationError, OSError, ValueError) as exc:
         print(f"REFUSED — no YouTube upload was attempted: {exc}", file=sys.stderr)
         return 2
-    print("Drive download and zero-call validation complete. No YouTube upload was attempted.")
+    # Keep stdout pure JSON for parsers; the human summary goes to stderr.
+    print(
+        "Drive download and zero-call validation complete. "
+        "No YouTube upload was attempted.",
+        file=sys.stderr,
+    )
     return 0
 
 

@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 from tools.youtube.auth import (
     DEFAULT_SCOPES,
+    STAGE2_SCOPES,
     AuthError,
     _manual_authorization_code,
     _run_manual_flow,
@@ -127,6 +128,24 @@ class ManualOAuthTests(unittest.TestCase):
 
         self.assertEqual(result, 0)
         identity.assert_called_once_with(load.return_value)
+
+    def test_stage2_flag_requests_exact_stage2_scopes(self):
+        with patch("tools.youtube.auth.load_or_consent") as load:
+            load.return_value = object()
+            with redirect_stdout(io.StringIO()):
+                result = main(
+                    [
+                        "--secrets-dir",
+                        "/tmp/unused-oauth-dir",
+                        "--stage2",
+                        "--consent-only",
+                    ]
+                )
+        self.assertEqual(result, 0)
+        self.assertEqual(load.call_args.kwargs["scopes"], STAGE2_SCOPES)
+        self.assertTrue(
+            STAGE2_SCOPES[-1].endswith("youtube.force-ssl")
+        )
 
     def test_saved_token_scopes_are_checked_without_replacing_them(self):
         class FakeFlow:

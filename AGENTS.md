@@ -59,6 +59,17 @@
 - Preserve earlier results, refuse duplicate/collision cases, and never
   automatically repeat a successful upload after a partial failure.
 - Use separate per-video result files where a pair is uploaded.
+- The strict pipeline (`tools/youtube/pipeline.py`) is resume-safe by design:
+  a pre-upload pending marker + per-package run lock guard duplicates, and
+  re-running the exact same authorized command skips recorded uploads,
+  verified thumbnails, captions, publishes and playlist adds. Never delete a
+  leftover lock or pending marker without checking Studio first.
+- Pipeline captions/publish/playlist stages require a deliberate Stage-2
+  (`youtube.force-ssl`) re-consent token and their own explicit flags
+  (`--upload-captions`, `--publish-now`/`--publish-at` +
+  `--allow-live-publish`); the pipeline verifies the exact scope set before
+  spending upload quota. Website files it generates under `site/` are a
+  Phase-7 handoff only — an agent/creator still commits them deliberately.
 
 ## Repository work
 

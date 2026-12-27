@@ -28,6 +28,15 @@ DEFAULT_SCOPES: Tuple[str, ...] = (
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",
 )
+# Stage 2 is a deliberate, separate re-consent: youtube.force-ssl additionally
+# unlocks videos.update (publish/schedule), captions.insert, and
+# playlistItems.insert. It is broader (edit/delete level), so it must never be
+# requested silently online by the Stage-1 upload/finish executors — only via
+# an explicit `--stage2` consent run, and the pipeline verifies the exact
+# scope set before it spends any upload quota.
+STAGE2_SCOPES: Tuple[str, ...] = DEFAULT_SCOPES + (
+    "https://www.googleapis.com/auth/youtube.force-ssl",
+)
 DEFAULT_SECRETS_DIR = Path("~/.coderanimeme-youtube")
 
 
@@ -282,6 +291,12 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Load or create OAuth credentials without calling channels.list",
     )
+    parser.add_argument(
+        "--stage2",
+        action="store_true",
+        help="Request the broader Stage-2 scope set (adds youtube.force-ssl) "
+        "for publish/captions/playlist automation. Deliberate re-consent.",
+    )
     return parser
 
 
@@ -290,6 +305,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     try:
         credentials = load_or_consent(
             Path(args.secrets_dir),
+            scopes=STAGE2_SCOPES if args.stage2 else DEFAULT_SCOPES,
             open_browser=not args.no_browser,
             manual_flow=args.phone,
         )

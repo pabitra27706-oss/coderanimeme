@@ -1,11 +1,12 @@
 # CoderAnimeMe YouTube upload tools
 
 > **Status: auth helper, zero-call validator, offline-tested single- and
-> multi-config private resumable insert executors, and offline-tested
-> processing/thumbnail finisher.** The
-> disposable `api-test` private upload completed successfully. Live processing,
-> thumbnail application, captions, publishing, and website updates remain
-> separately gated; they are not claimed as completed here.
+> multi-config private resumable insert executors, offline-tested
+> processing/thumbnail finisher, Drive download validator, and the strict
+> end-to-end `pipeline.py` orchestrator (all offline-tested).** The
+> disposable `api-test` private upload completed successfully. Live
+> finishing/publishing were **not** run for the test video and remain
+> separately authorized stages; they are not claimed as completed here.
 
 This directory follows `docs/youtube-upload-automation/`. Keep the ordering:
 auth → dry-run → private test → real draft. Do not skip the safety gates.
@@ -19,11 +20,18 @@ auth → dry-run → private test → real draft. Do not skip the safety gates.
 - Dry-run never imports Google auth/client libraries and never makes an API
   call. Live execution requires both `--execute` and `--allow-live-upload`;
   either flag alone refuses before authentication or an API request.
+  Combining `--dry-run` with live flags is refused outright in every CLI.
 - Finishing is a separate stage: live processing/thumbnail calls require both
   `--execute` and `--allow-live-finish`, and never imply another upload.
 - Execution uses a saved token with exactly the two initial scopes and never
   starts a new consent flow. A missing, unreadable, expired-unrefreshable, or
-  differently-scoped token requires deliberate re-consent first.
+  differently-scoped token requires deliberate re-consent first. (The strict
+  pipeline below is the one exception that can use an exact Stage-2 token —
+  after verifying its scope set before any upload.)
+- Duplicate uploads are guarded three ways: a pending attempt marker is saved
+  *before* the first upload byte, a per-package run lock refuses concurrent
+  runs, and a completed `publish-result.json` (hash-checked) refuses re-runs.
+  A leftover marker/lock means "check Studio", never "retry blindly".
 - Keep `client_secrets.json` and `token.json` outside this repository, normally
   in `~/.coderanimeme-youtube/`. Never paste either file into chat or Drive.
 - The initial scopes are `youtube.upload` + `youtube.readonly`. The read scope
@@ -137,6 +145,8 @@ Validation refuses, with a non-zero exit and no API calls:
 
 - Gate 3 not explicitly approved;
 - empty/over-100-character titles or titles containing `<`/`>`;
+- descriptions over 5,000 characters, empty/oversized (>500 combined) tags,
+  non-video files, and non-`.srt` caption files;
 - missing category or non-boolean/missing disclosure and audience values;
 - past/naive/malformed `publishAt`, or scheduling with non-private privacy;
 - `public` without explicit `--publish-now`;
@@ -280,6 +290,102 @@ up to three total attempts with fresh temporary files; hash mismatches are
 refused without retrying or installing partial content. A successful validation
 reports `apiCallsMade: 0` and makes no YouTube request. If the video already
 exists in Studio, do not use this package for another upload.
+
+## Strict full pipeline — minimum creator work (`pipeline.py`)
+
+One authorized command runs the whole chain for one exact package:
+
+```
+[Drive download] -> prepare -> zero-call validate -> private upload ->
+processing poll -> thumbnail set+verify -> captions (optional) ->
+publish/schedule (optional) -> playlist (optional) -> website handoff files
+```
+
+Creator work per video is only: record the clips → put the final MP4s and
+package files in the Drive pack → **watch the finals (Gate 3)** → run the one
+command (printed/copy-pasted by the agent) → spot-check Studio. Everything
+else below is automated and resume-safe: re-running the same command skips
+recorded uploads, verified thumbnails, existing captions, completed
+publishes and playlist adds instead of repeating them.
+
+### One-time Stage-2 setup (only for captions/publish/playlist)
+
+Private upload + processing + thumbnail need only the Stage-1 token. For
+captions, publishing/scheduling and playlist adds, first do one deliberate
+broader-scope consent (this replaces the token in that secrets directory):
+
+```bash
+python3 -m tools.youtube.auth \
+  --secrets-dir ~/.coderanimeme-youtube-channel-stage2 \
+  --stage2 --phone --consent-only
+```
+
+### Plan first (zero API calls, no credentials loaded)
+
+```bash
+python3 -m tools.youtube.pipeline \
+  --config /path/to/publish-config.json \
+  --base-dir /path/to/package \
+  --gate3-approved \
+  --upload-captions --publish-now
+```
+
+(or `--manifest … --output …` instead of `--config` to prepare in the same
+run; add `--package-dir … --drive-manifest …` to download the pinned Drive
+package first.) The plan prints every stage, the required scope set, whether
+Stage-2 is needed, and the known quota estimate with `apiCallsMade: 0`.
+
+### Execute the private pipeline (Stage-1 token)
+
+```bash
+python3 -m tools.youtube.pipeline \
+  --config /path/to/publish-config.json \
+  --base-dir /path/to/package \
+  --gate3-approved \
+  --execute --allow-live-pipeline \
+  --secrets-dir ~/.coderanimeme-youtube-channel
+```
+
+### Execute with captions + publish (Stage-2 token, every flag explicit)
+
+```bash
+python3 -m tools.youtube.pipeline \
+  --config /path/to/publish-config.json \
+  --base-dir /path/to/package \
+  --gate3-approved \
+  --execute --allow-live-pipeline \
+  --upload-captions --add-to-playlist \
+  --publish-now --allow-live-publish \
+  --secrets-dir ~/.coderanimeme-youtube-channel-stage2
+```
+
+Use `--publish-at 2026-12-28T17:30:00Z` instead of `--publish-now` to
+schedule (the two are mutually exclusive; scheduling is applied only after
+processing + thumbnail succeed, so the video sits private with a future
+`publishAt`). `--add-to-playlist` requires a publish mode and a `playlistId`
+in the config. `--no-thumbnail` skips only the thumbnail step.
+
+Strictness notes:
+
+- Gate 3 is required on every run (`--gate3-approved` **and** each config's
+  `gate3Approved: true`); configs must be private with no `publishAt` — the
+  pipeline owns scheduling at its own stage.
+- The exact scope set for the requested stages is verified from the saved
+  token **before** any upload quota is spent; a Stage-1 token with publish
+  flags (or vice versa) refuses at preflight, and no new consent is started.
+- Publish uses one `videos.update` of the complete snippet/status parts
+  (resending `containsSyntheticMedia` from the approved config, since
+  `videos.list` does not return it) and verifies privacy/`publishAt` with a
+  follow-up read. Captions/playlist/thumbnail writes are each attempted once
+  after a read-check and are never blind-retried.
+- State lives in `pipeline-result.json` beside the config (git-ignored). On
+  any failure the stage + safe error are recorded there; fix the cause and
+  re-run the *same* command to resume. A pending upload marker or stale lock
+  always means "check Studio first".
+- Website output is a handoff, not an auto-commit: `site/<video-id>.json`
+  plus `site/index-entry.json` are written into the package for Phase 7
+  (copy code/thumbnail to the noted destinations, register in
+  `assets/data/index.json`, validate, commit on the current branch).
 
 ## Tests
 

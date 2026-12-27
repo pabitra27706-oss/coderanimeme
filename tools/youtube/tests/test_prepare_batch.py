@@ -84,7 +84,10 @@ class PrepareBatchTests(unittest.TestCase):
             self.assertEqual(video["privacyStatus"], "private")
             self.assertIsNone(video["publishAt"])
             self.assertIs(video["gate3Approved"], True)
-            self.assertTrue(Path(video["descriptionFile"]).is_absolute())
+            # Portable relative path inside the output package directory.
+            self.assertEqual(
+                video["descriptionFile"], f"{video['id']}-description.txt"
+            )
         self.assertEqual(
             (self.output.parent / "long-001-description.txt").read_text(
                 encoding="utf-8"
@@ -98,6 +101,41 @@ class PrepareBatchTests(unittest.TestCase):
             "Short description from an existing file",
         )
         self.assertFalse((self.output.parent / "publish-result.json").exists())
+
+    def test_assets_under_output_dir_use_relative_config_paths(self):
+        # Assets inside the output package directory are stored relative to
+        # it, so the prepared config stays valid after moving the package
+        # (PC -> Drive -> Termux) and can be pinned by drive_validate.
+        package_assets = self.output.parent / "assets"
+        package_assets.mkdir(parents=True)
+        (package_assets / "clip.mp4").write_bytes(b"offline clip")
+        (package_assets / "clip.jpg").write_bytes(b"offline thumb")
+        data = {
+            "videos": [
+                {
+                    "id": "long-001",
+                    "kind": "long",
+                    "file": "package/assets/clip.mp4",
+                    "title": "Offline long test",
+                    "description": "Portable description",
+                    "tags": ["offline"],
+                    "categoryId": "27",
+                    "selfDeclaredMadeForKids": False,
+                    "containsSyntheticMedia": True,
+                    "thumbnailFile": "package/assets/clip.jpg",
+                    "notifySubscribers": False,
+                }
+            ]
+        }
+        self.write_manifest(data)
+        prepare_batch(self.manifest, self.output, gate3_approved=True, now=self.now)
+        config = json.loads(self.output.read_text(encoding="utf-8"))
+        video = config["videos"][0]
+        self.assertEqual(video["file"], "assets/clip.mp4")
+        self.assertEqual(video["thumbnailFile"], "assets/clip.jpg")
+        self.assertEqual(video["descriptionFile"], "long-001-description.txt")
+        for field in ("file", "thumbnailFile", "descriptionFile"):
+            self.assertFalse(Path(video[field]).is_absolute(), field)
 
     def test_gate3_attestation_is_required_before_any_output(self):
         with self.assertRaises(PrepareError):

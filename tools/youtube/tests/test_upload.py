@@ -115,6 +115,32 @@ class UploadTests(unittest.TestCase):
         )
         return result, service, request, calls
 
+    def test_failed_upload_leaves_pending_attempt_marker(self):
+        # The marker is persisted BEFORE the first byte is sent, so a crash
+        # after YouTube accepts an insert still leaves a refuse-retry record.
+        request = FakeRequest([FakeHttpError(400)])
+        with self.assertRaises(UploadError):
+            self.execute(request=request)
+        saved = json.loads(
+            publish_result_path(self.config_path).read_text(encoding="utf-8")
+        )
+        pending = saved["videos"]["video-001"]
+        self.assertEqual(pending["attemptState"], "pending")
+        self.assertIsNone(pending["videoId"])
+        self.assertIsNone(pending["url"])
+        self.assertEqual(len(pending["fileSha256"]), 64)
+        # Handled failure releases the run lock; the marker stays on disk.
+        self.assertFalse((self.root / "publish-result.lock").exists())
+
+    def test_existing_run_lock_refuses_before_credentials(self):
+        lock = self.root / "publish-result.lock"
+        lock.write_text("pid=999999 acquiredAt=stale\n", encoding="utf-8")
+        with self.assertRaises(UploadError) as caught:
+            self.execute()
+        self.assertIn("run lock already exists", str(caught.exception))
+        self.assertTrue(lock.exists())
+        self.assertFalse(publish_result_path(self.config_path).exists())
+
     def test_execute_uploads_private_and_writes_actual_url_without_claiming_later_stages(self):
         request = FakeRequest(
             [(None, {"id": "abc_DEF-123", "status": {"uploadStatus": "uploaded"}})]

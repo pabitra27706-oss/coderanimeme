@@ -4,10 +4,14 @@
 > lesson ends with an acceptance check. **Do not skip ahead** — the ordering
 > is the safety system (auth → dry-run → private test → real draft).
 
-**Status: Lesson 1 auth helper and Lesson 2 dry-run validator are implemented;
-upload execution is not built yet.** No live API test has been performed. Code
-runs on the creator's computer (see doc 01 for where secrets live); this repo
-receives code + docs, never secrets.
+**Status: Lessons 1–4 are implemented and offline-tested** (auth helper,
+zero-call dry-run validator, private resumable insert executor, and the
+processing/thumbnail finisher), plus the batch preparation, Drive download +
+zero-call validation, and the strict end-to-end `pipeline.py` orchestrator.
+The one disposable `api-test` private upload completed live (`d6IF_1HrPJc`,
+do not repeat); live finishing/publishing remain separately authorized
+stages. Code runs on the creator's computer (see doc 01 for where secrets
+live); this repo receives code + docs, never secrets.
 
 ## Prerequisites
 
@@ -99,6 +103,9 @@ tools/youtube/
 ├─ upload.py               # implemented Lesson 3: resumable private insert + offline tests
 ├─ finish.py               # implemented Lesson 4 offline processing/thumbnail finisher
 ├─ config.py               # implemented Lesson 2 validation + refusal rules
+├─ prepare_batch.py        # implemented: manifest -> one combined private config (zero-call)
+├─ drive_validate.py       # implemented: pinned Drive download + zero-call validation only
+├─ pipeline.py             # implemented: strict orchestrator prepare->upload->finish->captions?->publish?->playlist?->site handoff
 ├─ requirements.txt        # google-api-python-client, google-auth-oauthlib, google-auth-httplib2
 └─ README.md               # usage + pointer back to docs/youtube-upload-automation/
 

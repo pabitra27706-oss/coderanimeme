@@ -93,3 +93,12 @@ approval. See [07-coderanimeme-integration-plan.md](07-coderanimeme-integration-
   disclosure, captions, publish toggle)
 - Only then: first real Gate-3-approved video uploaded private via the script,
   reviewed by the creator, published, URLs handed to Phase 7
+
+**Built since this doc set was written:** the staged tools in `tools/youtube/`
+now include the batch preparer, the Drive download + zero-call validator, and
+`pipeline.py` — one strict, resume-safe orchestrator (prepare → validate →
+private upload → processing/thumbnail → optional Stage-2 captions →
+optional publish/schedule → optional playlist → website handoff files).
+Terms are in `tools/youtube/README.md` §"Strict full pipeline". Live
+finishing/publishing still require their own explicit authorization flags
+and, for publish/captions/playlist, a deliberate Stage-2 re-consent.

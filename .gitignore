@@ -16,3 +16,7 @@ tools/youtube/.secrets/
 
 # Creator recordings + reference clips synced from Drive — never in Git
 google_drive/
+
+# Pipeline run state — package-local, regenerated per run (pipeline.py)
+pipeline-result.json
+publish-result.lock
