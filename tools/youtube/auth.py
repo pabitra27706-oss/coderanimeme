@@ -157,29 +157,36 @@ def load_or_consent(
     scopes: Sequence[str] = DEFAULT_SCOPES,
     open_browser: bool = True,
     manual_flow: bool = False,
+    allow_consent: bool = True,
 ) -> Any:
     """Return valid credentials, refreshing or consenting only when needed.
 
     Google imports are lazy so importing this module (or running a config dry
     run) does not require the Google packages to be installed. ``manual_flow``
     uses the phone-friendly copied-redirect flow instead of a local listener.
+    ``allow_consent=False`` is for upload execution: a missing, invalid, or
+    differently-scoped saved token is refused instead of starting a new flow.
     """
+
+    secrets_dir = Path(secrets_dir).expanduser()
+    client_path = secrets_dir / "client_secrets.json"
+    token_path = secrets_dir / "token.json"
+    if not allow_consent and not token_path.is_file():
+        raise AuthError("saved token not found; deliberate re-consent required")
 
     from google.auth.exceptions import RefreshError
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
     from google_auth_oauthlib.flow import InstalledAppFlow
 
-    secrets_dir = Path(secrets_dir).expanduser()
-    client_path = secrets_dir / "client_secrets.json"
-    token_path = secrets_dir / "token.json"
     credentials = None
 
     if token_path.exists():
         try:
-            credentials = Credentials.from_authorized_user_file(
-                str(token_path), scopes=list(scopes)
-            )
+            # Load the scopes actually stored in the token. Passing the
+            # requested scopes here would overwrite them and could make a
+            # differently-scoped saved grant appear valid.
+            credentials = Credentials.from_authorized_user_file(str(token_path))
         except Exception:
             # Do not include the exception text: it can contain credential data.
             raise ReloginRequired(
@@ -208,6 +215,12 @@ def load_or_consent(
             ) from None
         _save_credentials(token_path, credentials)
         return credentials
+
+    if not allow_consent:
+        raise AuthError(
+            "saved token is missing, invalid, or has different scopes; "
+            "deliberate re-consent required"
+        )
 
     if not client_path.is_file():
         raise FileNotFoundError(

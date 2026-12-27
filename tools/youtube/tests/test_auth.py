@@ -1,12 +1,18 @@
 import io
+import sys
+import tempfile
+import types
 import unittest
 from contextlib import redirect_stdout
+from pathlib import Path
 from unittest.mock import patch
 
 from tools.youtube.auth import (
+    DEFAULT_SCOPES,
     AuthError,
     _manual_authorization_code,
     _run_manual_flow,
+    load_or_consent,
     main,
 )
 
@@ -121,6 +127,69 @@ class ManualOAuthTests(unittest.TestCase):
 
         self.assertEqual(result, 0)
         identity.assert_called_once_with(load.return_value)
+
+    def test_saved_token_scopes_are_checked_without_replacing_them(self):
+        class FakeFlow:
+            @classmethod
+            def from_client_secrets_file(cls, *_args):
+                raise AssertionError("consent must not start for saved-token checks")
+
+        def modules_for(saved_credentials):
+            names = (
+                "google",
+                "google.auth",
+                "google.auth.exceptions",
+                "google.auth.transport",
+                "google.auth.transport.requests",
+                "google.oauth2",
+                "google.oauth2.credentials",
+                "google_auth_oauthlib",
+                "google_auth_oauthlib.flow",
+            )
+            modules = {name: types.ModuleType(name) for name in names}
+            for name in names:
+                module = modules[name]
+                if "." not in name:
+                    module.__path__ = []
+                else:
+                    parent, child = name.rsplit(".", 1)
+                    setattr(modules[parent], child, module)
+
+            class RefreshError(Exception):
+                pass
+
+            class Credentials:
+                @classmethod
+                def from_authorized_user_file(cls, filename):
+                    # Deliberately accept no scopes argument: the production
+                    # loader must not overwrite the token's saved scopes.
+                    return saved_credentials
+
+            modules["google.auth.exceptions"].RefreshError = RefreshError
+            modules["google.auth.transport.requests"].Request = object
+            modules["google.oauth2.credentials"].Credentials = Credentials
+            modules["google_auth_oauthlib.flow"].InstalledAppFlow = FakeFlow
+            return modules
+
+        with tempfile.TemporaryDirectory() as temporary:
+            secrets_dir = Path(temporary)
+            (secrets_dir / "token.json").write_text("{}", encoding="utf-8")
+            exact = types.SimpleNamespace(
+                valid=True, refresh_token=None, scopes=list(DEFAULT_SCOPES)
+            )
+            with patch.dict(sys.modules, modules_for(exact)):
+                self.assertIs(
+                    load_or_consent(secrets_dir, allow_consent=False), exact
+                )
+
+            wrong_scope = types.SimpleNamespace(
+                valid=True,
+                refresh_token=None,
+                scopes=[DEFAULT_SCOPES[0]],
+            )
+            with patch.dict(sys.modules, modules_for(wrong_scope)):
+                with self.assertRaises(AuthError):
+                    load_or_consent(secrets_dir, allow_consent=False)
 
 
 if __name__ == "__main__":

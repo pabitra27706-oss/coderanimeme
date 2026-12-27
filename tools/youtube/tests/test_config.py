@@ -239,7 +239,7 @@ class PublishConfigTests(unittest.TestCase):
         with redirect_stderr(stderr):
             code = publish_main(["--config", str(path), "--base-dir", str(self.root)])
         self.assertEqual(code, 2)
-        self.assertIn("not implemented", stderr.getvalue())
+        self.assertIn("both --execute and --allow-live-upload", stderr.getvalue())
 
 
 if __name__ == "__main__":

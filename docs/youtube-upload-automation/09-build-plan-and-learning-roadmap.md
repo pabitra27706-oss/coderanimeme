@@ -50,10 +50,11 @@ disclosure flag, `public` without `--publish-now`) are all refused with
 quota page unchanged.
 
 ### Lesson 3 — Private test upload *(the official sample, adapted)*
-Adapt Google's sample `resumable_upload` loop (chunked
-`MediaFileUpload`, backoff on 5xx/network only, cap retries) to upload the
-5–10 s test clip as **private**. Print the returned video ID + URL.
-**Accept:** checklist T2 (doc 08) passes; mid-upload network kill resumes.
+`upload.py` now implements the chunked `MediaFileUpload` loop with bounded
+5xx/network retries and no automatic retry before a resumable session URI
+exists. Offline fake-service tests cover the refusal and retry paths. The live
+5–10 s test clip remains **unauthorized and unrun** until separate approval;
+checklist T2 (doc 08) still requires Studio verification.
 
 ### Lesson 4 — Processing + thumbnail
 Add the poll loop (30–60 s, 1 unit each) and `thumbnails.set` after
@@ -90,9 +91,9 @@ pair; Arena completes Phase 7 from `publish-result.json` alone.
 
 ```
 tools/youtube/
-├─ publish_video.py        # implemented: --config, --dry-run validation; upload pending
+├─ publish_video.py        # implemented: zero-call dry run + two-flag private execution
 ├─ auth.py                 # implemented Lesson 1 load-or-consent + identity helper
-├─ upload.py               # future Lesson 3: resumable insert with backoff
+├─ upload.py               # implemented Lesson 3: resumable private insert + offline tests
 ├─ finish.py               # future Lesson 4+: processing/thumbnail/Stage-2 finish
 ├─ config.py               # implemented Lesson 2 validation + refusal rules
 ├─ requirements.txt        # google-api-python-client, google-auth-oauthlib, google-auth-httplib2
@@ -105,8 +106,8 @@ tools/youtube/
 
 Design notes for whoever builds it:
 
-- One retry owner: set the HTTP transport's own retries to 1 (as Google's
-  sample does) and let `upload.py` own backoff policy.
+- One retry owner: leave `next_chunk()` transport retries at zero and let
+  `upload.py` own the bounded backoff policy.
 - All secret paths come from `--secrets-dir` (default
   `~/.coderanimeme-youtube`), never from the config JSON.
 - Modules stay small and independently runnable (each lesson's script

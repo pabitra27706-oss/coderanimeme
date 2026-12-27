@@ -1,9 +1,9 @@
 # CoderAnimeMe YouTube upload tools
 
-> **Status: Lesson 1 auth helper + Lesson 2 dry-run validator.**
-> The code validates local configuration and can print a request body with
-> **zero API calls**. Upload execution, processing, thumbnails, captions, and
-> publishing are not implemented yet. No live API test has been performed.
+> **Status: auth helper, zero-call validator, and offline-tested private resumable
+> insert executor.** No live upload has been performed or authorized. Processing
+> checks, thumbnails, captions, publishing, and website updates remain separate
+> manual/staged work; they are not claimed as automated here.
 
 This directory follows `docs/youtube-upload-automation/`. Keep the ordering:
 auth → dry-run → private test → real draft. Do not skip the safety gates.
@@ -15,7 +15,11 @@ auth → dry-run → private test → real draft. Do not skip the safety gates.
 - `gate3Approved` must be exactly `true`, set by the creator only after watching
   the final MP4.
 - Dry-run never imports Google auth/client libraries and never makes an API
-  call. Running the CLI without `--dry-run` currently refuses to upload.
+  call. Live execution requires both `--execute` and `--allow-live-upload`;
+  either flag alone refuses before authentication or an API request.
+- Execution uses a saved token with exactly the two initial scopes and never
+  starts a new consent flow. A missing, unreadable, expired-unrefreshable, or
+  differently-scoped token requires deliberate re-consent first.
 - Keep `client_secrets.json` and `token.json` outside this repository, normally
   in `~/.coderanimeme-youtube/`. Never paste either file into chat or Drive.
 - The initial scopes are `youtube.upload` + `youtube.readonly`. The read scope
@@ -116,22 +120,63 @@ Validation refuses, with a non-zero exit and no API calls:
 `--publish-now` only relaxes validation of an explicitly public config; it does
 not perform an upload or override the private default.
 
+## Lesson 3 — private resumable insert (offline-tested; not run)
+
+After the separate creator authorization, Gate-3 review, and saved-token check,
+the execution syntax is:
+
+```bash
+python3 -m tools.youtube.publish_video \
+  --config /path/to/publish-config.json \
+  --base-dir /path/to/assets \
+  --execute \
+  --allow-live-upload \
+  --secrets-dir ~/.coderanimeme-youtube-channel
+```
+
+**This command has not been run for the `api-test` package.** The flags are an
+intentional live-upload authorization mechanism, not a request to run it now.
+Use the secrets directory containing the approved saved token; do not paste its
+contents into chat or this repository.
+
+The executor sends only `videos.insert` with `snippet,status`, a resumable MP4
+media body, and `privacyStatus: "private"`. It retries only bounded transient
+5xx/transport failures after a resumable session exists. If insert initiation
+fails before a session URI exists, it refuses to repeat the request automatically
+because the server may already have accepted it. Existing `publish-result.json`
+files refuse an accidental re-run unless `--force-new` is deliberately supplied
+after review.
+
+On success it prints the actual YouTube watch URL and writes a non-secret
+`publish-result.json` beside the resolved config. That record contains the video
+ID, URL, private privacy at upload, file hash/size, timestamps, and pending
+processing/thumbnail/caption state. It does **not** claim that processing,
+thumbnail application, SRT captions, Shorts Related video, pinned comments,
+publishing, or website registration happened. Complete and visually review those
+steps in YouTube Studio, then use the recorded URL for the separate website
+update.
+
 ## Tests
 
-The tests use only Python's standard library:
+The tests use only Python's standard library and fake services; they make no
+network requests:
 
 ```bash
 python3 -m unittest discover -s tools/youtube/tests -v
 ```
 
-They cover valid request construction, pair configs, all major refusal rules,
-schedule parsing, file checks, duplicate IDs, existing-result hashes, and CLI
-exit behavior.
+They cover valid request construction, pair configs, refusal rules, schedule
+parsing, file checks, duplicate IDs, existing-result hashes, CLI exit behavior,
+private insert execution, scope checks, consent refusal, result-file refusal,
+and bounded resumable retries using fake services.
 
 ## Next staged work
 
-1. Run the auth hello-world on the creator's computer and verify the expected
-   channel identity (T0).
-2. Run dry-runs on crafted good/bad configs and confirm quota is unchanged (T1).
-3. Only then implement and test the private resumable upload (T2), followed by
-   processing/thumbnail and the remaining checklist items.
+1. T0 identity and T1 zero-call dry run are complete for the disposable test
+   package; the current saved-token directory is
+   `~/.coderanimeme-youtube-channel`.
+2. T2 live private upload remains pending separate authorization. Run the
+   offline suite first, review the dry run, and only then authorize the test
+   upload explicitly.
+3. After an authorized upload, perform processing/thumbnail checks and Studio
+   visual review before any later publishing or website update.
