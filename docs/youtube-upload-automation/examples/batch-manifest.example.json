@@ -1,0 +1,31 @@
+{
+  "_about": "EXAMPLE ONLY — replace every path and metadata value with your approved package values. This file does not approve Gate 3 and is not an upload authorization.",
+  "videos": [
+    {
+      "id": "example-long",
+      "kind": "long",
+      "file": "/path/to/long.mp4",
+      "title": "Example long video",
+      "description": "Example long description. Replace with the exact approved description.",
+      "tags": ["example", "coding"],
+      "categoryId": "27",
+      "selfDeclaredMadeForKids": false,
+      "containsSyntheticMedia": true,
+      "thumbnailFile": "/path/to/long-thumbnail.jpg",
+      "notifySubscribers": false
+    },
+    {
+      "id": "example-short",
+      "kind": "short",
+      "file": "/path/to/short.mp4",
+      "title": "Example Short video #shorts",
+      "description": "Example Short description. Replace with the exact approved description.",
+      "tags": ["shorts", "example", "coding"],
+      "categoryId": "27",
+      "selfDeclaredMadeForKids": false,
+      "containsSyntheticMedia": true,
+      "thumbnailFile": "/path/to/short-thumbnail.jpg",
+      "notifySubscribers": false
+    }
+  ]
+}

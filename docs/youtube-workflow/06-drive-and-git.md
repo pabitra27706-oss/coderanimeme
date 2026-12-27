@@ -47,3 +47,28 @@ relatedProject, sourceRepo, hasLiveLink, liveLink, folderLink, files[{name,path,
 Raw phone/PC recordings, near-lossless masters, temp frames — keep Git light
 and the site fast. Thumbnails (jpg), code, JSON and the small voiceover mp3
 (like Video-003's 219 KB) are fine.
+
+## Public Drive download + zero-call validation
+
+- Public sharing is limited to a creator-approved folder or file set. Use
+  read-only, link-only access; never make the whole Drive public by implication.
+  Never place OAuth tokens, client secrets, `.env`, or credentials in Drive.
+- The downloader manifest pins every file by Drive ID, relative path, size, and
+  SHA-256. It refuses absolute/parent paths, hash mismatches, and overwriting a
+  different existing file.
+- For `.py` and `.sh` helper files, use a `.txt` Drive filename when needed to
+  avoid Drive's executable-file warning page. Keep the file ID and content hash
+  pinned, and save the downloaded bytes locally under the intended safe name.
+- Transient Drive disconnects and selected HTTP failures may be retried up to
+  three total attempts with fresh temporary files. Hash mismatches are refused
+  without retrying or installing partial content.
+- `tools/youtube/drive_validate.py` downloads those pinned files and invokes only
+  `publish_video --dry-run`, separately for each config when needed for older
+  repository checkouts. It has no live-upload flags and never reads OAuth
+  credentials. A successful run must show `apiCallsMade: 0` and the expected
+  config/video counts; an incomplete result is refused rather than trusted.
+- If the video is already in YouTube Studio, this is validation only. Do not
+  upload it again or provide a live-upload command for that package.
+- Keep long and Short configs in separate directories so their result files are
+  separate. Preserve earlier results and never automatically repeat a successful
+  upload after a partial failure.

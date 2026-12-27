@@ -1,7 +1,8 @@
 # CoderAnimeMe YouTube upload tools
 
-> **Status: auth helper, zero-call validator, offline-tested private resumable
-> insert executor, and offline-tested processing/thumbnail finisher.** The
+> **Status: auth helper, zero-call validator, offline-tested single- and
+> multi-config private resumable insert executors, and offline-tested
+> processing/thumbnail finisher.** The
 > disposable `api-test` private upload completed successfully. Live processing,
 > thumbnail application, captions, publishing, and website updates remain
 > separately gated; they are not claimed as completed here.
@@ -40,6 +41,31 @@ python3 -m venv .venv
 # macOS/Linux: source .venv/bin/activate
 pip install -r tools/youtube/requirements.txt
 ```
+
+## Fastest safe preparation for a new long + Short
+
+For a new pair, use one manifest instead of hand-writing two configs and separate
+description exports. The [example manifest](../../docs/youtube-upload-automation/examples/batch-manifest.example.json)
+shows the required shape. Replace its placeholder paths and metadata with your
+actual approved package values.
+
+The preparation helper does **not** render MP4s, authenticate, or upload. After
+you have watched both final MP4s end-to-end and explicitly approved them, the
+creator-only command is:
+
+```bash
+python3 -m tools.youtube.prepare_batch \
+  --manifest /path/to/batch-manifest.json \
+  --output /path/to/package/publish-config.json \
+  --gate3-approved
+```
+
+`--gate3-approved` is your attestation, not an approval that Arena can infer.
+Do not pass it until you have watched and approved both files. The helper writes
+one combined private config and its description files, then validates that exact
+config with zero API calls. It refuses to overwrite an existing config, result
+file, or description file. Any later live upload remains a separate decision;
+in the current manual-upload workflow, you upload the files yourself.
 
 ## Lesson 1 — auth hello-world (explicit API call)
 
@@ -123,6 +149,45 @@ Validation refuses, with a non-zero exit and no API calls:
 `--publish-now` only relaxes validation of an explicitly public config; it does
 not perform an upload or override the private default.
 
+### Multiple configs in one Termux invocation
+
+`--config` accepts several paths after one flag, or the flag can be repeated.
+The following is a **syntax example**, not a ready-to-run package command.
+Replace every `/path/to/...` value with your actual prepared config/asset
+locations before running it, and review each Gate-3 package first:
+
+```bash
+cd "$HOME/coderanimeme" && python -m tools.youtube.publish_video \
+  --config /path/to/long/publish-config.json \
+  --config /path/to/short/publish-config.json \
+  --base-dir /path/to/common/assets \
+  --dry-run
+```
+
+Do not run the example unchanged; its placeholder paths intentionally do not
+exist. You can instead write `--config long.json short.json` with both paths after one
+flag. When package folders differ, use absolute asset paths in each config, or
+choose one common `--base-dir` from which every relative path resolves.
+
+Each config must resolve to a **different** `publish-result.json`. Put separate
+packages in separate folders, or use one config with a top-level `videos` array.
+The command validates every config and video before loading OAuth or making an
+API request: local files, Gate 3, audience/disclosure fields, duplicate IDs
+within and across configs, and existing-result/hash conflicts are all checked.
+A validation failure anywhere refuses the whole batch before the first upload.
+The batch dry-run JSON includes each config/result path and reports
+`apiCallsMade: 0`.
+
+Live batch execution is a separate, explicitly authorized operation for the
+exact videos. After that approval, the same multi-config command uses
+`--execute --allow-live-upload` and the approved `--secrets-dir`. It reuses the
+saved OAuth grant and one YouTube service, uploads sequentially, and atomically
+writes each config's own result file. It does **not** automatically poll
+processing, apply thumbnails, upload captions, set Shorts Related video, pin
+comments, publish/schedule, or update the website. If a later upload fails,
+earlier result files remain available; inspect the printed per-config state and
+Studio before any retry, and never automatically repeat successful uploads.
+
 ## Lesson 3 — private resumable insert (offline-tested; api-test completed)
 
 After the separate creator authorization, Gate-3 review, and saved-token check,
@@ -190,6 +255,32 @@ than overwritten. A thumbnail request is never blind-retried after a transport
 error; inspect Studio and the result record first. Processing/thumbnail state
 is saved atomically, while Studio visual review remains manual.
 
+## Drive download + zero-call validation (no upload)
+
+`drive_validate.py` is a validation-only companion for a creator-approved public
+Drive package. It downloads files pinned by Drive ID, relative path, size, and
+SHA-256, then invokes the existing validator with `--dry-run` separately for
+each config when needed for older repository checkouts. It has no live upload
+flags and never reads OAuth credentials. It verifies the expected config and
+video counts; an incomplete result is refused rather than accepted on exit 0.
+
+```bash
+python3 -m tools.youtube.drive_validate \
+  --package-dir /path/to/package \
+  --manifest /path/to/package/04_upload-package/drive-manifest.json \
+  --repo "$HOME/coderanimeme"
+```
+
+The manifest's `files` list must include every config and every asset referenced
+by those configs. Its `configs` list must name separate config files; separate
+config directories keep separate `publish-result.json` files. Existing files
+must match the manifest exactly, and different existing files are never
+overwritten. Transient Drive disconnects and selected HTTP failures are retried
+up to three total attempts with fresh temporary files; hash mismatches are
+refused without retrying or installing partial content. A successful validation
+reports `apiCallsMade: 0` and makes no YouTube request. If the video already
+exists in Studio, do not use this package for another upload.
+
 ## Tests
 
 The tests use only Python's standard library and fake services; they make no
@@ -201,9 +292,11 @@ python3 -m unittest discover -s tools/youtube/tests -v
 
 They cover valid request construction, pair configs, refusal rules, schedule
 parsing, file checks, duplicate IDs, existing-result hashes, CLI exit behavior,
-private insert execution, scope checks, consent refusal, result-file refusal,
-bounded resumable retries, processing polls, thumbnail ordering/verification,
-and finish-stage authorization using fake services.
+private insert execution, multi-config preflight and sequential batch execution,
+per-config result isolation, partial-failure reporting, scope checks, consent
+refusal, result-file refusal, bounded resumable retries, processing polls,
+thumbnail ordering/verification, and finish-stage authorization using fake
+services.
 
 ## Next staged work
 

@@ -16,9 +16,10 @@ import os
 import re
 import tempfile
 import time
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Callable, Dict, Optional, Sequence
+from typing import Any, Callable, Dict, Optional, Sequence, Tuple
 
 try:
     from .config import VideoConfig, build_insert_request
@@ -33,6 +34,31 @@ SAFE_VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]+$")
 
 class UploadError(RuntimeError):
     """An upload failure with a message safe to show without credentials."""
+
+
+class BatchUploadError(UploadError):
+    """A batch failure that retains safe, per-config result state.
+
+    ``results`` contains the in-memory result for every preflighted config. The
+    caller can inspect the corresponding files without retrying successful
+    uploads. Arbitrary Google exception text is deliberately not copied into
+    this error message because it may contain response or credential data.
+    """
+
+    def __init__(
+        self,
+        config_path: Path,
+        results: Dict[Path, Dict[str, Any]],
+        cause: BaseException,
+    ) -> None:
+        self.config_path = Path(config_path)
+        self.results = results
+        detail = str(cause) if isinstance(cause, UploadError) else type(cause).__name__
+        super().__init__(
+            f"batch stopped at {self.config_path} ({detail}); "
+            "inspect each publish-result.json and Studio before any retry; "
+            "do not repeat successful uploads automatically"
+        )
 
 
 def _default_media_factory(path: str, **kwargs: Any) -> Any:
@@ -97,6 +123,12 @@ def upload_private_video(
         raise UploadError("Gate 3 approval is required before upload")
     if video.privacy_status != "private":
         raise UploadError("this stage permits private uploads only")
+    if type(video.self_declared_made_for_kids) is not bool or type(
+        video.contains_synthetic_media
+    ) is not bool:
+        raise UploadError(
+            "explicit audience and synthetic-media disclosures are required"
+        )
     if type(max_attempts) is not int or max_attempts < 0:
         raise ValueError("max_attempts must be a non-negative integer")
 
@@ -265,6 +297,122 @@ def _default_service_factory(credentials: Any) -> Any:
     return build("youtube", "v3", credentials=credentials, cache_discovery=False)
 
 
+@dataclass
+class _PreparedPublish:
+    config_path: Path
+    videos: Sequence[VideoConfig]
+    result_path: Path
+    result: Dict[str, Any]
+    file_metadata: Dict[str, Dict[str, Any]]
+
+
+def _prepare_publish(
+    config_path: Path,
+    videos: Sequence[VideoConfig],
+    *,
+    force_new: bool,
+) -> _PreparedPublish:
+    """Validate and hash a package without authenticating or making requests."""
+    videos = list(videos)
+    if not videos:
+        raise UploadError("no validated videos to upload")
+    if len({video.id for video in videos}) != len(videos):
+        raise UploadError("duplicate video IDs are not allowed")
+    for video in videos:
+        if video.gate3_approved is not True or video.privacy_status != "private":
+            raise UploadError("execution requires Gate 3 approval and private privacy")
+        if type(video.self_declared_made_for_kids) is not bool or type(
+            video.contains_synthetic_media
+        ) is not bool:
+            raise UploadError(
+                "execution requires explicit audience and synthetic-media disclosures"
+            )
+
+    result_path = publish_result_path(config_path)
+    if not result_path.parent.is_dir():
+        raise UploadError("the publish config directory does not exist")
+    # Refuse an existing result before authentication or any API request.
+    try:
+        result = _load_result_for_write(result_path, force_new)
+    except UploadError as exc:
+        raise UploadError(f"{config_path}: {exc}") from exc
+
+    # Hash every input before the first request so a later local file error
+    # cannot leave a batch half-processed without a useful audit record.
+    file_metadata: Dict[str, Dict[str, Any]] = {}
+    for video in videos:
+        try:
+            file_metadata[video.id] = {
+                "sha256": _file_sha256(video.file),
+                "size": video.file.stat().st_size,
+            }
+        except OSError as exc:
+            raise UploadError(
+                f"{config_path}: could not hash input for {video.id}"
+            ) from exc
+
+    return _PreparedPublish(
+        config_path=config_path,
+        videos=videos,
+        result_path=result_path,
+        result=result,
+        file_metadata=file_metadata,
+    )
+
+
+def _load_service(
+    secrets_dir: Path,
+    credentials_loader: Optional[Callable[[Path], Any]],
+    service_factory: Optional[Callable[[Any], Any]],
+) -> Any:
+    if credentials_loader is None:
+        credentials = _default_credentials_loader(Path(secrets_dir))
+    else:
+        credentials = credentials_loader(Path(secrets_dir))
+    if credentials is None:
+        raise UploadError("no saved OAuth credentials were loaded")
+    if service_factory is None:
+        service = _default_service_factory(credentials)
+    else:
+        service = service_factory(credentials)
+    if service is None:
+        raise UploadError("no YouTube service was created")
+    return service
+
+
+def _execute_prepared(
+    prepared: _PreparedPublish,
+    service: Any,
+    *,
+    allow_live_upload: bool,
+    media_factory: Optional[Callable[..., Any]],
+    sleep: Callable[[float], None],
+) -> None:
+    for video in prepared.videos:
+        upload = upload_private_video(
+            service,
+            video,
+            allow_live_upload=allow_live_upload,
+            media_factory=media_factory,
+            sleep=sleep,
+        )
+        metadata = prepared.file_metadata[video.id]
+        record = make_result_record(
+            video,
+            upload,
+            file_sha256=metadata["sha256"],
+            file_size=metadata["size"],
+        )
+        prepared.result["videos"][video.id] = record
+        try:
+            _write_result_atomic(prepared.result_path, prepared.result)
+        except Exception as exc:
+            raise UploadError(
+                f"upload {video.id} succeeded but its result could not be saved; "
+                "inspect Studio before retrying"
+            ) from exc
+
+
 def execute_publish(
     config_path: Path,
     videos: Sequence[VideoConfig],
@@ -279,72 +427,93 @@ def execute_publish(
 ) -> Dict[str, Any]:
     """Execute validated private inserts and save non-secret result records.
 
-    This function is the only live-upload entry point. CLI callers must pass
-    both explicit execution flags before reaching it. Tests inject fake service
-    and credential factories and therefore make no network requests.
+    This function is the only single-package live-upload entry point. CLI
+    callers must pass both explicit execution flags before reaching it. Tests
+    inject fake service and credential factories and make no network requests.
     """
     if not allow_live_upload:
         raise UploadError("live upload requires explicit authorization")
-    if not videos:
-        raise UploadError("no validated videos to upload")
-    if len({video.id for video in videos}) != len(videos):
-        raise UploadError("duplicate video IDs are not allowed")
-    for video in videos:
-        if video.gate3_approved is not True or video.privacy_status != "private":
-            raise UploadError("execution requires Gate 3 approval and private privacy")
+    prepared = _prepare_publish(config_path, videos, force_new=force_new)
+    service = _load_service(secrets_dir, credentials_loader, service_factory)
+    _execute_prepared(
+        prepared,
+        service,
+        allow_live_upload=allow_live_upload,
+        media_factory=media_factory,
+        sleep=sleep,
+    )
+    return prepared.result
 
-    result_path = publish_result_path(config_path)
-    if not result_path.parent.is_dir():
-        raise UploadError("the publish config directory does not exist")
-    # Refuse an existing result before authentication or any API request.
-    result = _load_result_for_write(result_path, force_new)
 
-    # Hash every input before the first request so a later local file error
-    # cannot leave a pair half-processed without a useful audit record.
-    file_metadata: Dict[str, Dict[str, Any]] = {}
-    for video in videos:
-        try:
-            file_metadata[video.id] = {
-                "sha256": _file_sha256(video.file),
-                "size": video.file.stat().st_size,
-            }
-        except OSError as exc:
-            raise UploadError(f"could not hash input for {video.id}") from exc
+def execute_publish_batch(
+    packages: Sequence[Tuple[Path, Sequence[VideoConfig]]],
+    *,
+    allow_live_upload: bool = False,
+    secrets_dir: Path,
+    force_new: bool = False,
+    credentials_loader: Optional[Callable[[Path], Any]] = None,
+    service_factory: Optional[Callable[[Any], Any]] = None,
+    media_factory: Optional[Callable[..., Any]] = None,
+    sleep: Callable[[float], None] = time.sleep,
+) -> Dict[Path, Dict[str, Any]]:
+    """Preflight and upload multiple config packages in one authorized call.
 
-    if credentials_loader is None:
-        credentials = _default_credentials_loader(Path(secrets_dir))
-    else:
-        credentials = credentials_loader(Path(secrets_dir))
-    if credentials is None:
-        raise UploadError("no saved OAuth credentials were loaded")
-    if service_factory is None:
-        service = _default_service_factory(credentials)
-    else:
-        service = service_factory(credentials)
-    if service is None:
-        raise UploadError("no YouTube service was created")
+    Every package is validated, result-checked, and hashed before credentials
+    or a YouTube service are created. Uploads then run sequentially using one
+    service. Each package keeps its own result file; a later runtime failure
+    never triggers an automatic retry of earlier successful uploads.
+    """
+    if not allow_live_upload:
+        raise UploadError("live upload requires explicit authorization")
+    packages = [
+        (Path(config_path).expanduser().resolve(), videos)
+        for config_path, videos in packages
+    ]
+    if not packages:
+        raise UploadError("no publish configs to upload")
 
-    for video in videos:
-        upload = upload_private_video(
-            service,
-            video,
-            allow_live_upload=allow_live_upload,
-            media_factory=media_factory,
-            sleep=sleep,
-        )
-        metadata = file_metadata[video.id]
-        record = make_result_record(
-            video,
-            upload,
-            file_sha256=metadata["sha256"],
-            file_size=metadata["size"],
-        )
-        result["videos"][video.id] = record
-        try:
-            _write_result_atomic(result_path, result)
-        except Exception as exc:
+    # Do all local preflight work before loading OAuth. In particular, a bad
+    # second config must not allow the first config to be uploaded first.
+    prepared_packages = []
+    result_paths = set()
+    video_ids = set()
+    for config_path, videos in packages:
+        result_path = publish_result_path(config_path)
+        if result_path in result_paths:
             raise UploadError(
-                f"upload {video.id} succeeded but its result could not be saved; "
-                "inspect Studio before retrying"
-            ) from exc
-    return result
+                f"batch configs {config_path} and an earlier config resolve to "
+                f"the same result file: {result_path}; use separate package "
+                "folders or one combined config"
+            )
+        prepared = _prepare_publish(config_path, videos, force_new=force_new)
+        duplicate_ids = video_ids.intersection(
+            video.id for video in prepared.videos
+        )
+        if duplicate_ids:
+            raise UploadError(
+                "duplicate video IDs across batch: "
+                + ", ".join(sorted(duplicate_ids))
+            )
+        result_paths.add(prepared.result_path)
+        video_ids.update(video.id for video in prepared.videos)
+        prepared_packages.append(prepared)
+
+    service = _load_service(secrets_dir, credentials_loader, service_factory)
+    results = {
+        prepared.config_path: prepared.result for prepared in prepared_packages
+    }
+    for prepared in prepared_packages:
+        try:
+            _execute_prepared(
+                prepared,
+                service,
+                allow_live_upload=allow_live_upload,
+                media_factory=media_factory,
+                sleep=sleep,
+            )
+        except Exception as exc:
+            # Earlier configs have already written their own atomic results.
+            # Keep those results attached so the CLI can report a partial batch
+            # without printing Google response/credential details.
+            raise BatchUploadError(prepared.config_path, results, exc) from exc
+    return results
