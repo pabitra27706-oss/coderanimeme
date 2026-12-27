@@ -15,7 +15,7 @@ live); this repo receives code + docs, never secrets.
 
 ## Prerequisites
 
-- Python 3.9+ and `pip` on the creator's computer or in Termux (Google's guide
+- Python 3.10+ and `pip` on the creator's computer or in Termux (Google's guide
   requires 3.7+; use a current 3.x). Phone-only can work for recording, Drive
   download, OAuth, and foreground uploads; browser consent and Android process
   suspension may require manual steps, so test on the creator's device.

@@ -41,7 +41,7 @@ auth → dry-run → private test → real draft. Do not skip the safety gates.
 
 ## Setup
 
-From the repository root, using Python 3.9+:
+From the repository root, using Python 3.10+:
 
 ```bash
 python3 -m venv .venv
