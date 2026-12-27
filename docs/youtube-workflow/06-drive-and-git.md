@@ -25,6 +25,31 @@ Rules: large recordings live **only** in Drive. Share code files with direct
 raw-file download links when linking publicly. Rename the folder once the
 Gate-1 title/topic is final — before any recording.
 
+**Drive audit 27 Dec 2026 (via connected Drive):** 8 video packs at root
+(Real Test 001 ×2, Video-003, Video-004, Video-004S, Video-005, Video-006,
+Video-007) + `CoderAnimeMe - Agent Handoff` (holds a README copy) +
+`CoderAnimeMe - API TEST`. Videos 005/006/007 packs have the standard
+subfolders; their `03_exports/` hold the draft/final MP4s, and after the
+Git boundary cleanup their voice lines, `captions.srt` and final thumbnails
+were placed in `04_upload-package/` (Drive is now their only home outside
+Git history).
+
+## Drive retention — 15 GB, newest 20 packs (creator rule, 27 Dec 2026)
+
+- Drive is an **exchange tool, not a backup**. No duplicate pack copies, no
+  "just in case" archives — the published video lives on YouTube, and the
+  website keeps only its JSON-referenced files in Git.
+- **Keep the newest 20 video packs.** When a new pack would make 21, delete
+  the **oldest 10 packs** (lowest video numbers) so the count returns to 11.
+- Only **published + Phase-7-archived** packs are eligible (site JSON
+  `youtubeUrl` present). Never delete in-flight/Gate-pending/scheduled packs.
+- `CoderAnimeMe - Agent Handoff` is exempt forever; `CoderAnimeMe - API TEST`
+  is not counted and may be deleted anytime.
+- Deletion process: list candidates in chat → creator confirms → trash +
+  **permanent delete** (trash still uses quota) → verify count. Each pack is
+  currently ≈50–150 MB, so 20 packs ≈ 1–3 GB — the 15 GB ceiling is not
+  near, but the count rule keeps it that way permanently.
+
 ## GitHub (this repo, `coderanimeme`) — ONLY what the website needs
 
 GitHub is the public website catalogue, nothing else. Per published video,

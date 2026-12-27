@@ -61,6 +61,26 @@ Set everything before anything; do not start Phase 0 until all are true:
   `publish-result.json` and earlier results cannot be overwritten.
 - Raw MP4s and other large recordings stay in Drive, never in Git.
 
+## Drive retention (creator rule — 15 GB plan, exchange only, no backups)
+
+- Drive is an **exchange tool** between creator and agent, **not a backup**.
+  The creator keeps no backup copies of video packs; when a pack is deleted
+  under this rule it is gone (the published video lives on YouTube + the
+  website files in Git). Never create duplicate/"backup" pack copies.
+- Account limit is **15 GB**. Keep at most the **newest 20 video packs**
+  (`CoderAnimeMe - Video-*`, incl. Short/test pack folders). When creating
+  a new pack would exceed 20, **delete the oldest 10 packs** (lowest video
+  numbers first), bringing the count back to 11.
+- Eligibility: only packs whose videos are **published and Phase-7 archived**
+  (site JSON has `youtubeUrl`) may be deleted. Never delete in-flight,
+  Gate-pending, recorded-but-unpublished, or scheduled packs.
+- Exempt forever: `CoderAnimeMe - Agent Handoff`. `CoderAnimeMe - API TEST`
+  doesn't count toward the 20 and may be deleted at any time.
+- Process (no silent deletions): agent lists the exact oldest-10 candidate
+  packs in chat → creator confirms → trash them **and permanently delete**
+  (trashed files still consume quota) → verify the pack count. Record the
+  count + oldest pack in the doc-08 handoff values at each preflight.
+
 ## Public Drive sharing
 
 - Public sharing requires explicit creator approval naming the exact folder or

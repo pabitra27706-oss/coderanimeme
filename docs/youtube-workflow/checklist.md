@@ -5,6 +5,7 @@
 - [ ] Current branch confirmed · `tools/youtube/pipeline.py` present if automation route planned
 - [ ] `python3 tools/check_boundary.py` passes (Git = website-only; all audio/notes/video/captions → Drive)
 - [ ] Handoff values recorded (08-agent-handoff): exact paths, expected IDs/count, gates = not approved, secrets-dir name only
+- [ ] Drive retention checked: video-pack count ≤ 20 (15 GB plan, exchange only — no backups); if a new pack exceeds 20, oldest-10 deletion list confirmed by creator before creating it
 
 Video-XXX: ______________________ · Format: Short 9:16 / Long 16:9 · Target length: ______
 

@@ -35,6 +35,11 @@
 7. **Preflight before any video:** Drive pack folders exist, branch/pipeline
    confirmed, boundary checker passes, handoff values + gate statuses
    recorded (see `AGENTS.md` §Preflight) — set everything before anything.
+8. **Drive is exchange-only, 15 GB, no backups:** keep the newest **20**
+   video packs; when a new pack would exceed 20, delete the **oldest 10**
+   published+archived packs (creator confirms the list in chat first;
+   permanent delete). Agent Handoff folder exempt; in-flight packs never
+   deleted. See `AGENTS.md` §Drive retention.
 
 ## Standard workflow (9 phases — detail: `docs/youtube-workflow/03-step-by-step.md`)
 

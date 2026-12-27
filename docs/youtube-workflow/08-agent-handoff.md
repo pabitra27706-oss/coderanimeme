@@ -146,6 +146,10 @@ For each new package, record these values before acting:
   receive ONLY JSON-referenced site files at Phase 7 — all audio, video,
   working `.md` notes, `.srt` captions, previews/candidates stay in Drive
   (see AGENTS.md boundary + doc 06). Never `git add -f` around `.gitignore`.
+- Drive retention state: total video-pack count (limit 20, 15 GB plan),
+  oldest pack, and whether an oldest-10 deletion is due on this new pack.
+  Drive is exchange-only — no backups; only published+archived packs are
+  deletion-eligible, and only after the creator confirms the list in chat.
 - Gate 3 status: **not approved** until the creator explicitly approves the exact
   final media.
 - Upload authorization: **not granted** by this handoff.
