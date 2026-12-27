@@ -45,10 +45,21 @@ Git history).
   `youtubeUrl` present). Never delete in-flight/Gate-pending/scheduled packs.
 - `CoderAnimeMe - Agent Handoff` is exempt forever; `CoderAnimeMe - API TEST`
   is not counted and may be deleted anytime.
-- Deletion process: list candidates in chat → creator confirms → trash +
-  **permanent delete** (trash still uses quota) → verify count. Each pack is
-  currently ≈50–150 MB, so 20 packs ≈ 1–3 GB — the 15 GB ceiling is not
-  near, but the count rule keeps it that way permanently.
+- Deletion process: list candidates in chat → creator confirms → **log
+  first** (below) → trash + **permanent delete** (trash still uses quota)
+  → verify count. Each pack is currently ≈50–150 MB, so 20 packs ≈ 1–3 GB —
+  the 15 GB ceiling is not near, but the count rule keeps it that way
+  permanently.
+
+### Log before you delete (history carries on)
+
+Before any pack is deleted, write its history into the dedicated log folder
+**`docs/project-log/`** (one `<pack-slug>.md` per deleted pack: video IDs,
+published titles/URLs, site files kept in Git, pack contents and size,
+deletion date/reason, lesson carried forward — format in that folder's
+README), then **commit + push the log before deleting anything in Drive**.
+The log lives in Git, so it survives the deletion and every future agent
+reads it. No log file = no deletion, ever.
 
 ## GitHub (this repo, `coderanimeme`) — ONLY what the website needs
 

@@ -39,7 +39,10 @@
    video packs; when a new pack would exceed 20, delete the **oldest 10**
    published+archived packs (creator confirms the list in chat first;
    permanent delete). Agent Handoff folder exempt; in-flight packs never
-   deleted. See `AGENTS.md` §Drive retention.
+   deleted. **Log before you delete:** write one `docs/project-log/<slug>.md`
+   per pack (IDs, URLs, contents, lesson) and commit+push it *before*
+   deleting — history carries on in Git after the pack is gone. See
+   `AGENTS.md` §Drive retention.
 
 ## Standard workflow (9 phases — detail: `docs/youtube-workflow/03-step-by-step.md`)
 

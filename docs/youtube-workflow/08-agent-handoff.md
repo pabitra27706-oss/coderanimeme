@@ -150,6 +150,8 @@ For each new package, record these values before acting:
   oldest pack, and whether an oldest-10 deletion is due on this new pack.
   Drive is exchange-only — no backups; only published+archived packs are
   deletion-eligible, and only after the creator confirms the list in chat.
+  Before deleting, each pack's history goes to `docs/project-log/<slug>.md`
+  (committed + pushed) so the project record carries on after deletion.
 - Gate 3 status: **not approved** until the creator explicitly approves the exact
   final media.
 - Upload authorization: **not granted** by this handoff.

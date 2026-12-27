@@ -77,9 +77,14 @@ Set everything before anything; do not start Phase 0 until all are true:
 - Exempt forever: `CoderAnimeMe - Agent Handoff`. `CoderAnimeMe - API TEST`
   doesn't count toward the 20 and may be deleted at any time.
 - Process (no silent deletions): agent lists the exact oldest-10 candidate
-  packs in chat → creator confirms → trash them **and permanently delete**
-  (trashed files still consume quota) → verify the pack count. Record the
-  count + oldest pack in the doc-08 handoff values at each preflight.
+  packs in chat → creator confirms → **log first**: create one
+  `docs/project-log/<pack-slug>.md` per pack (published IDs/URLs, site files
+  kept in Git, pack contents/size, deletion reason/date — format in that
+  folder's README) and **commit + push it** → only then trash **and
+  permanently delete** (trashed files still consume quota) → verify the pack
+  count. Record the count + oldest pack in the doc-08 handoff values at each
+  preflight. The log folder is history that carries on after the pack is
+  gone; a pack without a log file must never be deleted.
 
 ## Public Drive sharing
 

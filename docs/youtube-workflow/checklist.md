@@ -6,6 +6,7 @@
 - [ ] `python3 tools/check_boundary.py` passes (Git = website-only; all audio/notes/video/captions → Drive)
 - [ ] Handoff values recorded (08-agent-handoff): exact paths, expected IDs/count, gates = not approved, secrets-dir name only
 - [ ] Drive retention checked: video-pack count ≤ 20 (15 GB plan, exchange only — no backups); if a new pack exceeds 20, oldest-10 deletion list confirmed by creator before creating it
+- [ ] Deletion (when due): `docs/project-log/<slug>.md` written + committed/pushed **before** any Drive pack is permanently deleted
 
 Video-XXX: ______________________ · Format: Short 9:16 / Long 16:9 · Target length: ______
 
