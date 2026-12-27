@@ -15,6 +15,42 @@
 - A handoff document is not upload authorization. Always verify the exact new
   package and obtain the creator's separate approval before any upload.
 
+## Repository <-> Drive boundary (hard rule, set before any video work)
+
+- **GitHub holds ONLY what the published website needs**: website code/data,
+  per-video code files listed in `assets/data/videos/*.json` `files[]`,
+  thumbnails referenced by that JSON, and governance/tooling docs
+  (`AGENTS.md`, `skill.md`, `README.md`, `docs/`, `tools/`). If a per-video
+  file is not referenced by the video JSON, it never enters Git.
+- **Everything else about a video lives in Google Drive** (pack subfolders
+  `01_code/`, `02_recordings-from-you/`, `03_exports/`,
+  `04_upload-package/`): ALL audio (voiceover/voice lines/music/stems), ALL
+  video (recordings/renders/previews), ALL working notes (briefs, scripts,
+  edit notes, recording instructions, upload packages, description/caption
+  drafts), captions `.srt`, contact sheets/posters/previews, thumbnail
+  candidates, and duplicate code versions. There is no "small file"
+  exception — a 200 KB mp3 is still Drive-only.
+- `.gitignore` hard-blocks these patterns. Never use `git add -f` to bypass
+  it. Before **every** commit run `python3 tools/check_boundary.py`; if it
+  refuses, move the files to Drive. CI runs the same check.
+- Detail: `docs/youtube-workflow/06-drive-and-git.md`.
+
+## Preflight — before creating/working on any new video
+
+Set everything before anything; do not start Phase 0 until all are true:
+
+1. Drive pack folder `CoderAnimeMe - Video-XXX - <slug>` exists (or is being
+   created this session) with `01_code/`, `02_recordings-from-you/`,
+   `03_exports/`, `04_upload-package/`; folder renamed once Gate-1 title final.
+2. Current branch confirmed; if the automation route may be used,
+   `tools/youtube/pipeline.py` exists in this checkout (else staged commands).
+3. `python3 tools/check_boundary.py` passes on the current tree.
+4. Handoff values recorded (doc 08 checklist): exact config paths, expected
+   video IDs/count, Gate-3 status = not approved, upload authorization = none,
+   secrets-dir **name** only — never contents.
+5. Creator confirmed: recording plan, Gate-1 approver, and that finals will
+   land in Drive (never committable media/notes).
+
 ## Drive and folder layout
 
 - Keep one Drive pack root per video using the existing structure:

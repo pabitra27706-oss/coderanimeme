@@ -1,10 +1,62 @@
-# Raw video recordings & render intermediates — keep these in Google Drive, never in Git
+# ============================================================================
+# REPOSITORY <-> DRIVE BOUNDARY (hard rules — see AGENTS.md and
+# docs/youtube-workflow/06-drive-and-git.md). Enforced by tools/check_boundary.py.
+#
+# GitHub holds ONLY what the published website needs:
+#   - website code/data (html, css, js, assets/data JSON)
+#   - per-video code files LISTED in assets/data/videos/*.json files[]
+#   - per-video thumbnail files REFERENCED by those JSON files
+#   - governance/tooling docs (AGENTS.md, skill.md, docs/, tools/)
+# EVERYTHING ELSE about a video lives in Google Drive
+# (pack: 01_code / 02_recordings-from-you / 03_exports / 04_upload-package):
+# audio, recordings, renders, scripts, notes, captions, upload packages.
+# ============================================================================
+
+# Audio — Drive only, never Git (voiceover, voice lines, music, stems)
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.ogg
+*.flac
+*.opus
+
+# Video recordings & renders — Drive only
 *.mp4
 *.mov
 *.webm
 *.mkv
-*_recordings*/
+*.avi
+*.m4v
+
+# Captions & archives — Drive only (upload-package material)
+*.srt
+*.zip
+
+# Working notes inside per-video packs — Drive only, never Git.
+# (The site reads code files only via assets/data JSON; pack .md/.txt are
+# production notes and belong in the Drive pack, not assets/code.)
+assets/code/**/*.md
+assets/code/**/*.txt
+assets/code/**/*.srt
+
+# Images under assets/code are never site assets (thumbnails live in
+# assets/images/videos/) — previews/posters/contact sheets stay in Drive.
+assets/code/**/*.png
+assets/code/**/*.jpg
+assets/code/**/*.jpeg
+assets/code/**/*.gif
+assets/code/**/*.webp
+
+# Unreferenced thumbnail variants — only JSON-referenced finals may be tracked
+assets/images/videos/**/*candidate*
+assets/images/videos/**/*clean*
+assets/images/videos/**/*contact-sheet*
+
+# Local working copies synced/built from Drive — never Git
 videos-work/
+google_drive/
+*_recordings*/
 __pycache__/
 
 # YouTube upload automation secrets — NEVER commit (see docs/youtube-upload-automation/)
@@ -13,9 +65,6 @@ client_secret*.json
 token.json
 .env
 tools/youtube/.secrets/
-
-# Creator recordings + reference clips synced from Drive — never in Git
-google_drive/
 
 # Pipeline run state — package-local, regenerated per run (pipeline.py)
 pipeline-result.json

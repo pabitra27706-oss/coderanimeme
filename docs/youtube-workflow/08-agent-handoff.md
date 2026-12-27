@@ -142,6 +142,10 @@ For each new package, record these values before acting:
 - Approved pipeline stages: thumbnail on/off, captions yes/no, playlist
   yes/no, publish mode (`keep-private` / `publish-now` / `publish-at`
   `<exact RFC-3339>`), each tied to the creator's explicit approval.
+- Boundary preflight: `python3 tools/check_boundary.py` passes; Git will
+  receive ONLY JSON-referenced site files at Phase 7 — all audio, video,
+  working `.md` notes, `.srt` captions, previews/candidates stay in Drive
+  (see AGENTS.md boundary + doc 06). Never `git add -f` around `.gitignore`.
 - Gate 3 status: **not approved** until the creator explicitly approves the exact
   final media.
 - Upload authorization: **not granted** by this handoff.

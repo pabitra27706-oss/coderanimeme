@@ -25,16 +25,21 @@ Rules: large recordings live **only** in Drive. Share code files with direct
 raw-file download links when linking publicly. Rename the folder once the
 Gate-1 title/topic is final — before any recording.
 
-## GitHub (this repo, `coderanimeme`) — the public website catalogue
+## GitHub (this repo, `coderanimeme`) — ONLY what the website needs
 
-Per published video, Arena commits (current branch only):
+GitHub is the public website catalogue, nothing else. Per published video,
+Arena commits (current branch only) **exactly**:
 
 ```
-assets/code/video/video-XXX/<source files + upload-package.md (+ voiceover.mp3 if small)>
-assets/images/videos/video-XXX/thumbnail-final.jpg  (+ thumbnail-clean.jpg)
+assets/code/video/video-XXX/<only the code files listed in files[] of the JSON>
+assets/images/videos/video-XXX/<only the thumbnail file(s) referenced by the JSON>
 assets/data/videos/video-XXX.json        ← full metadata (see video-003.json as the model)
 assets/data/index.json                   ← register the video id/file (+featured flag)
 ```
+
+Hard rule: **if a per-video file is not referenced by
+`assets/data/videos/video-XXX.json`, it does not go in Git.** No exceptions
+for "small" or "just in case" files.
 
 `video-XXX.json` fields: `id, title, description, longDescription, category,
 tags[], thumbnail, youtubeUrl, youtubeId, datePublished, duration,
@@ -42,11 +47,32 @@ relatedProject, sourceRepo, hasLiveLink, liveLink, folderLink, files[{name,path,
 — validate JSON (`python3 -m json.tool`) before committing, and prefer a
 **`main`-branch raw link** in `files[].directLink` (branch-pinned raw links go stale).
 
-## Never in Git (`.gitignore` in repo root)
+## Drive only — never in Git
 
-Raw phone/PC recordings, near-lossless masters, temp frames — keep Git light
-and the site fast. Thumbnails (jpg), code, JSON and the small voiceover mp3
-(like Video-003's 219 KB) are fine.
+Everything else about a video lives in the Drive pack (`01_code/`,
+`02_recordings-from-you/`, `03_exports/`, `04_upload-package/`):
+
+- **All audio** — voiceover, per-line voice files, music, stems
+  (`.mp3/.wav/.m4a/.aac/.ogg/.flac/.opus`). No "small mp3" exception.
+- **All video** — recordings, typing exports, masters, renders, previews.
+- **All working notes** — briefs, scripts, edit notes, recording instructions,
+  shot lists, voice scripts, upload packages, descriptions/captions drafts
+  (`.md/.txt` inside a video pack). The only Markdown in Git is governance:
+  `AGENTS.md`, `skill.md`, `README.md`, `docs/`, `tools/`.
+- **Captions & archives** (`.srt`, `.zip`), frames, contact sheets, posters,
+  preview GIFs/PNGs, thumbnail candidates/clean variants.
+- Duplicate/alternate code versions not listed in the JSON `files[]`.
+
+`.gitignore` blocks these patterns, and `tools/check_boundary.py` (also run
+in CI) refuses any tracked violation. **Before every commit** run:
+
+```bash
+python3 tools/check_boundary.py
+```
+
+If it refuses, move the files to Drive — never commit around it with
+`git add -f`. (Files removed from Git under this rule remain recoverable
+from prior commit history until/unless the creator orders a history purge.)
 
 ## Public Drive download + zero-call validation
 
