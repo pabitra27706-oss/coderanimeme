@@ -13,9 +13,16 @@ conversation or workspace.
 ## Locations
 
 - GitHub repository: https://github.com/pabitra27706-oss/coderanimeme
-- Branch used for this handoff: `arena/6f6a58aa-coderanimeme`
-- Repository file: `docs/youtube-workflow/08-agent-handoff.md`
+- Repository file (source of truth): `docs/youtube-workflow/08-agent-handoff.md`
 - Private Drive copy: folder `CoderAnimeMe - Agent Handoff`, file `README.md`
+  (refresh it whenever this file changes; if the two disagree, this
+  repository file wins)
+- **Branch check before drafting any pipeline command:** use the session's
+  current branch and verify `tools/youtube/pipeline.py` exists in that
+  checkout. Older branches (e.g. `arena/6f6a58aa-coderanimeme`, where this
+  handoff originated) predate the pipeline — on such a checkout use the
+  staged `publish_video`/`finish` commands from `tools/youtube/README.md`
+  instead, and tell the creator which route you used and why.
 
 ## Completed packages — do not repeat
 
@@ -44,12 +51,14 @@ conversation or workspace.
    creator every required command in chat; the creator runs commands on their
    device. A validation-only tool must not accept live-upload flags or read OAuth
    credentials.
-5. **Validation must be complete and zero-call.** Invoke
+5. **Validation must be complete and zero-call.** Preferred on current
+   checkouts: the pipeline plan command (no `--execute`; see the cross-chat
+   section below). Equivalent fallback: invoke
    `tools.youtube.publish_video --dry-run` (separately for each config when needed
-   for older repository checkouts). Verify the expected config/video counts,
-   every expected video ID, and `apiCallsMade: 0`. Refuse incomplete output, hash
-   mismatches, unsafe paths, overwrites, or unexpected result files. Do not trust
-   exit status alone.
+   for older repository checkouts). Either way verify the expected
+   config/video counts, every expected video ID, and `apiCallsMade: 0`.
+   Refuse incomplete output, hash mismatches, unsafe paths, overwrites, or
+   unexpected result files. Do not trust exit status alone.
 6. **Gate 3 is creator-only.** The creator must watch the final MP4(s) and
    explicitly approve the exact videos. A preparation CLI flag is only an
    attestation, not evidence that the creator watched them.
@@ -64,6 +73,61 @@ conversation or workspace.
    authorized. Preserve earlier result files, refuse duplicate/collision cases,
    and inspect YouTube Studio before any retry.
 
+## One-command pipeline handoff (cross-chat correctness)
+
+A video may be created in a different chat from the one that runs the upload.
+That is supported **only** under these rules — otherwise the agent in the new
+chat cannot know the correct command (paths, IDs and hashes are
+package-specific and are never in this document):
+
+1. The new-chat agent must first read this file, `AGENTS.md`, and
+   `tools/youtube/README.md` §"Strict full pipeline", inspect the exact Drive
+   pack, and record every value in the checklist below. If any value is
+   missing (pack not accessible, Gate 3 not explicitly approved for these
+   exact files, stage authorization unclear), it must stop and ask — never
+   reuse a previous chat's command, example paths (`/path/to/...`), titles,
+   or IDs from memory.
+2. It gives the creator **two** commands, never one: first the zero-call plan,
+   then (only after the creator confirms the plan output) the execute version
+   of the *same* command plus the live-authorization flags for exactly the
+   stages the creator approved.
+3. Command template — every `<...>` must be substituted from the recorded
+   pack values, and every flag must match an explicit approval:
+
+   ```bash
+   # PLAN (zero API calls — run this first, check the checklist below)
+   python -m tools.youtube.pipeline \
+     --config <EXACT_CONFIG_PATH> \
+     --base-dir <EXACT_PACKAGE_DIR> \
+     --gate3-approved \
+     [--upload-captions] [--add-to-playlist] [--publish-now | --publish-at <RFC3339>]
+
+   # EXECUTE (same command + these flags; add --allow-live-publish only when
+   # publishing/scheduling was approved, and use the Stage-2 secrets dir then)
+   python -m tools.youtube.pipeline \
+     --config <EXACT_CONFIG_PATH> \
+     --base-dir <EXACT_PACKAGE_DIR> \
+     --gate3-approved \
+     --execute --allow-live-pipeline \
+     [--upload-captions] [--add-to-playlist], [--publish-now | --publish-at <RFC3339>] [--allow-live-publish] \
+     --secrets-dir <EXACT_SECRETS_DIR>
+   ```
+
+   With a Drive pack, add `--package-dir <EXACT_PACKAGE_DIR>` and
+   `--drive-manifest <EXACT_MANIFEST_PATH>` to download the pinned files
+   first; with a manifest instead of a config, use
+   `--manifest <EXACT_MANIFEST_PATH> --output <EXACT_OUTPUT_CONFIG>`.
+4. **Creator verification before running EXECUTE:** plan output shows
+   `apiCallsMade: 0`, the expected video count and every expected video ID,
+   `stage2Required` matches the approved stages, and the publish mode
+   (`keep-private` / `public` / `scheduled`) matches what was approved. If
+   anything differs, do not run the execute command — ask the agent to fix it.
+5. Even if a wrong command is pasted, the pipeline refuses wrong paths,
+   missing/hash-changed files, pending attempts and scope mismatches rather
+   than uploading the wrong video. Re-running the *same* execute command
+   after a failure resumes (completed stages are skipped); a pending marker
+   or leftover lock still means "check Studio first".
+
 ## Handoff record for the next agent
 
 For each new package, record these values before acting:
@@ -71,6 +135,13 @@ For each new package, record these values before acting:
 - Package/folder name and Drive root ID/link.
 - Exact config paths and expected video IDs/count.
 - Manifest path and validation command location.
+- Local Termux paths: `--package-dir` / `--base-dir`, config/manifest/output
+  paths exactly as they will appear in the command (never examples).
+- Secrets directory **name** for the approved route (Stage-1 dir, or Stage-2
+  dir when captions/publish/playlist are approved) — never its contents.
+- Approved pipeline stages: thumbnail on/off, captions yes/no, playlist
+  yes/no, publish mode (`keep-private` / `publish-now` / `publish-at`
+  `<exact RFC-3339>`), each tied to the creator's explicit approval.
 - Gate 3 status: **not approved** until the creator explicitly approves the exact
   final media.
 - Upload authorization: **not granted** by this handoff.

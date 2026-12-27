@@ -308,6 +308,14 @@ else below is automated and resume-safe: re-running the same command skips
 recorded uploads, verified thumbnails, existing captions, completed
 publishes and playlist adds instead of repeating them.
 
+**Cross-chat correctness:** the video may be created in a different chat from
+the upload. Every `<...>` path below is package-specific — an agent in any
+chat must fill them from the inspected Drive pack + manifest (see
+`docs/youtube-workflow/08-agent-handoff.md` §"One-command pipeline handoff"),
+never from these examples or a previous chat, and must give the zero-call
+plan command first for the creator to verify (video IDs/count,
+`apiCallsMade: 0`, stage/scope mode) before the execute version.
+
 ### One-time Stage-2 setup (only for captions/publish/playlist)
 
 Private upload + processing + thumbnail need only the Stage-1 token. For

@@ -5,7 +5,13 @@
 - Read `docs/youtube-workflow/08-agent-handoff.md` before starting a new agent
   session. It contains the reusable workflow, completed-package exclusions, and
   approval/safety gates. A private Drive copy is maintained in the folder
-  `CoderAnimeMe - Agent Handoff` as `README.md`.
+  `CoderAnimeMe - Agent Handoff` as `README.md` (the repository file wins if
+  they disagree). Before drafting any pipeline command in a new chat, also read
+  `tools/youtube/README.md` §"Strict full pipeline" and verify
+  `tools/youtube/pipeline.py` exists in the current checkout/branch; build the
+  command only from the recorded exact package values (handoff template), give
+  the zero-call plan command first, and never reuse example paths or a previous
+  package's command.
 - A handoff document is not upload authorization. Always verify the exact new
   package and obtain the creator's separate approval before any upload.
 
@@ -42,11 +48,14 @@
 - Retry only transient Drive connection/selected HTTP failures, with at most
   three total attempts and a fresh temporary file each time. Refuse hash
   mismatches without retrying or installing partial content.
-- Validation must invoke `tools.youtube.publish_video` with `--dry-run`, report
-  `apiCallsMade: 0`, and verify the expected config and video counts. Never
-  trust exit status alone: an incomplete one-video result is a refusal. Run
-  configs separately when needed for older repository checkouts. A
-  validation-only tool must not accept live-upload flags or read OAuth credentials.
+- Validation must be zero-call and complete: either
+  `tools.youtube.pipeline` without `--execute` (the plan validates and reports
+  `apiCallsMade: 0` with counts/IDs) or `tools.youtube.publish_video` with
+  `--dry-run`. Verify the expected config and video counts and every expected
+  video ID. Never trust exit status alone: an incomplete one-video result is a
+  refusal. Run configs separately when needed for older repository checkouts.
+  A validation-only tool must not accept live-upload flags or read OAuth
+  credentials.
 - If the video already exists in YouTube Studio, use download + validation only.
   Do not upload it again or provide a live-upload command for that package.
 
