@@ -10,15 +10,15 @@
 
 | Who | Does what |
 |---|---|
-| **You (creator)** | Drop a reference or name a topic → (optional) upload any existing recording → watch finals in Drive + approve (the only stop) → run the Termux commands → publish-day taps → paste back the YouTube link |
-| **Arena (assistant)** | Research + script → write the code/demo → Drive folder + files → locked-voice (`voice-06`) narration → output-only merge/edit → frames + thumbnail (**Arena picks**) → title/description/tags → Git/site update |
+| **You (creator)** | **Only 2 jobs:** (1) type/record the 2 takes Arena prepares (landscape LONG code + portrait SHORT code) → (2) watch finals in Drive + validate/approve (the only stop) → then run Arena's ready-made Termux commands → publish-day taps → paste back the YouTube link. (A reference/topic one-liner at the start is optional; blank = Arena picks.) |
+| **Arena (assistant)** | Picks/decides everything (concept if none given, script, title, voice, thumbnail) → write code + recording instructions → Drive folder/files → ONE short recording request → locked-voice (`voice-06`) narration → edit per newest pack (flash → complete typing → cards → payoff) → title/description/tags → Git/site update. Asks the creator for nothing except Job #1 takes + Job #2 validation |
 
 ## Pick your path
 
 | File | Read it when |
 |---|---|
 | [steps.md](../../steps.md) | **⭐ START HERE — the ENTIRE workflow in ONE file**: what to read before starting, every step first-to-last (idea → audit), your minimum jobs marked ⭐, exact Termux commands, and a reference to every other doc at its step |
-| [09-easy-future-video-workflow.md](09-easy-future-video-workflow.md) | **Easy path for every future video — read this first**: you only drop a reference (+ optional existing recording) + watch finals in Drive (the only stop); Arena suggests OR copies frame-by-frame, builds everything, ends with one Termux pipeline command |
+| [09-easy-future-video-workflow.md](09-easy-future-video-workflow.md) | **Easy path for every future video — read this first**: you do only 2 things — type the 2 takes Arena prepares + validate finals in Drive after the edit (the only stop); Arena picks/decides everything else and asks for nothing else, ending with ready-made Termux commands |
 | [03-step-by-step.md](03-step-by-step.md) | **Every video** — the 9-phase workflow with exactly who does each step |
 | [04-templates.md](04-templates.md) | Starting a video — brief, script, shot-list, thumbnail & upload-package templates (copy-paste) |
 | [05-presets-and-specs.md](05-presets-and-specs.md) | Recording/editing — CodeType Studio settings, sizes, ffmpeg commands, audio rules |
@@ -44,12 +44,15 @@
 
 - **YouTube Shorts, 9:16, 1080×1920, 25–45 seconds** — result first, code typing, voiceover, loop ending.
 - Long-form (16:9) only when a topic is too deep for a Short; its best moments are then atomised back into Shorts (see research).
-- **Tools:** [CodeType Studio](https://pabitra27706-oss.github.io/Code-writer/) only if a typing version is explicitly requested · your screen recording only if you offer one · locked Arena voiceover (`voice-06`) + Arena-picked thumbnail · Drive to exchange · GitHub (this repo) for the website.
+- **Tools:** your 2 typing takes (Job #1 — exactly as Arena's recording-instructions specify; speed fixed in the edit) · locked Arena voiceover (`voice-06`) + Arena-picked thumbnail · Drive to exchange · GitHub (this repo) for the website.
 
 ## Start the next video (one sentence is enough)
 
-Say e.g. *"Make Video-005: Recursive Geometry"* and Arena
-runs brief + script + code + Drive folder and keeps going — the only stop is after finals are in Drive (steps.md one-stop rule).
+Say e.g. *"Start the next video"* (or name a topic/reference — both optional)
+and Arena runs brief + script + code + Drive pack and keeps going. It will
+ask you for only 2 things in the whole video: the 2 typing takes once the
+code is ready, and validation of the finals after the edit (steps.md
+minimum-creator / one-stop rules).
 
 Video-004 (Lotus) is complete and published (long + Short, 26 Dec 2026).
 A ready-made folder still exists in Drive: `CoderAnimeMe - Video-005 - Recursive Geometry`

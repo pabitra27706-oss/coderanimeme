@@ -15,19 +15,19 @@ Video-XXX: ______________________ · Format: Short 9:16 / Long 16:9 · Target le
 - [ ] Frame-1 result decided (proof-first hook)
 - [ ] Script written & timed (≈130–150 wpm) · Arena picks hook/title itself (one-line mention, no stop)
 - [ ] Code written (one idea) + runnable demo (`.html`/`.py`) tested by Arena
-- [ ] CodeType speed calculated ONLY if a typing version is explicitly requested (default: output-only finals)
+- [ ] CodeType speed calculated for the creator's 2 Job-#1 takes (landscape LONG + portrait SHORT) and written into `recording-instructions.md`; edit absorbs any speed miss
 - [ ] No approval stop here — Arena proceeds (only stop = finals in Drive)
 
 ## Phase 2–3 — Drive pack & recordings if any exist (Arena)
 - [ ] Drive folder `CoderAnimeMe - Video-XXX - <slug>` created/renamed
 - [ ] `01_code/` uploaded (source + demo)
 - [ ] You downloaded code & ran the demo once successfully
-- [ ] Existing recordings in `02_recordings-from-you/` used if present (any names/speeds); otherwise Arena renders output from code — creator asked for NO typing recording
+- [ ] ⭐ Creator Job #1 done: BOTH takes in `02_recordings-from-you/` (landscape complete LONG code + portrait complete SHORT code), Arena downloaded/probed them itself; takes used as-is, speed fixed in edit, whole file on screen (never window-cut)
 
 ## Phase 4 — Edit (Arena — no stop)
 - [ ] Recordings inspected (duration/resolution/audio — ffprobe report in Drive)
 - [ ] Voice: locked channel voice `voice-06` (male — same every video, no audition) · script generated per-scene
-- [ ] Assembly: hook → output beats → payoff (output-only, zero code), cuts/pattern-interrupts, captions, −14 LUFS, 2 s end hold
+- [ ] Assembly per newest approved pack (`steps.md` FINAL EDIT PATTERN): flash → complete typing (Job-#1 takes) → chapter cards → payoff, pink banner, external SRT captions (never burned), −14 LUFS
 - [ ] Key frames extracted · 2 thumbnail candidates made from the REAL result frame
 - [ ] Thumbnail winner picked by Arena (no A/B stop) · voice always `voice-06`
 

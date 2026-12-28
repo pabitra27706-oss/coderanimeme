@@ -6,10 +6,17 @@
 > 48-hour audit. Every supporting document is referenced at the exact step
 > where it is needed — you never have to hunt for which file to open.
 >
-> **Creator minimum job** (everything else is Arena's): ⭐ pick/drop a
-> reference → ⭐ optional: upload an existing recording → ⭐ watch finals
-> in Drive (your only approval) → ⭐ run 2 Termux commands → ⭐ publish-day taps (Related Video,
-> pin comments) → ⭐ merge the branch when ready.
+> **Creator minimum job — ONLY 2 things per video:** ⭐ **(1) type/record
+> the 2 takes Arena prepares** (landscape = complete LONG code, portrait =
+> complete SHORT code; upload both to `02_recordings-from-you/`, reply
+> "uploaded") → ⭐ **(2) after the edit, watch the finals in Drive with
+> sound and validate/approve** (the only approval stop). Everything else
+> is Arena's — Arena picks topic/script/title/voice/thumbnail itself (a
+> reference/topic one-liner at the start is optional; blank = Arena
+> picks), never asks for other approvals, IDs, or re-records. After
+> validation Arena hands over ready-made copy-paste Termux commands;
+> running them + publish-day taps are mechanical phone steps with no
+> decisions left (Arena cannot run commands on your phone).
 >
 > Status snapshot: **28 Dec 2026** · merged to `main` (PR #5); new videos
 > start from the latest `main` on a fresh branch.
@@ -23,29 +30,38 @@ this file itself and starts at Step 0 — your job after that is only the
 ⭐ items in Part 1.
 
 ```text
-Read steps.md (repo root) fully first, then AGENTS.md and
-docs/youtube-workflow/08-agent-handoff.md. Before any video work, run
-python3 tools/check_boundary.py and do the AGENTS preflight (incl. Drive
-pack count <= 20). GitHub holds website files only — audio, notes, video
-and captions stay in Drive.
-My referring video is: <abc.mp4 — already uploaded in the new pack's Drive
-01_code folder>   (or write: "no reference file, topic is ___")
-Start a new video by following steps.md exactly. ONE-STOP RULE: never
-stop me for script, title, voice or thumbnail approvals — decide those
-yourself (narration = the locked channel voice, Part 2) and keep going. The ONLY stop
-is after the edit is done and finals are uploaded to Drive: wait for me
-to watch + approve the exact files. Voiceover AUTO-SELECTS (locked channel voice — no audition,
-no approval). A CODE-WRITING segment is COMPULSORY in every final: use any typing clip already
-in Drive exactly as-is (fix its speed in the edit — never ask me to re-record), otherwise render
-the code-writing/typing animation from the code yourself, then the output payoff. My final
-review of the exact finals in Drive is the last step. Keep chat updates
-short: only what you need from me, or a milestone done. Never assume
-Drive IDs or upload authorization — ask me. Give me every Termux command
-exactly; never an execute command until I confirm the plan output.
+Read steps.md (repo root) fully first, then AGENTS.md,
+docs/youtube-workflow/08-agent-handoff.md, and the agent-note.txt at the
+root of the newest approved Drive pack (Video-009). Before any video
+work, run python3 tools/check_boundary.py and do the AGENTS preflight
+(incl. Drive pack count <= 20) and the mandatory previous-pack check
+(list newest packs root + subfolders; copy the newest pack and its
+finals' edit pattern exactly). GitHub holds website files only — audio,
+notes, video and captions stay in Drive.
+Next video: reference/topic (optional, one line): ___  — blank is fine,
+you pick the strongest concept yourself.
+MINIMUM-CREATOR RULE: I will do only 2 things — (1) type/record the
+takes you prepare, (2) validate the finals after the edit. Ask me for
+nothing else: no concept/script/title/voice/thumbnail approvals, no
+auditions, no A/B picks, no Drive-ID/file hunting (find packs yourself),
+no re-record demands. Decide everything else yourself and keep going.
+Voiceover AUTO-SELECTS the locked channel voice (no audition).
+When the code is ready, give me ONE short recording request: exact
+filenames, landscape 16:9 LONG code + portrait 9:16 SHORT code, complete
+files top-to-bottom in one take each (instructions file goes in
+01_code). I upload both to 02_recordings-from-you/ and reply
+"uploaded" — then you download/probe them yourself and finish the edit.
+Every final must contain the complete code-writing segment (my takes,
+speed fixed in edit — whole file on screen, never window-cut) before
+the output payoff. The ONLY approval stop is after finals are in Drive:
+wait for me to watch + approve the exact files, then set
+gate3Approved and hand me the exact Termux plan/execute commands.
+Keep chat updates short: only the recording request, a milestone done,
+or a real blocker.
 ```
 
 Short version (if you prefer one line):
-`Read steps.md and start a new video. Referring video: abc.mp4 (in Drive 01_code). Follow steps.md exactly — one-stop rule: no script/voice/thumbnail approvals, only stop after finals are in Drive.`
+`Read steps.md + AGENTS.md + newest pack's agent-note.txt and start the next video. Reference/topic: abc.mp4 (optional, blank = you pick). Minimum-creator rule: ask me only for (1) the 2 typing takes once code is ready, (2) final validation after the edit — decide everything else yourself.`
 
 ---
 
@@ -107,16 +123,16 @@ Short version (if you prefer one line):
 
 | Stage | ⭐ Creator (you) | Arena |
 |---|---|---|
-| Idea | ⭐ Drop a reference video in Drive `01_code/` **or** just name a topic | Research, hook options, script |
+| Idea | ⭐ *Optional one-liner only:* drop a reference in Drive `01_code/` or name a topic — blank is fine | Picks the strongest concept itself if none given; research, hook, script |
 | Script | — (Arena decides; correct anytime, never required) | Writes script + shot list, picks title/hook itself |
 | Code | — (read only if curious) | Writes long + Short code files |
 | Voice/thumbnail | — (Arena picks: male voice default, best thumbnail) | Generates narration + thumbnail candidates, picks winner |
-| Recordings | ⭐ Optional: upload any existing typing recording to Drive | Code-writing segment is COMPULSORY: uses any Drive typing clip as-is (speed fixed in edit), otherwise Arena renders the typing animation from the shipped code itself. Never demands a re-record |
-| Typing/code footage | — (compulsory segment, creator clip optional) | Arena renders code-writing animation from code when no clip exists, then the output payoff |
+| Typing recordings ⭐ JOB #1 | ⭐ Type/record the **2 takes Arena prepares in `01_code/`**: landscape 16:9 complete LONG code + portrait 9:16 complete SHORT code, one take each; upload to `02_recordings-from-you/`, reply "uploaded" | Sends ONE short recording request (instructions file + exact filenames/settings in `01_code/`); downloads/probes the takes itself; accepts them as-is (speed fixed in edit; never demands a re-record for speed/duration/name) |
+| Typing/code footage | — (Arena builds the segment from Job #1 takes; complete code on screen, then payoff) | Edits the 2 creator takes per the newest approved pack pattern; Arena-rendered typing is ONLY a fallback if the creator explicitly opts out or a take is truly unusable |
 | Edit | — | Merges, chapters, zoom punches, loudnorm, SRT captions, finals |
-| Finals check ⭐ THE ONLY STOP | ⭐ Watch both finals with sound, approve exact files | Sets `gate3Approved` only after your approval |
+| Finals check ⭐ JOB #2 + THE ONLY STOP | ⭐ Watch both finals with sound; validate — reply "passed" or list fixes | Sets `gate3Approved` only after validation |
 | Upload pack | — | Builds Drive pack: configs, pinned manifest, share link |
-| Upload | ⭐ Run plan command, paste output · ⭐ run execute command | Verifies plan, stays on standby |
+| Upload (after validation) | Run Arena's ready-made plan command, paste output · run execute command (mechanical; no decisions left) | Prepares every exact command/value itself, verifies the plan, stays on standby |
 | Publish day | ⭐ Related Video attach + pin comments + phone check | Provides comment texts in the pack |
 | Website | ⭐ Merge the branch when ready | Commits site files, fills URLs after you send them |
 | Audit | ⭐ Send live URLs / screenshots at 48 h | Analyses vs baseline, proposes fixes |
@@ -128,6 +144,20 @@ Short version (if you prefer one line):
 Creator's rule (28 Dec 2026, replaces the old three-approval stops —
 this file overrides Gate 1/Gate 2 wording in older docs):
 
+- **CREATOR DOES ONLY 2 THINGS (minimum-work rule, 28 Dec 2026): (1)
+  type/record the 2 takes Arena prepares (landscape LONG + portrait SHORT,
+  complete code each) and upload them; (2) after the edit, watch the
+  finals in Drive and validate/approve.** Arena must not ask the creator
+  for anything else during production — no concept/script/title/voice/
+  thumbnail approval, no auditions/A-B picks, no Drive IDs or file
+  hunting (locate packs/files in Drive yourself), no metadata/format
+  questions, no re-record demands. The recording request is the ONE
+  mid-production ask: send it once, short, with an instructions file in
+  `01_code/` (exact filenames + settings), then keep working on
+  everything that doesn't need the takes. If no reference/topic was
+  given, Arena picks the next concept itself. (Post-validation
+  Termux/publish-day taps are mechanical phone actions Arena prepares
+  word-for-word; they involve no decisions or approvals.)
 - **Script, title, hook, voice, thumbnail: Arena decides and keeps going.**
   Defaults: **locked channel voice `voice-06`** (male narration,
   creator-picked 28 Dec 2026 — same voice in every video, no per-video
@@ -141,12 +171,14 @@ this file overrides Gate 1/Gate 2 wording in older docs):
   session's TTS rejects the old ID, re-audition one masculine voice once.)
 - **Code-writing segment is COMPULSORY in every final (Long + Short).** Each
   final must show the code being written/typed, then the output payoff.
-  Source priority: (1) any typing clip already in Drive — used exactly as-is,
-  speed fixed in the edit, never ask for a re-record for speed/duration/name;
-  (2) otherwise Arena renders the code-writing animation itself from the
-  shipped code (the segment still exists — only its source changes). Only ask
-  the creator if a needed clip is truly missing and cannot be rendered — one
-  short line, no lecture.
+  Source: **the creator's 2 takes (Job #1)** — landscape LONG + portrait
+  SHORT, each the complete code — used exactly as-is, speed fixed in the
+  edit; never ask for a re-record for speed/duration/name, and never
+  window-cut (the whole file passes on screen; never stretch/crop one
+  orientation into the other). Arena-rendered typing is only a fallback
+  if the creator explicitly opts out or a take is truly unusable
+  (wrong/incomplete code or orientation) — then one short line, no
+  lecture.
 - **The creator's LAST step is the finals review** (the only stop below):
   watch the exact finals in Drive with sound + approve, or describe fixes.
 - **Chat style: short.** Report only (a) what you need from the creator,
@@ -177,11 +209,18 @@ this file overrides Gate 1/Gate 2 wording in older docs):
   If a doc paragraph conflicts with pack reality, follow the pack and fix
   the doc in the same session. (Added 28 Dec 2026 after Video-009 missed
   pack patterns by following stale text.)
-- **Recordings gate (from the newest pack's pattern):** ask for **2 separate
-  code-writing recordings** — landscape 16:9 for the Long, portrait 9:16 for
-  the Short — each typing the **complete code** top→bottom in one take
-  (creator speeds are welcome; Arena fixes speed in the edit, never cuts
-  windows that hide part of the code).
+- **Recordings gate — creator JOB #1 (the ONE mid-production ask):** once
+  the code is ready, Arena sends **one short message + a
+  `recording-instructions.md` in `01_code/`** requesting **2 separate
+  takes** — landscape 16:9 complete LONG code, portrait 9:16 complete
+  SHORT code, top→bottom in one take each, with exact upload filenames
+  for `02_recordings-from-you/`. Creator uploads both and replies
+  "uploaded"; Arena then downloads/probes them itself (never ask the
+  creator to hunt for IDs or filenames). Creator speeds are welcome;
+  Arena fixes speed in the edit, never cuts windows that hide part of
+  the code, and never demands a re-record for speed/duration/name.
+  While waiting for the takes, Arena keeps going on script/voice/
+  thumbnail/pack prep — the takes are the only input it must wait for.
 - Output: agreed topic + format (**long tutorial + clean Short(s)**, pair-day).
 
 ### Step 1 — Brief, hooks, script (Arena decides — no stop)
@@ -215,25 +254,26 @@ this file overrides Gate 1/Gate 2 wording in older docs):
 - **Every final (Long + Short) MUST contain a code-writing/typing segment**
   showing the shipped code being written, followed by the output payoff.
   No output-only finals anymore (creator rule, 28 Dec 2026).
-- Source priority: (1) a typing clip already in the Drive pack — use it
-  exactly as-is (any filename/speed/duration), fix speed in the edit;
-  (2) otherwise Arena renders the code-writing animation from the shipped
-  code itself (typing frames of the exact file) — the creator films nothing
-  and is never asked to re-record. Plan the segment against the narration
-  (typing seconds ≈ spoken seconds for that section, presets doc 05 speed
-  formula; speed up/slow down in the edit as needed).
-- Only if a needed output/demo clip is truly missing and cannot be
-  rendered does Arena ask once, in one short line. No re-record demands,
-  no speed/duration/naming criteria for creator clips.
+- Source: **creator Job #1 takes** (landscape LONG + portrait SHORT,
+  complete code each) — use exactly as-is (any filename/speed/duration),
+  fix speed in the edit; Arena-rendered typing frames only as fallback
+  if the creator explicitly opts out or a take is truly unusable. Plan
+  segments against the narration (typing seconds ≈ spoken seconds per
+  section, doc 05 speed formula; speed up/slow down in the edit). Never
+  window-cut the take — the whole file passes on screen.
+- Exception asks (rare, one short line each): a take is missing/corrupt,
+  types the wrong code file, or has the wrong orientation/is incomplete
+  — say exactly what is missing. No re-record demands for
+  speed/duration/naming, and no other production questions.
 - If the creator *offers* a demo clip, suggested settings (sizes, fps):
   [`05-presets-and-specs.md`](docs/youtube-workflow/05-presets-and-specs.md) — guidance only.
 
 ### Step 5 — Edit + finals (Arena)
 
-- Arena builds the compulsory code-writing segment (creator Drive clip
-  as-is with speed fixed, otherwise Arena-rendered typing frames of the
-  shipped code), then the output/payoff segment (existing Drive recording
-  or Arena-rendered output frames), merges both with the auto-selected
+- Arena builds the compulsory code-writing segment from the creator's
+  2 Job #1 takes (speed fixed in edit; Arena-rendered typing only as
+  fallback), then the output/payoff segment (Arena-rendered output
+  frames), merges both with the auto-selected
   locked-channel-voice narration,
   adds chapter cards exactly like the newest approved final (see FINAL EDIT PATTERN under Step 6), loudnorms audio,
   and exports specs:
@@ -277,7 +317,7 @@ pattern (measured from Video-008's final file) is mandatory for every Long:
   follow the typed code. Video-009 Long passed despite drift (notably Ch2 numbers),
   so treat this as a required QC check, not an automatic rebuild trigger.
 
-### Step 6 — ⭐ THE ONLY STOP: you watch finals in Drive + approve
+### Step 6 — ⭐ JOB #2 + THE ONLY STOP: you watch finals in Drive + validate/approve
 
 - Finals are in Drive `03_exports/`. Arena stops here (nowhere earlier).
 - Watch each final **with sound on your phone** (Drive app). Reply approving
@@ -462,7 +502,9 @@ Full detail: [`05-presets-and-specs.md`](docs/youtube-workflow/05-presets-and-sp
 
 ---
 
-*Creator minimum per video: ⭐ drop reference → ⭐ optional existing recording →
-⭐ watch finals in Drive (the only stop) → ⭐ 2 Termux commands →
-⭐ publish-day taps → ⭐ merge. Everything else is Arena's job.*
+*Creator minimum per video: ⭐ JOB #1 type/record the 2 takes Arena prepares →
+⭐ JOB #2 watch finals in Drive + validate/approve (the only stop) → then
+Arena's ready-made Termux commands + publish-day taps (mechanical, no
+decisions). Everything else is Arena's job — never ask the creator for
+anything else.*
 *CoderAnimeMe — Code. Create. Grow. 🚀*

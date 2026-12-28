@@ -1,11 +1,11 @@
 # 🎬 The Workflow — step by step (you + Arena, together)
 
 > Read top-to-bottom once. After that, just say *"new video"* and Arena walks
-> the phases with you. **ONE STOP only (28 Dec 2026 update): Arena decides script/voice/thumbnail and never waits — the only approval stop is you watching the finals in Drive (see `steps.md` Part 2, which supersedes the gate wording below). Narration always uses the locked channel voice `voice-06`; typing recordings are never requested (finals are output-only).**
+> the phases with you. **MINIMUM-CREATOR + ONE STOP only (28 Dec 2026 update): you do only 2 things — (1) type/record the 2 takes Arena prepares (landscape LONG + portrait SHORT, complete code), (2) validate the finals in Drive after the edit. Arena decides concept/script/voice/thumbnail itself and asks for nothing else (see `steps.md` Part 2, which supersedes the gate wording below). Narration always uses the locked channel voice `voice-06`; every final contains the complete code-writing segment from your takes, then the payoff.**
 
 ```
 IDEA ──▶ 0 Brief ──▶ 1 Script+Code ──▶ 2 Drive pack ──▶
-3 Recordings if any exist ──▶ 4 Arena edits ──▶
+3 You type 2 takes (Job #1) ──▶ 4 Arena edits ──▶
 5 Final render ──▶ 🚦 ONLY STOP: you watch finals in Drive ──▶ 6 You upload ──▶ 7 Site+archive ──▶ DONE
 ```
 
@@ -23,13 +23,13 @@ IDEA ──▶ 0 Brief ──▶ 1 Script+Code ──▶ 2 Drive pack ──▶
 
 - **Arena writes the script FIRST, timed to the voice clock**
   (~800–900 spoken chars/min ≈ 130–150 wpm). Example: a 30 s Short ≈ 65–75 words.
-  Structure: **Hook (result on screen) → Output beats synced to narration → Payoff return → Loop CTA** ("code with me"). (Finals are output-only — zero code on screen.)
+  Structure: **result flash → typing synced to narration → payoff** ("code with me"). (Every final contains the complete code-writing segment from your 2 Job-#1 takes, then the payoff — see `steps.md` FINAL EDIT PATTERN.)
 - **Arena writes/optimises the source code** — short, readable when typed,
   one idea only. For web demos also a **self-contained `.html`** (inline CSS)
   so it runs by double-click; for Python a single runnable `.py`.
-- **Arena writes the shot list** (output beats + where captions appear).
-  CodeType settings are relevant only if the creator explicitly requests
-  a typing version (formula + table in `05-presets-and-specs.md`).
+- **Arena writes the shot list** (typing sections + where captions appear) and
+  the `recording-instructions.md` for your 2 takes (CodeType formula + table in
+  `05-presets-and-specs.md`); any speed miss is absorbed in the edit.
 - **No stop here:** Arena picks hook + script + code + title itself and
   proceeds. Corrections welcome anytime; never waited for.
 
@@ -37,20 +37,26 @@ IDEA ──▶ 0 Brief ──▶ 1 Script+Code ──▶ 2 Drive pack ──▶
 
 - Arena creates/reuses the folder `CoderAnimeMe - Video-XXX - ShortName`
   (existing: Video-003 ✅ published, Video-004 Lotus ✅ published 26 Dec 2026 — long-form + Short, Video-005 pre-created) with:
-  `01_code/` (source + runnable demo + settings, only if a typing version is ever requested),
+  `01_code/` (source + runnable demo + `recording-instructions.md` for your 2 Job-#1 takes),
   `02_recordings-from-you/` (empty — your drop zone), `03_exports/`,
   `04_upload-package/` (title, description, tags, script, pinned comment).
-- Arena uploads the code copy and sends the folder link. *No
-  what-to-record note* — typing recordings are never requested (Phase 3).
-  Templates: `04-templates.md`.
-- **You:** download `01_code/`, open the demo once to confirm it runs.
+- Arena uploads the code copy and sends the folder link + a what-to-record
+  note (`recording-instructions.md`, Phase 3). Templates: `04-templates.md`.
+- **You:** nothing yet — when Arena sends the ONE short recording request,
+  type the 2 takes from `01_code/` (Job #1).
 
-## Phase 3 — Recordings (only if they already exist) · *Arena handles*
+## Phase 3 — Recordings (⭐ creator Job #1 — the only mid-production ask) · *You type, Arena handles the rest*
 
-- **Never ask the creator for typing/code recordings.**
-- If `02_recordings-from-you/` already contains recordings (any names/
-  speeds), Arena uses/adapts them. Otherwise Arena renders the output
-  from the code itself — the creator records nothing.
+- **Once the code is ready, Arena sends ONE short recording request** (+
+  `recording-instructions.md` in `01_code/`): landscape 16:9 typing the
+  complete LONG code + portrait 9:16 typing the complete SHORT code,
+  top→bottom in one take each, exact upload filenames for
+  `02_recordings-from-you/`. You type both takes, upload them, reply
+  "uploaded" — that one-word reply is all Arena needs.
+- Arena downloads/probes the takes itself, uses them exactly as-is (any
+  names/speeds), fixes speed in the edit (whole file on screen, never
+  window-cut), and never asks for a re-record. Arena-rendered typing is
+  only a fallback if you explicitly say you can't record.
 - *(Only if the creator offers their own voice recording does Phase 4a
   get skipped — otherwise narration is always locked voice `voice-06`.)*
 
@@ -59,11 +65,13 @@ IDEA ──▶ 0 Brief ──▶ 1 Script+Code ──▶ 2 Drive pack ──▶
 - **4a Voiceover:** Arena generates the script scene-by-scene with the
   **locked channel voice `voice-06`** (male, picked once 28 Dec 2026 —
   same voice every video, no auditions), timed to the output.
-- **4b Assembly (ffmpeg):** output-only throughout (zero code on screen):
-  hook → output beats → payoff, tight cuts every few seconds (pattern
-  interrupts), locked-voice narration on top, loudness ≈ **−14 LUFS**,
-  captions burned in (word-by-word highlight optional), channel end-card with
-  ≈2 s hold so nothing is cut off. Exact commands: `05-presets-and-specs.md`.
+- **4b Assembly (ffmpeg):** per `steps.md` FINAL EDIT PATTERN (copy the newest
+  approved final): output flash → complete typing from your Job-#1 takes
+  (semantic chapters + black chapter cards in 1.42 s breaths; Short: complete
+  portrait typing at montage speed) → output payoff; pink banner on
+  everything; locked-voice narration on top; loudness ≈ **−14 LUFS**;
+  captions as external SRT only (**never burned in**); no pills/panels/end
+  cards. Exact commands: `05-presets-and-specs.md`.
   *(Honest limit: in the Arena sandbox ffmpeg must be installed before
   Arena-side rendering — `which ffmpeg` was empty on 26 Dec 2026; the scripts
   in `tools/video/` run on your PC or wherever ffmpeg exists. Arena never

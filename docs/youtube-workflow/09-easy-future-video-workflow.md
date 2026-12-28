@@ -3,12 +3,17 @@
 > Full first-to-last master file (all steps + every reference): [`steps.md`](../../steps.md) (repo root). Its one-stop rule (only stop = finals in Drive) overrides the early approval stops below.
 
 > **The simple path for every future video (Video-008 onwards).**
-> **Your job is only 3 things:** ① pick a concept *or* drop a reference clip ·
-> ② record the typing video and upload it to Drive · ③ watch the finals (Gate 3).
-> **Arena does everything else** — concept, frame-by-frame copy if you gave a
-> reference, code, output render, voice, captions, edit, thumbnails, upload
-> pack, site entry — and finishes by giving you **one Termux command** that
-> uploads, thumbnails, captions and schedules the video.
+> **Your job is only 2 things:** ① **type/record the 2 takes Arena prepares**
+> (landscape complete LONG code + portrait complete SHORT code; upload both,
+> reply "uploaded") · ② **after the edit, watch the finals and validate**
+> (Gate 3, the only approval stop).
+> **Arena does everything else — and asks for nothing else:** picks the concept itself
+> if you gave no reference/topic (optional one-liner at the start), writes code,
+> prepares exact recording instructions, renders the output, records the locked
+> voice, captions, edit, thumbnails, upload pack, site entry — and finishes by
+> handing you ready-made copy-paste **Termux commands** (plan → execute) that
+> upload, thumbnail, caption and schedule the video. No concept/script/title/
+> voice/thumbnail approvals, no Drive-ID hunting, no re-record demands.
 >
 > Detail lives in: [03-step-by-step.md](03-step-by-step.md) (9 phases) ·
 > [05-presets-and-specs.md](05-presets-and-specs.md) (specs) ·
@@ -22,22 +27,24 @@
 
 ## 🚀 Start messages (copy-paste into Arena chat)
 
-**A — No reference, Arena suggests:**
+**A — No reference (blank is fine — Arena picks):**
 ```text
-New video, no reference. Suggest 3 concepts (frame-1 result + one trick +
-working title + thumbnail text). I will pick one.
+New video. No reference/topic — you pick the strongest concept yourself.
+I will only type the 2 takes you prepare and validate the finals after
+the edit. Ask me for nothing else.
 ```
 
 **B — With reference, copy it frame by frame:**
 ```text
 New video. Reference clip is in Drive pack <PASTE DRIVE LINK/NAME>.
-Copy it frame by frame with your own code. Output-only finals please —
-no typing recording needed from me.
+Copy it frame by frame with your own code. I will type the 2 takes
+(landscape LONG code + portrait SHORT code) once you send the recording
+request, and validate the finals after the edit. Ask me for nothing else.
 ```
 
-**If you uploaded an existing recording:**
+**After typing (your whole reply):**
 ```text
-Uploaded: <file names> in 02_recordings-from-you/. Use it if present in the edit; otherwise render from code.
+Uploaded — both takes are in 02_recordings-from-you/.
 ```
 
 **At the end (Arena gives you the command; you run it in Termux):**
@@ -54,11 +61,11 @@ Uploaded: <file names> in 02_recordings-from-you/. Use it if present in the edit
 | 0 | Preflight: boundary check, Drive pack, pack count ≤ 20 | Arena | — |
 | 1 | Concept: **suggest** (no reference) **or frame-by-frame copy** (reference) → poster proof | Arena (decides, proceeds) | — |
 | 2 | Code: long teaching file + clean Short file, mock-verified | Arena | |
-| 3 | No recording requested: use existing Drive recordings if present, else Arena renders output from code | Arena | |
+| 3 | Typing recordings: Arena sends ONE short request + instructions in `01_code/` → you type 2 complete-code takes (landscape LONG + portrait SHORT), upload, reply "uploaded" — **Job #1, the only mid-production ask** | **You type** | Collecting takes |
 | 4 | Render output + voice + captions + edit finals (AAC ✓, loudnorm −14) | Arena | |
 | 5 | Thumbnails from a real frame | Arena (picks winner itself) | — |
 | 6 | Upload pack: titles/descriptions/tags/pinned/SRT/schedule (one file) | Arena | |
-| 7 | Watch finals in Drive (sound on) → approve exact files | **You** | 🚦 **Gate 3** |
+| 7 | Watch finals in Drive (sound on) → validate exact files (**Job #2**) | **You** | 🚦 **Gate 3 — the only stop** |
 | 8 | **One Termux command**: plan (zero-call) → verify → execute (private → thumbnail → captions → schedule) | **You run**, Arena prepares + verifies | |
 | 9 | Site entry from pipeline handoff, boundary + tests, commit → you merge | Arena → **You merge** | |
 | 10 | Audit at 48 h + 14 days (views/impressions/CTR/swipe/retention) → lessons into next concept | Both | |
@@ -72,9 +79,9 @@ scaffold: `python3 tools/video/new-video.py <number> "<slug>" --format long`
 (working folder only, never overwrites).
 
 ### Step 1 — Concept (Arena decides, no stop)
-- **Path A (suggest):** Arena proposes 3 concepts — each with the frame‑1
-  finished result, the one coding trick, a working title (≤100 chars) and
-  thumbnail text (≤5 words). Arena picks the strongest itself and proceeds (one-line mention only).
+- **Path A (no reference):** Arena works out concepts internally (frame‑1
+  finished result, the one coding trick, working title ≤100 chars, thumbnail
+  text ≤5 words), picks the strongest itself — **no pick needed from you** — and proceeds (one-line mention only).
 - **Path B (reference):** you drop the reference clip into the Drive pack.
   Arena extracts frames + timings, notes shapes/colours/text/camera moves,
   then **writes its own code that reproduces the same result** (the reference
@@ -88,12 +95,20 @@ Short file = same drawing/numbers, comments stripped.
 Arena mock-verifies bounds/closure first — shipped code must provably draw
 the shipped output. Numbers (speeds, radii, counts) listed in the brief.
 
-### Step 3 — No typing recording requested (Arena renders output)
-Arena **never asks the creator for typing/code recordings** — finals are
-output-only (zero code on screen) by default. If recordings already exist
-in the Drive pack (any filenames/speeds), Arena uses/adapts them;
-otherwise Arena renders the output from the code itself. The creator
-films nothing (an offered demo clip is welcome but never required).
+### Step 3 — Typing recordings (⭐ your Job #1 — the only mid-production ask)
+Arena puts both code files + `recording-instructions.md` in `01_code/` and
+sends ONE short message with the exact filenames please use (copy the newest
+pack's instruction wording): landscape 16:9 typing the complete LONG code,
+portrait 9:16 typing the complete SHORT code — whole files top→bottom, one
+take each, sound off, readable editor (doc 05 presets). Type both takes,
+upload them to `02_recordings-from-you/`, reply "uploaded". Arena then
+downloads/probes the takes itself — no IDs or file-hunting asked of you.
+Speed/duration/filenames don't matter: Arena accepts the takes exactly
+as-is and fixes speed in the edit (never window-cuts; the whole file passes
+on screen), and never asks for a re-record. The only exception is a take
+with the wrong code file or wrong orientation/incomplete code (one short
+line saying exactly what is missing). Arena-rendered typing is only a
+fallback if you explicitly say you can't record.
 
 ### Step 4 — Arena edits & builds finals
 Arena uses any existing Drive recordings if present, otherwise renders
@@ -101,12 +116,12 @@ the output animation + posters from the code, writes the voice script,
 records the locked channel voice (`voice-06`, male — same voice every
 video), makes
 `captions.srt`, and assembles:
-- **Long structure:** poster hook → output-only demo by chapters → payoff → end card (zero code on screen; typing version only if creator explicitly asks)
+- **Long structure (newest approved pack pattern — `steps.md` Step 5):** output flash → complete typing by semantic chapters with black chapter cards in 1.42 s breaths → output payoff; pink banner on everything; no burned subtitles, pills, panels or end cards
 - **Short structure (anti‑swipe):** finished poster **frame 1 for 1–2 s** →
   typing → payoff, seamless loop (last frame = first frame)
 - Specs: Long 1920×1080 / Short 1080×1920 · 30 fps · H.264 ·
   **AAC audio 48 kHz** (stream-probed — PCM-in-MP4 is silent on phones) ·
-  loudnorm **−14 LUFS**, true-peak ≤ −1 dB · burned captions + chapter pills
+  loudnorm **−14 LUFS**, true-peak ≤ −1 dB · external SRT captions only (never burned in) · chapter cards per newest pack
 
 ### Step 5 — Thumbnails (Arena picks, no stop)
 Two candidates from a **real output frame**, big ≤5-word text, phone-readable,
@@ -125,7 +140,7 @@ shown as a contact sheet. Arena picks the winner itself (no A/B stop for the cre
 - Code-link line stays **blank** (or channel link) until Phase 7, then
   `video.html?id=video-00X`; never a GitHub `blob` link
 
-### Step 7 — Gate 3 (you watch, never skippable) 🚦
+### Step 7 — Gate 3 / ⭐ Job #2 (you watch + validate, never skippable) 🚦
 Watch each final MP4 in Drive **with sound on your phone**. Reply approving
 the exact files (or what to fix). Arena sets `gate3Approved` only after this.
 No command in Step 8 exists before Gate 3.
@@ -241,7 +256,7 @@ public folders, or chat. Run `python3 tools/check_boundary.py` before every comm
 | | Long | Short |
 |---|---|---|
 | Canvas / fps | 1920×1080 · 30 | 1080×1920 · 30 |
-| Typing version only (never requested by default) | 16:9 1080p MP4 · 40–60 cps | 9:16 1080p MP4 · 45–80 cps (calc) |
+| ✅ Required takes (Job #1): one complete-code take each | 16:9 1080p MP4 · 40–60 cps | 9:16 1080p MP4 · 45–80 cps (calc) |
 | Audio | AAC 48 kHz · −14 LUFS · TP ≤ −1 dB | same |
 | Hook | finished poster first | finished poster frame 1, 1–2 s, seamless loop |
 

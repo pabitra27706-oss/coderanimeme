@@ -42,12 +42,19 @@ conversation or workspace.
 
 ## Standard workflow for a genuinely new video or pair
 
-1. **Creator creates and reviews the media.** The creator uploads only final,
-   non-secret files to a new private Drive folder using the established structure:
+1. **Creator does only 2 things: (1) type/record, (2) validate finals.**
+   Arena creates the new private Drive pack using the established structure:
    `01_code/`, `02_recordings-from-you/`, `03_exports/`, and
-   `04_upload-package/`. Use separate Long and Short config directories.
-2. **Creator provides the package identity.** Provide the new Drive folder link
-   or ID and the exact video title(s)/metadata. Do not reuse an old package's
+   `04_upload-package/` (separate Long and Short config directories), and puts
+   the code files + `recording-instructions.md` in `01_code/`. The creator
+   types the 2 complete-code takes (landscape LONG + portrait SHORT), uploads
+   them to `02_recordings-from-you/`, and replies "uploaded" — that is the
+   only mid-production input Arena may request. Arena downloads/probes the
+   takes itself and creates/reviews all other media (script, voice, edit,
+   thumbnails, titles/metadata — all decided by Arena, no approval asks).
+2. **Arena locates/creates the package itself.** Find the pack in Drive
+   (previous-pack check) or create it; never ask the creator to hunt for
+   folder links/IDs. Do not reuse an old package's
    command: Drive IDs, paths, sizes, and hashes are package-specific.
 3. **Agent inspects before sharing.** Check the contents and permissions. Never
    expose tokens, client secrets, `.env`, credentials, or other secrets. Public
@@ -91,7 +98,10 @@ package-specific and are never in this document):
    `tools/youtube/README.md` §"Strict full pipeline", inspect the exact Drive
    pack, and record every value in the checklist below. If any value is
    missing (pack not accessible, Gate 3 not explicitly approved for these
-   exact files, stage authorization unclear), it must stop and ask — never
+   exact files, stage authorization unclear), it must stop and ask ONLY
+   where the minimum-creator rule allows (missing/unusable typing takes,
+   or finals validation) — never ask for approvals/IDs it can find in
+   Drive itself, and never
    reuse a previous chat's command, example paths (`/path/to/...`), titles,
    or IDs from memory.
 2. It gives the creator **two** commands, never one: first the zero-call plan,
@@ -178,7 +188,8 @@ For each new package, record these values before acting:
   Before deleting, each pack's history goes to `docs/project-log/<slug>.md`
   (committed + pushed) so the project record carries on after deletion.
 - Voiceover: **auto-select** the locked channel voice (`voice-06`) — no audition/approval (creator rule, 28 Dec 2026).
-- Code-writing segment: **compulsory** in every final (Long + Short) before the output payoff — creator Drive typing clip as-is (speed fixed in edit, never a re-record demand), else Arena-rendered typing from the shipped code.
+- **Creator minimum (only 2 jobs):** (1) type/record the 2 takes Arena prepares — landscape complete LONG code + portrait complete SHORT code, uploaded to `02_recordings-from-you/` with a one-word "uploaded" reply; (2) validate the finals in Drive after the edit (Gate 3, the only stop). Arena asks for nothing else (no approvals/IDs/re-records); Arena-rendered typing is only a fallback if the creator opts out or a take is truly unusable.
+- Code-writing segment: **compulsory** in every final (Long + Short) before the output payoff — built from the creator's 2 Job-#1 takes as-is (speed fixed in edit, never a re-record demand, never window-cut).
 - Gate 3 status: **not approved** until the creator explicitly approves the exact
   final media.
 - Upload authorization: **not granted** by this handoff.
