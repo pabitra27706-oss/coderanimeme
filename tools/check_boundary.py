@@ -33,7 +33,7 @@ FORBIDDEN_SUFFIXES = {
 }
 SECRET_NAMES = {"client_secrets.json", "token.json", ".env"}
 MD_ALLOWED_PREFIXES = ("docs/", "tools/")
-MD_ALLOWED_ROOT = {"AGENTS.md", "README.md", "skill.md", "START-HERE.md"}
+MD_ALLOWED_ROOT = {"AGENTS.md", "README.md", "skill.md", "START-HERE.md", "steps.md"}
 MAX_BYTES = 5 * 1024 * 1024
 
 
@@ -90,7 +90,7 @@ def find_violations(
                 and not rel.startswith(MD_ALLOWED_PREFIXES):
             violations.append(
                 f"{rel}: Markdown outside governance docs (AGENTS.md, skill.md, "
-                "docs/, tools/) belongs in the Drive pack, never Git"
+                "steps.md, docs/, tools/) belongs in the Drive pack, never Git"
             )
         if sizes and sizes.get(rel, 0) > MAX_BYTES:
             violations.append(
