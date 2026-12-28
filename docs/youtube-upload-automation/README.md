@@ -22,13 +22,13 @@ constantly and put the channel at risk.
 
 ## Where this fits in the CoderAnimeMe workflow
 
-Today's manual flow is: Gate 3 approval → **you upload in Studio by hand**
+Today's manual flow is: finals approval (the one stop) → **you upload in Studio by hand**
 (Phase 6) → you paste back the URL → Arena updates the website (Phase 7).
 
 The eventual automated flow keeps exactly the same human gates:
 
 ```
-Gate 2/3 approval (unchanged)
+Finals approval — the one stop (unchanged)
   → publish config JSON (per video, creator-approved values)
   → script uploads PRIVATE with thumbnail + AI disclosure
   → you preview the private video in Studio

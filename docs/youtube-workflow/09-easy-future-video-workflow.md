@@ -31,13 +31,13 @@ working title + thumbnail text). I will pick one.
 **B — With reference, copy it frame by frame:**
 ```text
 New video. Reference clip is in Drive pack <PASTE DRIVE LINK/NAME>.
-Copy it frame by frame with your own code. My typing recording will
-follow in 02_recordings-from-you/.
+Copy it frame by frame with your own code. Output-only finals please —
+no typing recording needed from me.
 ```
 
-**After recording:**
+**If you uploaded an existing recording:**
 ```text
-Uploaded. Typing clips are in 02_recordings-from-you/: <file names>.
+Uploaded: <file names> in 02_recordings-from-you/. Use it if present in the edit; otherwise render from code.
 ```
 
 **At the end (Arena gives you the command; you run it in Termux):**
@@ -241,7 +241,7 @@ public folders, or chat. Run `python3 tools/check_boundary.py` before every comm
 | | Long | Short |
 |---|---|---|
 | Canvas / fps | 1920×1080 · 30 | 1080×1920 · 30 |
-| CodeType typing | 16:9 1080p MP4 · 40–60 cps | 9:16 1080p MP4 · 45–80 cps (calc) |
+| Typing version only (never requested by default) | 16:9 1080p MP4 · 40–60 cps | 9:16 1080p MP4 · 45–80 cps (calc) |
 | Audio | AAC 48 kHz · −14 LUFS · TP ≤ −1 dB | same |
 | Hook | finished poster first | finished poster frame 1, 1–2 s, seamless loop |
 

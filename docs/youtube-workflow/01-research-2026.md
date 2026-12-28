@@ -55,16 +55,15 @@ moment at 0:07 is the re-hook") so future titles/hooks improve from data.
 | Pipeline | Idea we adopted | Idea we deferred |
 |---|---|---|
 | Remotion automated pipeline (script → TTS per scene → Whisper captions → `<Sequence>` timeline → MP4) [6](https://rendercomp.com/blog/faceless-youtube-videos-remotion-automation/) | **Script-first, voice-clock timeline**: one `short.json`/`brief` is the single source of truth; scenes sized to narration, not the other way round | Full Remotion render — CodeType Studio already renders the typing canvas; add Remotion only if we need scripted motion-graphics scenes |
-| `faceless-shorts-kit` (agent + Remotion template) [7](https://github.com/elKazel/faceless-shorts-kit) | **3 human approvals** (script → visuals → storyboard/draft), `AGENTS`-style entry file (= our `skill.md`), one folder per short with all assets | Fish Audio dependency — we use Arena voice audition (`add_voice`) instead |
+| `faceless-shorts-kit` (agent + Remotion template) [7](https://github.com/elKazel/faceless-shorts-kit) | **1 human approval** (final files only — steps.md one-stop rule, updated 28 Dec 2026), `AGENTS`-style entry file (= our `skill.md`), one folder per short with all assets | Fish Audio dependency — we use one locked Arena channel voice (`voice-06`, picked once) instead |
 | `faceless-video-engine` (daily autonomous pipeline) [8](https://github.com/pedrop-cell/faceless-video-engine) | Research-first (never invent facts), critic-pass rewrite, hook title-card on frame 1, **ffmpeg fallback** so a render never dies | Fully unattended uploading — *you* upload to YouTube (safer, and your channel) |
 | "Stop editing manually: Remotion + FFmpeg" [9](https://dev.to/hussaingo/stop-editing-videos-manually-how-i-render-animation-with-remotion-ffmpeg-33m4) | "If I'll do it >3 times, make it a parameter/script" → our ffmpeg recipes + `tools/video/` scripts | — |
 
 ## 6. What this means for CoderAnimeMe (decision record)
 
 1. **Shorts-first, proof-first, loop endings** — retention is a swipe economy.
-2. **Script + voice clock before recording** — CodeType speed is *calculated*
-   from the script length (formula in `05-presets-and-specs.md`).
-3. **Three approval gates** — you approve script, thumbnail/voice, final file.
+2. **Script + voice clock first** — narration uses the locked channel voice (`voice-06`); CodeType speed (typing versions only) is *calculated* from the script length (formula in `05-presets-and-specs.md`).
+3. **One approval stop** — you approve only the final files in Drive (updated 28 Dec 2026; see steps.md).
 4. **Real output only** — the demo you record is the hero; AI images may decorate
    a thumbnail background but must never fake the code's result.
 5. **One folder per video in Drive + one JSON per video on the site** — the

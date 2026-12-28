@@ -3,14 +3,14 @@
 > **Use this for every new video (Video-008 onwards).** It defines exactly which files to
 > create, where they live, and the wording/formatting rules learned from Videos 005–007 —
 > so each new pack is copy-paste ready for a scheduled upload with no fixes afterward.
-> Pairs with: [03-step-by-step.md](03-step-by-step.md) (Gates/Phases) ·
+> Pairs with: [03-step-by-step.md](03-step-by-step.md) (Phases — one-stop rule in `steps.md`) ·
 > [04-templates.md](04-templates.md) · [05-presets-and-specs.md](05-presets-and-specs.md) ·
 > [checklist.md](checklist.md) · [SCHEDULED-UPLOADS-005-007.md](SCHEDULED-UPLOADS-005-007.md) (worked schedule example).
 >
 > Created 27 Dec 2026. Channel defaults: **CoderAnimeMe** · channel link
-> `https://youtube.com/@coderanimeme` · AI voice `voice-01` · loudnorm −14 LUFS ·
+> `https://youtube.com/@coderanimeme` · AI voice **locked channel voice `voice-06`** (male — every video) · loudnorm −14 LUFS ·
 > Category **Education (27)** · Audience **Not made for kids** · Language **English** ·
-> Licence **Standard YouTube licence** · AI/altered disclosure **Yes** (AI voiceover, creator confirms at Gate 3).
+> Licence **Standard YouTube licence** · AI/altered disclosure **Yes** (AI voiceover, creator confirms at the finals stop).
 
 ---
 
@@ -36,15 +36,16 @@
    `blob/...` raw-code link in a public description — the site page (highlighted + copy/download) is the public face.
 4. **No full code dump in descriptions.** Target ≈1,200–1,800 characters, hard limit 5,000.
    Formula in §4. (Video-007's first package broke this — do not repeat.)
-5. **Chapters come from the FINAL edit timeline** (`edit-notes.md`), never the tentative
-   Gate-1 list. Description chapters must match the burned chapter pills second-for-second.
-6. **Finals must carry AAC audio.** Check every exported MP4's streams before Gate 3
+5. **Chapters come from the FINAL edit timeline** (`edit-notes.md`), never a tentative early list. Description chapters must match the burned chapter pills second-for-second.
+6. **Finals must carry AAC audio.** Check every exported MP4's streams before the finals stop
    (Video-006 lesson: PCM-in-MP4 plays silent on phones). Encode audio as AAC LC, 48 kHz;
    verify with a volume check (voice max ≈ −1 dB after loudnorm −14 LUFS).
-7. **Narration order = typing/file order.** Voice script follows the code top-to-bottom;
+7. **Narration order = code/output order.** Voice script follows the code top-to-bottom;
    chapters follow the same order.
-8. **Creator picks at gates:** Gate 1 concept/script · Gate 2 thumbnail A/B + voice ·
-   Gate 3 watches the actual files and sets the disclosure/audience answers recorded in the pack.
+8. **One stop only:** Arena decides concept/script, thumbnail winner, and
+   voice (always locked `voice-06`) without waiting. The creator's only
+   approval is watching the actual final files in Drive (the finals stop),
+   where disclosure/audience answers recorded in the pack are confirmed.
 
 ## 1. Folder & file map (create all of these per video)
 
@@ -54,14 +55,14 @@
 assets/code/video/video-00X/
 ├─ brief-and-script.md                 # Phase 0–2: concept, titles, script, chapters (tentative)
 ├─ <topic>.py                          # long-form teaching code (commented)
-├─ recording-instructions.md           # Phase 3: CodeType/phone recording steps for creator
-├─ voice-script-final.md               # Gate 2 narration (typing order) + chunk durations
-├─ voice/L1.mp3 … L7.mp3, S.mp3        # voice-01 chunks (Short: S, or SA/SB if two Shorts)
+├─ recording-instructions.md           # Phase 3: only if creator offers a demo clip (typing never requested)
+├─ voice-script-final.md               # locked-voice (`voice-06`) narration (code/output order) + chunk durations
+├─ voice/L1.mp3 … L7.mp3, S.mp3        # voice-06 chunks (Short: S, or SA/SB if two Shorts)
 ├─ captions.srt                        # long-form timed captions (also burned in)
 ├─ edit-notes.md                       # final timeline/chapters, durations, Drive IDs, QA notes
 ├─ upload-package-descriptions-captions.md   # Phase 5 copy-paste pack (template §5)
 ├─ scheduled-upload-pack.md            # Phase 5+ schedule header + verbatim package + SRT appendix (template §6)
-├─ thumbnail-contact-sheet.png         # A/B candidates side-by-side for the Gate 2 pick
+├─ thumbnail-contact-sheet.png         # A/B candidates side-by-side (Arena picks the winner)
 ├─ <long-output/poster/preview files>  # Arena-rendered outputs (MP4s are gitignored — Drive holds masters)
 └─ short/
    ├─ <topic>-short.py                 # comment-free Short cut (same drawing/numbers)
@@ -70,7 +71,7 @@ assets/code/video/video-00X/
 assets/images/videos/video-00X/
 ├─ thumbnail-candidate-a.jpg           # ≤5 words, phone-readable, from a REAL output/poster frame
 ├─ thumbnail-candidate-b.jpg
-└─ thumbnail-final.jpg                 # created at Phase 7 = the Gate-2 winner (site + upload reference)
+└─ thumbnail-final.jpg                 # created at Phase 7 = Arena-picked winner (site + upload reference)
 
 assets/data/videos/video-00X.json      # Phase 7 only (after publish) — see §8
 assets/data/videos/video-00Xs.json     # Phase 7 Short entry
@@ -80,7 +81,7 @@ assets/data/videos/video-00Xs.json     # Phase 7 Short entry
 
 ```
 01_code/                 code files, GUIDE, brief
-02_recordings-from-you/  creator's typing clips (creator uploads, Arena downloads + verifies frames)
+02_recordings-from-you/  any existing recordings if present (typing never requested; otherwise empty)
 03_exports/              final MP4s (Long + Short(s)) · upload-package MD · scheduled-upload-pack.md
 04_upload-package/       thumbnail candidates A/B (+ final), captions.srt copies
 short/ (if used)         Short code/guide duplicates
@@ -93,14 +94,14 @@ pack's Drive links come from there.
 
 `brief-and-script.md` sections (copy Video-006/007 structure):
 
-- Status line: Gate 1 state + format (1 Long + 1 Short barbell default)
+- Status line: format (1 Long + 1 Short barbell default) + finals-approval = pending
 - Concept: one-line promise; working + alt titles; Short title
-- How it works in **typing order** (this becomes chapters + voiceover order)
+- How it works in **code/output order** (this becomes chapters + voiceover order)
 - Honest source note (if a reference clip/file inspired it: what was verified, what was re-derived — never publish reference media)
 - Files taught + Arena-rendered outputs to make
 - Format/specs; tentative chapters; retention re-hooks
-- Voiceover script draft (finalised at Gate 2) + Short script (~30 s, sentence-split = burned caption lines)
-- Recording plan summary → `recording-instructions.md`
+- Voiceover script draft (finalised by Arena; locked voice `voice-06`) + Short script (~30 s, sentence-split = burned caption lines)
+- Recording note → `recording-instructions.md` (default: no recording requested — output-only)
 - Thumbnail brief (base frame, A/B text ≤5 words) and upload sketch (title/tags/pinned draft)
 
 Code rules:
@@ -108,29 +109,30 @@ Code rules:
 - Long file: commented teaching version; Short file: same drawing/numbers, comments stripped.
 - **Mock-verify before rendering** (bounds/closure checks with a harness) — the shipped
   code must provably draw the shipped output.
-- Note char/line counts in the brief (typing-speed planning).
+- Note char/line counts in the brief (typing-speed planning only if a typing version is explicitly requested).
 
 ## 3. Phase 3–4 files: recordings, voice, captions, edit-notes, thumbnails
 
-- **Recording instructions:** CodeType settings (preset doc 05), phone-only steps, exact
-  file names to upload into Drive `02_recordings-from-you/`, "say uploaded when done".
-  No output recording needed when Arena renders output from the code's exact calls — say so explicitly.
-- **`voice-script-final.md`:** final narration in typing order, chunked L1–Ln (+ S/SA/SB),
-  measured durations listed. No voiceover before Gate 1 approval.
+- **Recording instructions (only if creator offers a clip):** suggested settings
+  (preset doc 05). Default: **no typing recording is ever requested** — Arena
+  uses any existing Drive recordings or renders output from the code's exact calls.
+- **`voice-script-final.md`:** final narration in code/output order with locked
+  voice `voice-06`, chunked L1–Ln (+ S/SA/SB), measured durations listed.
+  No approval stop before voiceover — Arena proceeds (one-stop rule).
 - **`captions.srt`:** sentence-proportional cues matching burned captions; this file is
   also the optional YouTube subtitle upload (Studio → Subtitles). Shorts: captions burned in;
   list the burned lines in the upload package (§5).
 - **`edit-notes.md`:** final timeline table (**actual chapter timestamps**), segment sources,
-  voice/loudnorm measurement, Drive IDs for every export, QA frame checks (hook/typing/payoff),
+  voice/loudnorm measurement, Drive IDs for every export, QA frame checks (hook/output/payoff),
   **audio-stream check result (AAC ✓ + volume numbers)**, thumbnail A/B status, publish order.
 - **Thumbnails:** 2 candidates from a real frame, big ≤5-word text, phone-readable;
-  contact sheet PNG in the pack folder; presented for the Gate 2 pick. Winner is later
-  copied to `thumbnail-final.jpg` — never overwrite candidates.
+  contact sheet PNG in the pack folder; **Arena picks the winner itself** (no A/B stop).
+  Winner is later copied to `thumbnail-final.jpg` — never overwrite candidates.
 
-**Gate 2 QA (before presenting drafts):** extract hook/typing/payoff frames (captions clear
+**Pre-stop QA (before finals go to Drive):** extract hook/output/payoff frames (captions clear
 of poster text, chapter pills correct) · probe streams (H.264 + **AAC audio**, durations,
 volumedetect max ≈ −1 dB) · watch-check Short loop (last frame = first frame) ·
-thumbnail sheet viewed by creator.
+thumbnails checked by Arena.
 
 ## 4. Description formula (long-form) — copy this shape every time
 
@@ -281,7 +283,7 @@ pin comments + phone check → send all live URLs.
   `relatedProject: null`, `sourceRepo`, `hasLiveLink: false`, `liveLink: null`, `folderLink: null`,
   `files[]`: `{name, path, language: "python", directLink: raw.githubusercontent…/main/<path>}`.
 - Short entry `video-00Xs.json` similarly (its code file = the Short cut).
-- Copy Gate-2 winner → `thumbnail-final.jpg`; register both in `assets/data/index.json`
+- Copy Arena-picked winner → `thumbnail-final.jpg`; register both in `assets/data/index.json`
   (videos array, newest first); validate JSON parses; commit on the working branch, push.
 - **Then** the description code links work: `video.html?id=video-00X` resolves via
   `index.json` → `detail.js` (highlighted code + copy/download) once the entry is on `main`

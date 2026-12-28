@@ -28,7 +28,9 @@ the **exact chars/sec you set** (no mid-video lurch) and the font size in the
 recording matches the preview — the two bugs that would have ruined a
 voice-synced edit. (3) means your code/settings survive a reload mid-session.
 
-## CoderAnimeMe preset (use this every video — see `05-presets-and-specs.md`)
+## CoderAnimeMe preset (typing versions only — see `05-presets-and-specs.md`)
+
+> Note (28 Dec 2026): typing recordings are no longer requested — finals are output-only by default. This preset applies only if a typing version is explicitly requested.
 
 | Setting | Shorts (default) | Long-form |
 |---|---|---|

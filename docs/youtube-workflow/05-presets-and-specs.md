@@ -1,6 +1,8 @@
 # ⚙️ Presets & Specs — CodeType, exports, audio, ffmpeg
 
-## 1. CodeType Studio presets (verified app — see `02-code-writer-verified.md`)
+## 1. CodeType Studio presets (typing versions only — see `02-code-writer-verified.md`)
+
+> Default finals are output-only (zero code on screen) — typing recordings are never requested. These presets apply only if the creator explicitly asks for a typing version.
 
 | Setting | Shorts 9:16 ⭐ default | Long-form 16:9 |
 |---|---|---|
@@ -37,10 +39,10 @@ matches before recording. High-speed jitter is auto-reduced ≥80 cps (app docs)
 
 ## 3. Audio rules
 
-- Voice first: clear, one voice per series. Arena auditions once
-  (`add_voice`, ~30–45-word sample from the real script, you pick), reuses
-  that voice; chunks ≤1,500 chars per generation, split at sentence breaks.
-- Typing sound: duck **−15 to −20 dB** under voice, or strip it when voice present.
+- Voice first: the **locked channel voice `voice-06`** (male, creator-
+  picked 28 Dec 2026) — same voice in every video, no auditions; chunks
+  ≤1,500 chars per generation, split at sentence breaks.
+- Typing sound (typing versions only): duck **−15 to −20 dB** under voice, or strip it when voice present. Output-only finals have no typing sound.
 - No clipping, no room echo; fade out last 0.3 s; end buffer 2 s hold.
 
 ## 4. ffmpeg recipes (run where ffmpeg exists — your PC / CI; see note in Phase 4b)
