@@ -17,6 +17,7 @@
 
 | File | Read it when |
 |---|---|
+| [09-easy-future-video-workflow.md](09-easy-future-video-workflow.md) | **Easy path for every future video — read this first**: you only pick/drop a reference + record typing + Gate-3 watch; Arena suggests OR copies frame-by-frame, builds everything, ends with one Termux pipeline command |
 | [03-step-by-step.md](03-step-by-step.md) | **Every video** — the 9-phase workflow with exactly who does each step |
 | [04-templates.md](04-templates.md) | Starting a video — brief, script, shot-list, thumbnail & upload-package templates (copy-paste) |
 | [05-presets-and-specs.md](05-presets-and-specs.md) | Recording/editing — CodeType Studio settings, sizes, ffmpeg commands, audio rules |

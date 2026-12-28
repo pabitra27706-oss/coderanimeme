@@ -19,7 +19,11 @@ never an execute command until I confirm the plan.
 1. `AGENTS.md` — hard rules: GitHub↔Drive boundary, preflight, retention.
 2. `docs/youtube-workflow/08-agent-handoff.md` — handoff values, exclusions,
    one-command pipeline template + creator verification checklist.
-3. `skill.md` — the 9-phase workflow and the 3 gates.
+3. `skill.md` — the 9-phase workflow and the 3 gates. **Simple creator-led
+   path (read first): `docs/youtube-workflow/09-easy-future-video-workflow.md`**
+   — creator only picks/drops a reference + records typing + Gate-3 watch;
+   Arena suggests or copies frame-by-frame and builds the rest, ending with
+   the single Termux pipeline command (plan first, then execute).
 4. `docs/youtube-workflow/06-drive-and-git.md` — Drive layout, what may
    enter Git, 15 GB retention (newest 20 packs, oldest-10 deletion).
 5. `docs/project-log/README.md` — if a deletion is due: log file first,

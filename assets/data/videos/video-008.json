@@ -1,0 +1,35 @@
+{
+  "id": "video-008",
+  "title": "Draw a 3D Sunflower in Python 🌻 | Rainbow Petals That Sway & Spin",
+  "description": "A sunflower that sways in 3D — built with project(), rotate_x() and rotate_y(), rainbow petal rings, and 340 seeds placed by the golden angle. Pure Python Turtle.",
+  "longDescription": "This sunflower was not drawn by hand — it was built in 3D. Three small functions (project, rotate_x, rotate_y) turn flat Turtle into real depth: every petal is built once as 3D points, painted in rainbow rings with colorsys, then 340 seeds spiral out by the golden angle (137.508°) exactly like nature. One still frame first, then the flower sways in a loop. Chapters: 00:00 The finished flower · 00:13 Setup & numbers · 00:30 Project = real 3D · 00:49 Petals built once · 01:07 Rainbow rings · 01:26 340 golden seeds · 01:43 Draw every frame · 01:57 It moves. Grab the full code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "python turtle",
+    "3d sunflower python",
+    "draw sunflower with code",
+    "golden angle spiral",
+    "python turtle tutorial for beginners",
+    "creative coding",
+    "colorsys rainbow",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-008/thumbnail-final.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2026-12-30",
+  "duration": "02:04",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "sunflower_3d.py",
+      "path": "assets/code/video/video-008/sunflower_3d.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-008/sunflower_3d.py"
+    }
+  ]
+}
