@@ -135,10 +135,15 @@ shown as a contact sheet. Arena picks the winner itself (no A/B stop for the cre
   (Education · Not made for kids · English · Standard licence · **AI disclosure Yes**)
 - **Schedule — pair-day, India time (IST):** Long **5:30 PM** → Short **6:30 PM**
   (second Short 7:30 PM), same day; prefer Friday when free
-- Short descriptions say verbatim: *“Full tutorial + code: see the relevant
-  video attached to this Short 👆”* — **never** a paste-link placeholder
-- Code-link line stays **blank** (or channel link) until Phase 7, then
-  `video.html?id=video-00X`; never a GitHub `blob` link
+- Short descriptions keep verbatim: *“Full tutorial + code: see the relevant
+  video attached to this Short 👆”* (never a paste-link placeholder) **and**
+  also include the Short's own predictable website code link separately
+  (`https://pabitra27706-oss.github.io/coderanimeme/video.html?id=video-00Xs`)
+  since it is present on the website.
+- Code-link line in the Long description is **pre-filled before upload**
+  with the predictable URL `https://pabitra27706-oss.github.io/coderanimeme/video.html?id=video-00X`
+  (the `video-00X` ID is already known; no manual Studio paste needed on
+  publish day). Never use a GitHub `blob` link.
 
 ### Step 7 — Gate 3 / ⭐ Job #2 (you watch + validate, never skippable) 🚦
 Watch each final MP4 in Drive **with sound on your phone**. Reply approving
@@ -221,15 +226,16 @@ video), post + **pin** comments, spot-check the AI-disclosure tick in Studio
 (config sets `containsSyntheticMedia`; `videos.list` can’t read it back).
 
 ### Step 9 — Website (Arena → you merge)
-Pipeline writes `site/<video-id>.json` + `site/index-entry.json` into the
-package (handoff, not auto-commit). Arena copies only the JSON-referenced
-code file + final thumbnail into the repo, registers **both** entries in
+Pipeline writes `site/<video-id>.json` + `site/index-entry.json` (with the
+YouTube link produced directly by Termux) into the package (handoff, not
+auto-commit). Arena copies only the JSON-referenced code file + final
+thumbnail into the repo, registers **both** entries in
 `assets/data/index.json` (newest first — without this the page renders
 "Video not found": the Video-009 bug), runs boundary check + offline tests,
 commits/pushes the current branch. You merge → Pages rebuilds → Arena
-verifies the live `video.html?id=video-00X` pages render → creator pastes
-the site code link into the Long description (blank in the uploaded text;
-Step 9 publish-day item 0).
+verifies the live `video.html?id=video-00X` pages render (the Long
+description already contains this predictable URL from Step 6, so no manual
+Studio paste is needed).
 
 ### Step 10 — Audit loop (both)
 At **48 h**: views, impressions, CTR, Shorts swipe-away %, average view % —

@@ -296,8 +296,11 @@ pattern (measured from Video-008's final file) is mandatory for every Long:
 - **Persistent pink banner** top-center (`<TITLE> IN PYTHON`) on EVERYTHING —
   typing, cards, flash, payoff. Nothing else is burned in: **no burned subtitles,
   no chapter pills, no info panels, no end cards.** Captions ride in the SRT only.
-- **Narration sized to the typing, not vice versa:** on-screen typing ≈60 chars/s
-  (segment speed 1.3–1.7× the creator's take). Clean the audio like 008: sentence
+- **Narration & pacing (do NOT rush Long under 2 min):** keep typing at a
+  comfortable, readable speed (**≈1.0×–1.3×** of the creator's take; avoid
+  rushing at 1.6×–2.5×). Let the Long video breathe naturally (typically
+  **2:00–3:30** depending on code length — do not compress it under 2 minutes).
+  Clean the audio like 008: sentence
   joins tightened to 0.12 s, internal pauses >0.28 s cut down, chapters separated
   by exactly the 1.42 s card breath. QC: silence ≥0.35 s may occur ONLY at cards.
 - **Audio spec:** mono 48 kHz, loudnorm −14 LUFS (TP −1, two-pass linear), AAC 192k.
@@ -311,11 +314,47 @@ pattern (measured from Video-008's final file) is mandatory for every Long:
   keeps natural sentence pauses (0.4–0.7 s, NOT tightened); same mono −14 LUFS spec.
 - **QC before upload:** contact sheet + card/boundary frames viewed, chapter
   timestamps in description = card/speech starts, SRT cues = final audio timings.
-- **Sentence-level code sync (creator reminder from Video-009):** chapter-level
-  matching is NOT enough. Check every narration sentence against the exact code
-  lines on screen at its start/end; adjust boundaries/speeds/order until the words
-  follow the typed code. Video-009 Long passed despite drift (notably Ch2 numbers),
-  so treat this as a required QC check, not an automatic rebuild trigger.
+- **Sentence-level code sync (HARD RULE — fixes Video-009 drift):** chapter-level
+  matching is NOT enough. Before rendering:
+  1. Build an explicit **sentence → exact code line-range → recording timestamp** map.
+  2. Generate/trim narration **per beat/sentence** (not just one blob per chapter)
+     so each sentence's audio duration locks to the exact lines being typed on screen.
+  3. Never play intro narration about numbers/formulas over header/import typing —
+     always describe what is actually visible on screen at that moment.
+  4. Sample the frame at every sentence's start and end to prove the voice follows
+     the typed code line-for-line.
+  5. Verify **SRT cue chronology** (strictly increasing timestamps, right text on
+     each cue — no out-of-order cues like Video-009's cues 42/43).
+- **Recommended upgrades (add when building each video):**
+  - **Sentence-sync proof strip:** auto-generate one contact sheet PNG showing
+    a frame at the start and end of every narration sentence with the sentence
+    printed underneath for fast visual QC.
+  - **Gentle zoom on the key formula line:** subtle `1.0× → 1.08×` zoom when
+    explaining the core math/logic line so mobile viewers can read it cleanly
+    (no extra overlays or panels).
+  - **Subtle audio bed (optional):** very quiet lo-fi/ambient bed (`−26` to
+    `−30 LUFS` under narration) so a 2:00–3:30 Long feels polished without
+    competing with the voiceover.
+  - **End-screen safe payoff loop:** let the final completed animation loop
+    smoothly for the last 3–5 s so YouTube's End Screen sits cleanly over it.
+  - **YouTube Test & Compare thumbnails:** keep both thumbnail candidates so
+    they can be tested in Studio's built-in A/B thumbnail test.
+  - **Pre-upload description & manifest validator:** verify predictable
+    `video.html?id=...` URLs in both Long & Short descriptions, chapter
+    timestamps match card starts, no `< >` characters, verbatim Short pointer
+    present, and `drive-manifest.json` uses separate `long/` + `short/` paths.
+  - **Analytics log:** record 48 h and 14-day metrics in
+    [`docs/analytics-log.md`](docs/analytics-log.md).
+  - **Clean micro-effects (no clutter):**
+    - Subtle SFX: soft tick/whoosh on each chapter card cut, light chime/riser
+      entering the final payoff.
+    - Brief spotlight/dim highlight on a key formula line (2–3 s) instead of
+      floating info panels.
+    - Slow Ken Burns / micro-zoom (`1.0× → 1.05×`) on the final output payoff.
+    - Optional 0.15 s fade-to-black / fade-in on chapter cards (still within
+      the exact 1.42 s breath).
+    - Optional 2–3 px thin progress bar along the very bottom edge (never
+      covers code).
 
 ### Step 6 — ⭐ JOB #2 + THE ONLY STOP: you watch finals in Drive + validate/approve
 
@@ -428,13 +467,19 @@ Deletes only packs whose result says completed (asks first; Drive originals stay
 
 No API exists for these — pack doc `04_upload-package/` has exact texts:
 
-0. ⭐ **Long description code link:** the uploaded Long description has a
-   *blank* line under its "FULL CODE" heading (the website wasn't live at
-   upload time). After Phase 7 is verified live (Step 10), paste
-   `https://pabitra27706-oss.github.io/coderanimeme/video.html?id=video-00X`
-   under that heading in Studio and save (can be done while scheduled).
-   Never assume it's already there — Video-009 shipped blank (missed
-   28 Dec 2026). Short keeps its verbatim pointer to the attached Long.
+0. **Long description code link (pre-filled before upload):** the website
+   URL (`https://pabitra27706-oss.github.io/coderanimeme/video.html?id=video-00X`)
+   is predictable because the `video-00X` ID is already known before upload.
+   Arena includes it directly under the `FULL CODE` heading in the Long
+   description **before** uploading — no manual Studio description edit needed
+   on publish day. When Termux finishes uploading, it outputs the YouTube
+   link directly, which updates the site JSON (`youtubeUrl`/`youtubeId`) and
+   `assets/data/index.json` before the merge. (Only verify that the live
+   `video.html?id=video-00X` page renders after merge. The Short description
+   keeps its verbatim pointer to the attached Long **and** also includes its
+   own predictable code link separately
+   (`https://pabitra27706-oss.github.io/coderanimeme/video.html?id=video-00Xs`)
+   since the Short's code is on the website too.)
 1. ⭐ Set each Short's **Related video** = its Long (descriptions already say
    *"see the relevant video attached to this Short 👆"* — never paste links).
 2. ⭐ Post + **pin** both comments (texts in the pack doc).
