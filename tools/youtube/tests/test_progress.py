@@ -129,6 +129,39 @@ class ProgressUITests(unittest.TestCase):
         ui.fail("video-001 · uploaded", "boom")
         self.assertIn("✗ video-001 · uploaded: boom", stream.getvalue())
 
+    def test_wait_disabled_delegates_to_sleeper(self):
+        stream = io.StringIO()
+        ui = ProgressUI(stream=stream)  # non-TTY string stream -> disabled
+        slept = []
+        ui.wait(2.5, "Processing video-001", sleeper=slept.append)
+        self.assertEqual(slept, [2.5])
+        self.assertEqual(stream.getvalue(), "")
+
+    def test_wait_enabled_shows_spinner_countdown_and_clears(self):
+        stream = io.StringIO()
+        ui = ProgressUI(stream=stream, force=True)
+        slept = []
+        ui.wait(1.0, "Processing video-001", sleeper=slept.append)
+        self.assertAlmostEqual(sum(slept), 1.0)
+        self.assertTrue(all(s <= 0.2 for s in slept))
+        out = stream.getvalue()
+        self.assertIn("Processing video-001", out)
+        self.assertIn("⠋", out)  # first spinner frame
+        self.assertTrue(out.endswith("\r"))  # spinner line cleared at the end
+        self.assertEqual(ui._last_key, "")
+
+    def test_bytes_bar_shows_live_speed_and_eta(self):
+        stream = io.StringIO()
+        now = [0.0]
+        ui = ProgressUI(stream=stream, force=True, clock=lambda: now[0])
+        ui.bytes_bar("Downloading video.mp4", 0, 100_000_000)
+        now[0] = 10.0
+        ui.bytes_bar("Downloading video.mp4", 10_000_000, 100_000_000)
+        out = stream.getvalue()
+        # 10,000,000 bytes in 10 s -> 976.6 KB/s, ~90 s remaining
+        self.assertIn("976.6 KB/s", out)
+        self.assertIn("1m 30s left", out)
+
 
 class ChunkBytesTests(unittest.TestCase):
     def test_int_byte_count(self):
@@ -151,6 +184,12 @@ class ChunkBytesTests(unittest.TestCase):
 
     def test_never_exceeds_file_size(self):
         self.assertEqual(_chunk_bytes_sent(999, 16, 1), 16)
+
+    def test_chunk_size_is_256kib_multiple_and_fine_grained(self):
+        from tools.youtube.upload import DEFAULT_CHUNK_SIZE
+
+        self.assertEqual(DEFAULT_CHUNK_SIZE % (256 * 1024), 0)
+        self.assertLessEqual(DEFAULT_CHUNK_SIZE, 2 * 1024 * 1024)
 
 
 class UploadProgressTests(unittest.TestCase):

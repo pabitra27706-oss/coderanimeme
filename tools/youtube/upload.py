@@ -27,7 +27,7 @@ except ImportError:  # pragma: no cover - direct script execution
     from config import VideoConfig, build_insert_request
 
 
-DEFAULT_CHUNK_SIZE = 8 * 1024 * 1024  # multiple of the required 256 KiB
+DEFAULT_CHUNK_SIZE = 2 * 1024 * 1024  # multiple of the required 256 KiB; finer chunks keep progress lively
 TRANSIENT_HTTP_STATUSES = frozenset({500, 502, 503, 504})
 SAFE_VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]+$")
 

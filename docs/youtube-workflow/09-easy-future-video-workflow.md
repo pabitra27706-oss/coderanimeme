@@ -145,7 +145,8 @@ downloads the whole pinned package (SHA‑256 verified) — **no manual curl/cop
 step**. The `03_exports` folder must be *anyone-with-link (reader)* during
 the run; make it private again afterwards. Progress shows on stderr as
 stage lines (`▶`/`✓`/`✗`) plus live bars for download, upload, and
-processing (`--no-progress` silences it; stdout stays pure JSON).
+processing (bytes bars show live speed + ETA; long waits show a spinner
+countdown) (`--no-progress` silences it; stdout stays pure JSON).
 
 **a) PLAN — zero API calls, no credentials loaded (always first):**
 ```bash

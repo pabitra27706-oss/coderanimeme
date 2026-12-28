@@ -1157,7 +1157,9 @@ def run_pipeline(
                 credentials_loader=injected_credentials,
                 service_factory=injected_service,
                 media_factory=media_factory,
-                sleep=sleep,
+                sleep=lambda s: ui.wait(
+                    s, "Uploading — retrying after a network hiccup", sleeper=sleep
+                ),
                 on_progress=lambda _video, done, total: ui.bytes_bar(
                     f"Uploading {_video.id}", done, total
                 ),
@@ -1255,7 +1257,9 @@ def run_pipeline(
                         credentials_loader=injected_credentials,
                         service_factory=injected_service,
                         media_factory=media_factory,
-                        sleep=sleep,
+                        sleep=lambda secs, _id=video.id: ui.wait(
+                            secs, f"Processing {_id} on YouTube", sleeper=sleep
+                        ),
                         max_polls=options.max_polls,
                         poll_interval=options.poll_interval,
                         max_attempts=options.max_attempts,
