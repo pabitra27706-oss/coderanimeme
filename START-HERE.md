@@ -45,6 +45,9 @@ exact Termux commands. Never assume upload authorization.
    commit + push, *then* delete. No log = no deletion.
 6. `docs/content-ideas-reference.md` — future-proof library of 9 coding video
    pillars and 27 YouTube reference links beyond Python Turtle.
+7. `docs/youtube-workflow/AGENT-TODO.md` — **1st action on every new video:**
+   copy this file into the new Drive video pack root, tick `[x]` after every
+   step, and run its Stop/Ask Check before ending any step.
 6. `tools/youtube/README.md` §"Strict full pipeline" — before drafting or
    running any upload command (verify `tools/youtube/pipeline.py` exists in
    this checkout; older checkouts use the staged commands instead).
