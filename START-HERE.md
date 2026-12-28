@@ -11,8 +11,9 @@ steps.md (repo root — the whole workflow in one file),
 skill.md,
 docs/youtube-workflow/06-drive-and-git.md, and tools/youtube/README.md
 (pipeline section). GitHub holds website files only — all audio, notes,
-video and captions stay in Drive. Ask me for the exact Drive pack and Gate
-approvals; never assume them. Give me the zero-call plan command first —
+video and captions stay in Drive. Ask me for the exact Drive pack. One-stop rule
+(steps.md): the only approval stop is finals in Drive — never stop me for
+script/voice/thumbnail picks. Never assume Drive IDs or upload authorization. Give me the zero-call plan command first —
 never an execute command until I confirm the plan.
 ```
 
@@ -24,9 +25,9 @@ never an execute command until I confirm the plan.
 3. `steps.md` (repo root) — **the whole workflow in one
    file (read first)**: every step first-to-last, creator minimum jobs marked
    ⭐, and a reference to every other doc at its step. Then `skill.md` — the
-   9-phase workflow and the 3 gates. **Simple creator-led
+   9-phase workflow (steps.md one-stop rule overrides its old approval stops). **Simple creator-led
    path (read first): `docs/youtube-workflow/09-easy-future-video-workflow.md`**
-   — creator only picks/drops a reference + records typing + Gate-3 watch;
+   — creator only drops a reference + records typing + watches finals in Drive (the only stop);
    Arena suggests or copies frame-by-frame and builds the rest, ending with
    the single Termux pipeline command (plan first, then execute).
 4. `docs/youtube-workflow/06-drive-and-git.md` — Drive layout, what may
@@ -44,6 +45,6 @@ never an execute command until I confirm the plan.
 - GitHub: only website-needed files (JSON-listed code + referenced thumbnail).
 - Drive: everything else about a video — exchange only, no backups, 15 GB.
 - Keep newest 20 packs; log to `docs/project-log/` before any deletion.
-- Creator approves 3 gates; Gate 3 (watch final MP4) is never skippable.
+- Creator's only approval stop: watch finals in Drive + approve exact files (never skippable). Script/voice/thumbnail: Arena decides, no stops.
 - Uploads start private; publish/captions/playlist need explicit approval.
 - Secrets never in Git, Drive, or chat. Work only on the current branch.

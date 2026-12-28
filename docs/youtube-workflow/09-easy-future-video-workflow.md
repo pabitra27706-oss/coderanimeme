@@ -1,6 +1,6 @@
 # 09 — Easy Future Video Workflow (type → Arena builds → 1 Termux command)
 
-> Full first-to-last master file (all steps + every reference): [`steps.md`](../../steps.md) (repo root).
+> Full first-to-last master file (all steps + every reference): [`steps.md`](../../steps.md) (repo root). Its one-stop rule (only stop = finals in Drive) overrides the early approval stops below.
 
 > **The simple path for every future video (Video-008 onwards).**
 > **Your job is only 3 things:** ① pick a concept *or* drop a reference clip ·
@@ -52,11 +52,11 @@ Uploaded. Typing clips are in 02_recordings-from-you/: <file names>.
 | # | Step | Who | Gate |
 |---|---|---|---|
 | 0 | Preflight: boundary check, Drive pack, pack count ≤ 20 | Arena | — |
-| 1 | Concept: **suggest** (no reference) **or frame-by-frame copy** (reference) → poster proof | Arena → **You pick** | 🚦 **Gate 1** |
+| 1 | Concept: **suggest** (no reference) **or frame-by-frame copy** (reference) → poster proof | Arena (decides, proceeds) | — |
 | 2 | Code: long teaching file + clean Short file, mock-verified | Arena | |
 | 3 | Record typing only → upload to Drive `02_recordings-from-you/` → say “Uploaded” | **You** | |
 | 4 | Render output + voice + captions + edit finals (AAC ✓, loudnorm −14) | Arena | |
-| 5 | Thumbnails A/B from a real frame | Arena → **You pick** (or “your choice”) | 🚦 **Gate 2** |
+| 5 | Thumbnails from a real frame | Arena (picks winner itself) | — |
 | 6 | Upload pack: titles/descriptions/tags/pinned/SRT/schedule (one file) | Arena | |
 | 7 | Watch finals in Drive (sound on) → approve exact files | **You** | 🚦 **Gate 3** |
 | 8 | **One Termux command**: plan (zero-call) → verify → execute (private → thumbnail → captions → schedule) | **You run**, Arena prepares + verifies | |
@@ -71,16 +71,16 @@ Drive pack `CoderAnimeMe - Video-XXX - <slug>` created with
 scaffold: `python3 tools/video/new-video.py <number> "<slug>" --format long`
 (working folder only, never overwrites).
 
-### Step 1 — Concept 🚦 Gate 1
+### Step 1 — Concept (Arena decides, no stop)
 - **Path A (suggest):** Arena proposes 3 concepts — each with the frame‑1
   finished result, the one coding trick, a working title (≤100 chars) and
-  thumbnail text (≤5 words). You reply `1`, `2`, `3` — or “your choice”.
+  thumbnail text (≤5 words). Arena picks the strongest itself and proceeds (one-line mention only).
 - **Path B (reference):** you drop the reference clip into the Drive pack.
   Arena extracts frames + timings, notes shapes/colours/text/camera moves,
   then **writes its own code that reproduces the same result** (the reference
   media itself is never published). Arena renders a **poster proof** — the
-  finished frame — for your approval before any build.
-- Gate 1 approves: concept + poster proof + title. Nothing is recorded yet.
+  finished frame — shown in passing (one line); Arena proceeds without waiting.
+- No stop here: Arena locks concept + poster proof + title itself and proceeds straight to code. The only approval stop in the whole workflow is watching the finals in Drive (Step 7).
 
 ### Step 2 — Code (Arena)
 Long file = commented teaching code in narration/typing order.
@@ -110,10 +110,9 @@ order**, records channel voice (`voice-01` unless you change it), makes
   **AAC audio 48 kHz** (stream-probed — PCM-in-MP4 is silent on phones) ·
   loudnorm **−14 LUFS**, true-peak ≤ −1 dB · burned captions + chapter pills
 
-### Step 5 — Thumbnails 🚦 Gate 2
+### Step 5 — Thumbnails (Arena picks, no stop)
 Two candidates from a **real output frame**, big ≤5-word text, phone-readable,
-shown as a contact sheet. You pick A/B — or say “your choice” and Arena picks
-(the 005/006/007 picks were delegated this way). Winner becomes
+shown as a contact sheet. Arena picks the winner itself (no A/B stop for the creator). Winner becomes
 `thumbnail-final.jpg`; the loser stays in the repo/Drive only.
 
 ### Step 6 — Upload pack (Arena, one file in Drive `03_exports/`)

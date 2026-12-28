@@ -49,8 +49,8 @@
 ## Start the next video (one sentence is enough)
 
 Say e.g. *"Make Video-005: Recursive Geometry"* and Arena
-runs Phase 0–2 (brief + script + Drive folder) and stops at Gate 1.
+runs brief + script + code + Drive folder and keeps going — the only stop is after finals are in Drive (steps.md one-stop rule).
 
 Video-004 (Lotus) is complete and published (long + Short, 26 Dec 2026).
 A ready-made folder still exists in Drive: `CoderAnimeMe - Video-005 - Recursive Geometry`
-(empty — see WORKLOG). Its slug only promises a topic; confirm it at Gate 1 before recording.
+(empty — see WORKLOG). Its slug only promises a topic; Arena finalizes the title itself before recording.
