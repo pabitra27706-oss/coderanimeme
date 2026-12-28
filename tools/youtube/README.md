@@ -339,7 +339,11 @@ python3 -m tools.youtube.pipeline \
 ```
 
 (or `--manifest … --output …` instead of `--config` to prepare in the same
-run; add `--package-dir … --drive-manifest …` to download the pinned Drive
+run; add `--package-dir … --drive-manifest-id <ID>` to fetch the manifest
+itself from Drive and download the pinned Drive package (or
+`--drive-manifest …` for an already-local manifest copy). A stderr
+progress UI (stage lines + download/upload/processing bars) runs by
+default; `--no-progress` disables it
 package first.) The plan prints every stage, the required scope set, whether
 Stage-2 is needed, and the known quota estimate with `apiCallsMade: 0`.
 

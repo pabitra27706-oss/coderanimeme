@@ -140,24 +140,31 @@ package’s paths/IDs.** You run the same single command **twice**: first as a
 zero-call plan, then (after Arena verifies the plan output) with `--execute`.
 Upload route is chosen once per video: pipeline **or** manual Studio — never both.
 
+`--drive-manifest-id` fetches `drive-manifest.json` itself from Drive, then
+downloads the whole pinned package (SHA‑256 verified) — **no manual curl/copy
+step**. The `03_exports` folder must be *anyone-with-link (reader)* during
+the run; make it private again afterwards. Progress shows on stderr as
+stage lines (`▶`/`✓`/`✗`) plus live bars for download, upload, and
+processing (`--no-progress` silences it; stdout stays pure JSON).
+
 **a) PLAN — zero API calls, no credentials loaded (always first):**
 ```bash
 python3 -m tools.youtube.pipeline \
   --config <CONFIG_JSON> \
-  --package-dir <DRIVE_PACKAGE_DIR> --drive-manifest <DRIVE_MANIFEST_JSON> \
+  --package-dir <DRIVE_PACKAGE_DIR> --drive-manifest-id <MANIFEST_FILE_ID> \
   --base-dir <BASE_DIR> --gate3-approved \
   --upload-captions --publish-at <RFC3339_IST_TIME>
 ```
 Paste the plan output back to Arena. Arena verifies: expected video ID(s)/count,
 `apiCallsMade: 0`, required scope set, quota estimate. *(Drop
-`--package-dir/--drive-manifest` if files are already local; add
+`--package-dir/--drive-manifest-id` if files are already local; add
 `--add-to-playlist` only if the config has a `playlistId`.)*
 
 **b) EXECUTE — private upload → processing → thumbnail → captions → schedule:**
 ```bash
 python3 -m tools.youtube.pipeline \
   --config <CONFIG_JSON> \
-  --package-dir <DRIVE_PACKAGE_DIR> --drive-manifest <DRIVE_MANIFEST_JSON> \
+  --package-dir <DRIVE_PACKAGE_DIR> --drive-manifest-id <MANIFEST_FILE_ID> \
   --base-dir <BASE_DIR> --gate3-approved \
   --execute --allow-live-pipeline \
   --upload-captions --publish-at <RFC3339_IST_TIME> --allow-live-publish \
