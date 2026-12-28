@@ -18,12 +18,13 @@ CoderAnimeMe - Video-004 - <slug>/
 |---|---|
 | `CoderAnimeMe - Video-003` | ✅ Published (Shorts `XqP2HrRU2WQ`); contains recordings, typing MP4, voiceover MP4, thumbnail, upload-package |
 | `CoderAnimeMe - Video-004 - Lotus Flower with Python Turtle` | ✅ Published 26 Dec 2026 (long `vBZ3SB-QHrM` + Short `raetueC1Tgc`); code, recordings, exports and upload package inside |
-| `CoderAnimeMe - Video-004S - Lotus Short` | ✅ Published Short's own folder: clean comment-free code + Shorts-only guide in `01_code/`, creator's typing clip in `02_recordings-from-you/`, finished Short in `03_exports/` |
-| `CoderAnimeMe - Video-005 - Recursive Geometry` | Pre-created, **empty** — confirm the topic really is recursive geometry at Gate 1, otherwise rename before recording |
+| `CoderAnimeMe - Video-004S - Lotus Short` | ✅ Published Short's own folder: clean comment-free code + Shorts-only guide in `01_code/`, creator's existing recording in `02_recordings-from-you/`, finished Short in `03_exports/` |
+| `CoderAnimeMe - Video-005 - Recursive Geometry` | Pre-created, **empty** — Arena finalises/renames the topic itself (no approval stop; see steps.md) |
 
 Rules: large recordings live **only** in Drive. Share code files with direct
-raw-file download links when linking publicly. Rename the folder once the
-Gate-1 title/topic is final — before any recording.
+raw-file download links when linking publicly. Rename the folder once Arena finalises the title/topic — there is no
+approval stop and no recording is requested from the creator (typing
+recordings are never requested; see `steps.md`).
 
 **Drive audit 27 Dec 2026 (via connected Drive):** 8 video packs at root
 (Real Test 001 ×2, Video-003, Video-004, Video-004S, Video-005, Video-006,

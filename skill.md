@@ -3,23 +3,26 @@
 > **You + Arena build beautiful YouTube videos together.** Full human guide:
 > [`docs/youtube-workflow/README.md`](docs/youtube-workflow/README.md) — agent, start there, then follow this file.
 > Written/verified **26 Dec 2026**. Keep per-video artefacts in Drive + the site JSON, never as new workflow docs.
+>
+> **⚠️ RULES UPDATE (28 Dec 2026 — supersedes conflicting wording below): follow `steps.md`. ONE stop only (watch finals in Drive + approve); Arena decides script/voice/thumbnail without waiting; narration = locked channel voice `voice-06` in every video; typing recordings are never requested — finals are output-only (zero code) from existing Drive recordings or Arena-rendered output.**
 
 ## Roles
 
 - **Arena (assistant):** research, brief, script (voice-clock timed), code + runnable demo,
-  CodeType settings, Drive folder/files, voiceover (audition once, reuse channel voice),
+  CodeType settings, Drive folder/files, voiceover (locked channel voice `voice-06`, reused every video),
   editing/assembly, frames + thumbnail candidates, title/description/tags/upload-package,
   Git/site metadata. Commits **only to the current branch**.
-- **User (creator):** approves at 3 gates, runs the demo, records output + CodeType typing,
-  uploads recordings to Drive, plays & approves the final file, uploads to YouTube, sends the URL.
+- **User (creator):** drops a reference/topic, optionally uploads an existing recording,
+  watches & approves the final files in Drive (the only approval stop), runs the Termux
+  commands, sends the URL.
 
 ## Non-negotiables
 
 1. **Proof-first hook:** frame 1 = the finished result. Shorts hook ≤2 s; long-form payoff ≤15–35 s.
 2. **Script before recording**, sized to voice (≈130–150 wpm; 30 s ≈ 65–75 words).
-   CodeType speed = `code_chars ÷ typing_seconds` (see presets doc).
+   Typing recordings are never requested (output-only finals); the CodeType speed formula (`code_chars ÷ typing_seconds`) applies only if a typing version is explicitly requested.
 3. **Real output only:** AI may style a thumbnail *background*; it must never fake the program's result.
-4. **3 approval gates:** ① script+code+title ② thumbnail + voice sample ③ final file. Never skip.
+4. **One approval stop:** creator watches the final files in Drive and approves them (never skip). Script/voice/thumbnail: Arena decides, no stops (see `steps.md`).
 5. **Honest rendering:** say when ffmpeg/tooling is missing (it was absent in the Arena
    sandbox on 26 Dec 2026) — use `tools/video/inspect-and-build.sh` where ffmpeg exists;
    never claim a render that didn't happen. Tick AI-voice disclosure on upload.
@@ -33,7 +36,7 @@
    it too). Full rules: `docs/youtube-workflow/06-drive-and-git.md` +
    `AGENTS.md` boundary/preflight sections.
 7. **Preflight before any video:** Drive pack folders exist, branch/pipeline
-   confirmed, boundary checker passes, handoff values + gate statuses
+   confirmed, boundary checker passes, handoff values + finals-approval status
    recorded (see `AGENTS.md` §Preflight) — set everything before anything.
 8. **Drive is exchange-only, 15 GB, no backups:** keep the newest **20**
    video packs; when a new pack would exceed 20, delete the **oldest 10**
@@ -47,18 +50,18 @@
 ## Standard workflow (9 phases — detail: `docs/youtube-workflow/03-step-by-step.md`)
 
 0. **Brief** — one-line promise, title options, format (Short 9:16 default). → templates §A
-1. **Script + code + CodeType plan** → 🚦 **Gate 1** (user approves)
+1. **Script + code** (Arena decides — no stop)
 2. **Drive pack** — `CoderAnimeMe - Video-XXX - Slug/{01_code,02_recordings-from-you,03_exports,04_upload-package}`;
-   upload code + settings/share-link; send shot list (templates §C)
-3. **User records** — `01-output.mp4` (demo result) + `02-typing.mp4` (CodeType's own MP4 export, `R`/`Space`) → Drive
-4. **Arena edits** — inspect (ffprobe) → voiceover → hook/typing/payoff assembly, captions,
-   −14 LUFS → frames → 2 thumbnail candidates from the *real* result frame → 🚦 **Gate 2**
-5. **Final render + upload package** → 🚦 **Gate 3** (user plays the file)
+   upload code; send shot list (templates §C) — no recording request to the creator
+3. **Recordings** — never request typing clips; use any existing Drive recordings, else Arena renders output from code
+4. **Arena edits** — inspect (ffprobe) → locked-voice (`voice-06`) narration → hook/output/payoff assembly (output-only), captions,
+   −14 LUFS → frames → 2 thumbnail candidates from the *real* result frame (Arena picks winner)
+5. **Final render + upload package** → ⭐ **ONLY STOP** (user plays the files in Drive + approves)
 6. **User publishes** on YouTube, sends URL — **or** runs the one strict pipeline
    command (`tools/youtube/pipeline.py`: private upload → processing/thumbnail →
    optional captions/publish/playlist → site handoff files) after Gate 3, with
    each live stage explicitly authorized in that command; minimum creator work
-   is: record clips → place finals in the Drive pack → watch/approve → run the
+   is: watch/approve finals in Drive → run the
    single command Arena gives → spot-check Studio. Never both routes for one video.
 7. **Arena archives** — copy ONLY site-needed files into Git (JSON-listed code
    + referenced thumbnail + `video-XXX.json` + `index.json` registration);
@@ -73,11 +76,11 @@ Scaffold: `python3 tools/video/new-video.py <n> "<Title>"`
 
 ## Lessons from Video-004 (first full long + Short run, 26 Dec 2026)
 
-- **Creator cannot preview MP4s in the Arena viewer** — always send the Google Drive file-preview link for Gate 2/3 decisions.
+- **Creator cannot preview MP4s in the Arena viewer** — always send the Google Drive file-preview link for the finals approval decision.
 - **Shorts get their own clean folder** (`short/` locally, separate Drive folder): comment-free code file + a Shorts-only `GUIDE.md`, nothing unnecessary.
-- **Narration sentence order must match the typing clip's code order** (file order), not topic order.
+- **Narration sentence order follows the code/output order** (file order), not topic order. (Finals are output-only — no typing clips.)
 - **Looping Shorts:** last frame = first frame (same still) for a seamless loop; publish the long video first, then set it as the Short's related video + link it in the description.
-- Record every gate approval and both published URLs in `edit-notes.md` the same day; Phase 7 (site JSON) closes the loop.
+- Record the finals approval and both published URLs in `edit-notes.md` the same day; Phase 7 (site JSON) closes the loop.
 
 ## Tools & links
 
@@ -85,4 +88,4 @@ Scaffold: `python3 tools/video/new-video.py <n> "<Title>"`
   https://pabitra27706-oss.github.io/Code-writer/ · repo https://github.com/pabitra27706-oss/Code-writer
 - Channel palette: pink `#ff4d6d` → cyan `#00c2ff` · tagline: *Code. Create. Grow.*
 - Reference videos (done correctly): Video-003, YouTube Shorts `XqP2HrRU2WQ` · Video-004 Lotus — first full long-form + Short run, published 26 Dec 2026 (long `vBZ3SB-QHrM`, Short `raetueC1Tgc`)
-- Next folder already in Drive: Video-005 "Recursive Geometry" (confirm at Gate 1)
+- Next folder already in Drive: Video-005 "Recursive Geometry" (title finalised by Arena — no approval stop)

@@ -43,7 +43,7 @@ youtube.thumbnails().set(
   body**. Accepted: `image/jpeg`, `image/png`; max **50 MiB** (2 MiB for
   Movies-category videos), min 4 bytes. Errors include `413 uploadTooLarge`,
   `400 invalidImage`, and a `uploadRateLimitExceeded` throttle.
-- Long-form: use the Gate-2-chosen thumbnail exported at 1280×720 (16:9).
+- Long-form: use the Arena-picked (final) thumbnail exported at 1280×720 (16:9).
   If dimensions mismatch, YouTube resizes without cropping (possible black
   bars) — so export the right size, exactly as the manual workflow does.
 - **Shorts:** custom thumbnails via this method are supported **only after
@@ -155,7 +155,7 @@ Uses:
 ```
 1. videos.insert (private, publishAt only if scheduled, disclosure set)
 2. poll processingDetails until succeeded        (~1 unit × N polls)
-3. thumbnails.set (Gate-2 pick, 1280×720)        (50)
+3. thumbnails.set (final thumbnail, 1280×720)        (50)
 4. captions.insert captions.srt  [Stage 2 only]  (400)
 5. playlistItems.insert          [Stage 2 only]  (50)
 6. verify in Studio: playback, thumbnail, disclosure, captions, audience

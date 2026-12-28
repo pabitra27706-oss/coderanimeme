@@ -26,7 +26,7 @@ assets/code/video/video-007/
    ├─ long-description.txt                   ← exact description text (no Markdown fences)
    ├─ short-description.txt
    ├─ publish-config.json                    ← creator-approved values (schema §3)
-   └─ thumbnail-final.jpg                    ← Gate-2 winner, copied to this fixed name
+   └─ thumbnail-final.jpg                    ← Arena-picked winner, copied to this fixed name
 assets/images/videos/video-007/
 └─ thumbnail-final.jpg                       ← same file, Phase-7 website location
 ```
@@ -34,10 +34,10 @@ assets/images/videos/video-007/
 Why plain-text description exports: parsing the upload-package MD's fenced
 blocks is brittle. Exporting the exact paste-ready text at Phase 5 keeps one
 human-readable source (the MD) and one machine-exact source (the `.txt`),
-both produced by Arena and approved together at Gate 3.
+both produced by Arena and approved together at the finals stop.
 
 Thumbnails: today candidates live at
-`assets/images/videos/video-00X/thumbnail-candidate-a/b.jpg`. The Gate-2
+`assets/images/videos/video-00X/thumbnail-candidate-a/b.jpg`. Arena's
 pick gets copied to the fixed name **`thumbnail-final.jpg`** (the name the
 published Video-004 site JSON already uses) — the script only ever reads
 that one path. For a Short, the portrait cover/poster is exported beside it

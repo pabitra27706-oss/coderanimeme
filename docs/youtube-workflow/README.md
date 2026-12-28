@@ -2,7 +2,7 @@
 
 > **One workflow, every video.** You record. Arena plans, codes, voices, edits,
 > thumbnails, and publishes the metadata. Nothing is uploaded to YouTube without
-> your approval at three gates.
+> your approval of the finals in Drive (the one stop).
 >
 > Created: **26 December 2026** · Branch: `arena/af90f38f-coderanimeme`
 
@@ -10,15 +10,15 @@
 
 | Who | Does what |
 |---|---|
-| **You (creator)** | Approve/build the idea → run the demo on your device → record the screen + CodeType Studio → upload recordings to the video's Drive folder → upload final video to YouTube → paste back the YouTube link |
-| **Arena (assistant)** | Research + script → write the code/demo → CodeType settings → Drive folder + files → voiceover → merge/edit → frames + thumbnail (**you pick**) → title/description/tags → Git/site update |
+| **You (creator)** | Drop a reference or name a topic → (optional) upload any existing recording → watch finals in Drive + approve (the only stop) → run the Termux commands → publish-day taps → paste back the YouTube link |
+| **Arena (assistant)** | Research + script → write the code/demo → Drive folder + files → locked-voice (`voice-06`) narration → output-only merge/edit → frames + thumbnail (**Arena picks**) → title/description/tags → Git/site update |
 
 ## Pick your path
 
 | File | Read it when |
 |---|---|
 | [steps.md](../../steps.md) | **⭐ START HERE — the ENTIRE workflow in ONE file**: what to read before starting, every step first-to-last (idea → audit), your minimum jobs marked ⭐, exact Termux commands, and a reference to every other doc at its step |
-| [09-easy-future-video-workflow.md](09-easy-future-video-workflow.md) | **Easy path for every future video — read this first**: you only pick/drop a reference + record typing + Gate-3 watch; Arena suggests OR copies frame-by-frame, builds everything, ends with one Termux pipeline command |
+| [09-easy-future-video-workflow.md](09-easy-future-video-workflow.md) | **Easy path for every future video — read this first**: you only drop a reference (+ optional existing recording) + watch finals in Drive (the only stop); Arena suggests OR copies frame-by-frame, builds everything, ends with one Termux pipeline command |
 | [03-step-by-step.md](03-step-by-step.md) | **Every video** — the 9-phase workflow with exactly who does each step |
 | [04-templates.md](04-templates.md) | Starting a video — brief, script, shot-list, thumbnail & upload-package templates (copy-paste) |
 | [05-presets-and-specs.md](05-presets-and-specs.md) | Recording/editing — CodeType Studio settings, sizes, ffmpeg commands, audio rules |
@@ -33,18 +33,18 @@
 | [SCHEDULED-UPLOADS-005-007.md](SCHEDULED-UPLOADS-005-007.md) | **Scheduled-upload plan for Videos 005–007 (7 uploads, 27–29 Dec 2026 IST, long+Shorts together)** — researched posting times + links to each video's copy-paste scheduled pack (titles/descriptions/tags/captions/thumbnails) + **008 addendum: uploaded + scheduled Wed 30 Dec 2026 via pipeline** |
 | [07-future-video-pack-playbook.md](07-future-video-pack-playbook.md) | **Playbook for every next video** — exact files/templates to create (brief, code, voice, captions, descriptions, scheduled pack, site entries), attached-Related-Video rule, code-link blank→site-page rule, AAC audio check, QA gates |
 
-## The 3 approval gates (you stay in control)
+## The one stop (you stay in control)
 
-1. **Script approval** — Arena shows the hook (3–5 variants), script, and CodeType plan. *No voiceover is generated before you approve.*
-2. **Visual approval** — Arena shows thumbnail candidates + a short voice sample. *No final render before you pick.*
-3. **Final approval** — Arena shows the finished video file + upload package. *Only then do you upload to YouTube.*
+1. **Script, voice, thumbnail** — Arena decides (locked channel voice `voice-06`; Arena picks the thumbnail) and keeps going. *No approvals, no waiting.*
+2. **Final approval (the only stop)** — Arena puts the finished videos in Drive; you watch them and approve the exact files. *Only then does any upload command exist.*
+
+(Full rule: [`steps.md`](../../steps.md) Part 2.)
 
 ## Default format (matches your working Video-003)
 
 - **YouTube Shorts, 9:16, 1080×1920, 25–45 seconds** — result first, code typing, voiceover, loop ending.
 - Long-form (16:9) only when a topic is too deep for a Short; its best moments are then atomised back into Shorts (see research).
-- **Tools:** [CodeType Studio](https://pabitra27706-oss.github.io/Code-writer/) for typing ·
-  your screen recording for the real output · Arena voiceover + thumbnail · Drive to exchange · GitHub (this repo) for the website.
+- **Tools:** [CodeType Studio](https://pabitra27706-oss.github.io/Code-writer/) only if a typing version is explicitly requested · your screen recording only if you offer one · locked Arena voiceover (`voice-06`) + Arena-picked thumbnail · Drive to exchange · GitHub (this repo) for the website.
 
 ## Start the next video (one sentence is enough)
 

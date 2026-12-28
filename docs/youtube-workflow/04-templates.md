@@ -22,9 +22,9 @@ result first, then rewind. Write the first 15 s on paper before anything else.
 # Video-XXX Script (≈___ words ≈ ___s spoken)
 [0:00 HOOK — output on screen, payoff stated]
 "<sentence that shows the result + promises the how>"
-[0:03 REWIND — typing begins]
+[0:03 REWIND — output beats begin (zero code on screen)]
 "<watch these few lines…>"
-[BEATS — one per code idea, synced to typing lines ___–___]
+[BEATS — one per code idea, synced to output beats ___–___]
 "<line-by-line micro-explanation, pattern interrupt every ~5s>"
 [PAYOFF RETURN — output again, full-screen]
 "<there it is — <finish the promise>>"
@@ -32,20 +32,19 @@ result first, then rewind. Write the first 15 s on paper before anything else.
 "Copy the code below — now watch it happen again. Code. Create. Grow."
 ```
 
-## C. Shot list (paste into the Drive pack so your recording is foolproof)
+## C. Shot list (output-only — no recording requested from creator)
 
 ```markdown
-# Record this (Video-XXX)
-Settings: CodeType ratio 9:16 · 1080p · MP4 · speed ___ cps · Humanize ON · …
-Clip 1 `01-output.mp4`   : run <demo file> fullscreen, record the finished result 10–20s.
-Clip 2 `02-typing.mp4`   : CodeType Studio → import <file> → R → Space → download MP4.
-Upload both to `02_recordings-from-you/`. Say "uploaded" in chat.
+# Output plan (Video-XXX)
+Default: Arena renders the output from the code (zero code on screen).
+Use any existing recording in `02_recordings-from-you/` if one is already there.
+Only if a typing version is explicitly requested: CodeType ratio 9:16 · 1080p · MP4 · speed ___ cps · Humanize ON · …
 ```
 
-## D. Thumbnail brief (Phase 4c — Arena generates 2, you pick)
+## D. Thumbnail brief (Phase 4c — Arena generates 2, Arena picks winner)
 
 ```markdown
-- Base: REAL result frame from 01-output.mp4 @ __s (never AI-fake the output)
+- Base: REAL result frame @ __s (never AI-fake the output)
 - Text (≤5 words, huge, phone-readable): "_____"
 - Channel style: dark bg, pink #ff4d6d → cyan #00c2ff gradient, glow accent
 - Long-form size 1280×720 (Shorts: design the frame-1 crop 1080×1920 safe-centre)

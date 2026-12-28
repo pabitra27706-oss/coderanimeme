@@ -31,13 +31,13 @@ working title + thumbnail text). I will pick one.
 **B — With reference, copy it frame by frame:**
 ```text
 New video. Reference clip is in Drive pack <PASTE DRIVE LINK/NAME>.
-Copy it frame by frame with your own code. My typing recording will
-follow in 02_recordings-from-you/.
+Copy it frame by frame with your own code. Output-only finals please —
+no typing recording needed from me.
 ```
 
-**After recording:**
+**If you uploaded an existing recording:**
 ```text
-Uploaded. Typing clips are in 02_recordings-from-you/: <file names>.
+Uploaded: <file names> in 02_recordings-from-you/. Use it if present in the edit; otherwise render from code.
 ```
 
 **At the end (Arena gives you the command; you run it in Termux):**
@@ -54,7 +54,7 @@ Uploaded. Typing clips are in 02_recordings-from-you/: <file names>.
 | 0 | Preflight: boundary check, Drive pack, pack count ≤ 20 | Arena | — |
 | 1 | Concept: **suggest** (no reference) **or frame-by-frame copy** (reference) → poster proof | Arena (decides, proceeds) | — |
 | 2 | Code: long teaching file + clean Short file, mock-verified | Arena | |
-| 3 | Record typing only → upload to Drive `02_recordings-from-you/` → say “Uploaded” | **You** | |
+| 3 | No recording requested: use existing Drive recordings if present, else Arena renders output from code | Arena | |
 | 4 | Render output + voice + captions + edit finals (AAC ✓, loudnorm −14) | Arena | |
 | 5 | Thumbnails from a real frame | Arena (picks winner itself) | — |
 | 6 | Upload pack: titles/descriptions/tags/pinned/SRT/schedule (one file) | Arena | |
@@ -88,22 +88,20 @@ Short file = same drawing/numbers, comments stripped.
 Arena mock-verifies bounds/closure first — shipped code must provably draw
 the shipped output. Numbers (speeds, radii, counts) listed in the brief.
 
-### Step 3 — You record typing ONLY (phone, ~5 min)
-Arena sends one recording sheet with exact settings — you never guess:
-CodeType **16:9 · 1080p · MP4** for the long (40–60 cps) and **9:16** only if
-a portrait typing clip is needed (speed = code chars ÷ target seconds;
-CodeType shows chars + estimated time live — match it before recording).
-Exact file names are given. Upload to `02_recordings-from-you/`, say “Uploaded”.
-**No output recording needed** — Arena renders the output from the code’s
-exact calls. (Only if a concept needs a real app demo does the sheet add one
-extra output clip.)
+### Step 3 — No typing recording requested (Arena renders output)
+Arena **never asks the creator for typing/code recordings** — finals are
+output-only (zero code on screen) by default. If recordings already exist
+in the Drive pack (any filenames/speeds), Arena uses/adapts them;
+otherwise Arena renders the output from the code itself. The creator
+films nothing (an offered demo clip is welcome but never required).
 
 ### Step 4 — Arena edits & builds finals
-Arena downloads + frame-verifies your typing (first/last lines readable),
-renders the output animation + posters, writes the voice script **in typing
-order**, records channel voice (`voice-01` unless you change it), makes
+Arena uses any existing Drive recordings if present, otherwise renders
+the output animation + posters from the code, writes the voice script,
+records the locked channel voice (`voice-06`, male — same voice every
+video), makes
 `captions.srt`, and assembles:
-- **Long structure:** poster hook → typing by chapters → output payoff → end card
+- **Long structure:** poster hook → output-only demo by chapters → payoff → end card (zero code on screen; typing version only if creator explicitly asks)
 - **Short structure (anti‑swipe):** finished poster **frame 1 for 1–2 s** →
   typing → payoff, seamless loop (last frame = first frame)
 - Specs: Long 1920×1080 / Short 1080×1920 · 30 fps · H.264 ·
@@ -229,7 +227,7 @@ line of the next video’s brief in Step 1.
 | Lives in **Drive pack** (exchange, never backup) | Lives in **Git** (website only) |
 |---|---|
 | `01_code/` code drafts · brief/script/edit notes | Code files **listed** in `assets/data/videos/*.json` `files[]` |
-| `02_recordings-from-you/` your typing clips (+ reference clip) | Thumbnails **referenced** by those JSONs |
+| `02_recordings-from-you/` any existing recordings (+ reference clip) | Thumbnails **referenced** by those JSONs |
 | `03_exports/` finals MP4, scheduled pack, configs, pipeline results | `assets/data/**`, site HTML/CSS/JS |
 | `04_upload-package/` thumbnail candidates, `captions.srt`, packages | `docs/`, `tools/`, `AGENTS.md`, `skill.md` |
 
@@ -243,7 +241,7 @@ public folders, or chat. Run `python3 tools/check_boundary.py` before every comm
 | | Long | Short |
 |---|---|---|
 | Canvas / fps | 1920×1080 · 30 | 1080×1920 · 30 |
-| CodeType typing | 16:9 1080p MP4 · 40–60 cps | 9:16 1080p MP4 · 45–80 cps (calc) |
+| Typing version only (never requested by default) | 16:9 1080p MP4 · 40–60 cps | 9:16 1080p MP4 · 45–80 cps (calc) |
 | Audio | AAC 48 kHz · −14 LUFS · TP ≤ −1 dB | same |
 | Hook | finished poster first | finished poster frame 1, 1–2 s, seamless loop |
 
