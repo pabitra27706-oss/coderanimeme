@@ -27,7 +27,7 @@ never an execute command until I confirm the plan.
    ⭐, and a reference to every other doc at its step. Then `skill.md` — the
    9-phase workflow (steps.md one-stop rule overrides its old approval stops). **Simple creator-led
    path (read first): `docs/youtube-workflow/09-easy-future-video-workflow.md`**
-   — creator only drops a reference + records typing + watches finals in Drive (the only stop);
+   — creator only drops a reference (+ optional existing recording) + watches finals in Drive (the only stop);
    Arena suggests or copies frame-by-frame and builds the rest, ending with
    the single Termux pipeline command (plan first, then execute).
 4. `docs/youtube-workflow/06-drive-and-git.md` — Drive layout, what may

@@ -50,11 +50,12 @@ Set everything before anything; do not start Phase 0 until all are true:
 4. Handoff values recorded (doc 08 checklist): exact config paths, expected
    video IDs/count, Gate-3 status = not approved, upload authorization = none,
    secrets-dir **name** only — never contents.
-5. Creator confirmed: recordings will be uploaded to Drive
-   `02_recordings-from-you/` (Arena accepts them as-is — any filenames/
-   speeds — and adapts in the edit; never bounce the creator for
-   re-records), and that finals will land in Drive (never committable
-   media/notes). The only creator approval stop is watching the finals.
+5. Creator confirmed: finals are output-only (zero code on screen) and
+   land in Drive (never committable media/notes). Arena never requests
+   typing/code recordings — it uses any existing Drive recordings or
+   renders output from code. Narration uses the locked channel voice
+   (`voice-06`, steps.md). The only creator approval stop is watching
+   the finals.
 
 ## Drive and folder layout
 

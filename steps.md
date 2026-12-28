@@ -7,7 +7,7 @@
 > where it is needed — you never have to hunt for which file to open.
 >
 > **Creator minimum job** (everything else is Arena's): ⭐ pick/drop a
-> reference → ⭐ record typing clips on your phone → ⭐ watch finals
+> reference → ⭐ optional: upload an existing recording → ⭐ watch finals
 > in Drive (your only approval) → ⭐ run 2 Termux commands → ⭐ publish-day taps (Related Video,
 > pin comments) → ⭐ merge the branch when ready.
 >
@@ -32,11 +32,11 @@ My referring video is: <abc.mp4 — already uploaded in the new pack's Drive
 01_code folder>   (or write: "no reference file, topic is ___")
 Start a new video by following steps.md exactly. ONE-STOP RULE: never
 stop me for script, title, voice or thumbnail approvals — decide those
-yourself (male narration voice by default) and keep going. The ONLY stop
+yourself (narration = the locked channel voice, Part 2) and keep going. The ONLY stop
 is after the edit is done and finals are uploaded to Drive: wait for me
-to watch + approve the exact files. Accept my recordings exactly as
-uploaded (any filenames/speeds) — fix typing speed in the edit, never
-ask me to re-record for speed, duration or naming. Keep chat updates
+to watch + approve the exact files. Never ask me for typing/code recordings. Finals are output-only
+(zero code on screen): use any existing recordings already in Drive,
+otherwise render the output from the code yourself. Keep chat updates
 short: only what you need from me, or a milestone done. Never assume
 Drive IDs or upload authorization — ask me. Give me every Termux command
 exactly; never an execute command until I confirm the plan output.
@@ -109,8 +109,8 @@ Short version (if you prefer one line):
 | Script | — (Arena decides; correct anytime, never required) | Writes script + shot list, picks title/hook itself |
 | Code | — (read only if curious) | Writes long + Short code files |
 | Voice/thumbnail | — (Arena picks: male voice default, best thumbnail) | Generates narration + thumbnail candidates, picks winner |
-| Recordings | ⭐ Record typing clips (+ running demo if easy), upload any filenames | Adapts everything in the edit — speeds fixed there, never asks re-records |
-| Typing clips | ⭐ Record CodeType typing (long + clean Short code), any speed | Gives preset + clean Short code; speed-adjusts clips in edit |
+| Recordings | ⭐ Optional: upload any existing recording to Drive | Uses existing Drive recordings if present; otherwise renders output from code. Never asks for typing recordings |
+| Typing/code footage | — (never requested; finals output-only by default) | Renders output from code; typing version only if creator explicitly asks |
 | Edit | — | Merges, chapters, zoom punches, loudnorm, SRT captions, finals |
 | Finals check ⭐ THE ONLY STOP | ⭐ Watch both finals with sound, approve exact files | Sets `gate3Approved` only after your approval |
 | Upload pack | — | Builds Drive pack: configs, pinned manifest, share link |
@@ -127,15 +127,19 @@ Creator's rule (28 Dec 2026, replaces the old three-approval stops —
 this file overrides Gate 1/Gate 2 wording in older docs):
 
 - **Script, title, hook, voice, thumbnail: Arena decides and keeps going.**
-  Defaults: male narration voice · Arena picks the strongest thumbnail
+  Defaults: **locked channel voice `voice-06`** (male narration,
+  creator-picked 28 Dec 2026 — same voice in every video, no per-video
+  auditions; if a new session's TTS rejects the old ID, re-audition one
+  masculine narration voice once and update this line) · Arena picks the strongest thumbnail
   itself · best title/hook chosen by Arena. Mention each in one line as
   you go; the creator may correct anytime, but **never wait** for a reply.
   No voice auditions, no A/B pick requests, no alternatives lists.
-- **Recordings: accept as uploaded.** Any filenames, any typing speed,
-  any reasonable duration. Speed/trim/framing are fixed **in the edit** —
-  never ask the creator to re-record for speed, duration, naming or
-  resolution nits. Only ask again if a needed clip is truly missing or
-  unusable (black/cut-off/never recorded) — one short line, no lecture.
+- **Recordings: never ask for typing/code recordings.** Finals are
+  output-only (zero code on screen) by default. Use any existing
+  recordings already in the Drive pack (any filenames/speeds — adapt
+  in the edit); if none exist, Arena renders the output from the code
+  itself. Only ask the creator if a needed output/demo clip is truly
+  missing and cannot be rendered — one short line, no lecture.
 - **Chat style: short.** Report only (a) what you need from the creator,
   (b) a milestone done (finals in Drive, with links), (c) a real blocker.
   No preflight reports, QA lectures, or narrated internal file edits.
@@ -179,30 +183,30 @@ this file overrides Gate 1/Gate 2 wording in older docs):
 
 ### Step 3 — Voice + thumbnail (Arena picks — no stop)
 
-- Narration: **male voice by default** (creator preference) — generate it
-  directly, no audition round-trip. Reuse the creator's chosen voice from
-  earlier videos/chat if one was already picked.
+- Narration: the **locked channel voice `voice-06`** (male, creator-picked
+  28 Dec 2026) — reuse it in every video, no auditions. A second locked
+  alternate voice only if the creator picks one.
 - Thumbnails: Arena prepares candidates and **picks the winner itself**.
   No A/B request to the creator.
 
-### Step 4 — Your recordings (⭐ you, on your phone — the only "filming" you do)
+### Step 4 — Recordings (Arena does NOT ask for typing recordings)
 
-Upload into Drive `02_recordings-from-you/` — **any filenames, any typing
-speed** (Arena fixes speed/framing in the edit; never re-record for nits):
-
-1. **Typing recordings:** record yourself typing in CodeType Studio —
-   the long code, and separately the clean Short code.
-2. **Demo recording (if easy):** run the code and screen-record the output
-   moving. If none was recorded, Arena builds the demo segment from its
-   own rendered output frames in Step 5.
-- Suggested settings (sizes, fps, fonts): [`05-presets-and-specs.md`](docs/youtube-workflow/05-presets-and-specs.md) — guidance only, not acceptance criteria.
-- Tell Arena *"uploaded"*. Arena checks silently; only if a clip is truly
-  missing/unusable does it ask once, in one short line.
+- **Never ask the creator for CodeType/typing recordings.** Finals are
+  output-only (zero code on screen) by default.
+- If the Drive pack already contains recordings (any filenames/speeds),
+  Arena uses/adapts them in the edit. If none exist, Arena renders the
+  output from the code itself (Step 5) — the creator films nothing.
+- Only if a needed output/demo clip is truly missing and cannot be
+  rendered does Arena ask once, in one short line. No re-record demands,
+  no speed/duration/naming criteria.
+- If the creator *offers* a demo clip, suggested settings (sizes, fps):
+  [`05-presets-and-specs.md`](docs/youtube-workflow/05-presets-and-specs.md) — guidance only.
 
 ### Step 5 — Edit + finals (Arena)
 
-- Arena merges recordings + voice, **speed-adjusts typing clips to fit
-  the structure** (uploaded speed is never a reason to bounce the creator),
+- Arena builds the output segment from the existing Drive recording if
+  present, otherwise from Arena-rendered output frames (finals = output
+  only, zero code), merges it with the locked-channel-voice narration,
   adds chapter cards + zoom punches (visible edit effort), loudnorms audio,
   and exports specs:
   Long **1920×1080**, Short **1080×1920**, 30 fps, H.264 + **AAC 48 kHz**,
@@ -397,7 +401,7 @@ Full detail: [`05-presets-and-specs.md`](docs/youtube-workflow/05-presets-and-sp
 
 ---
 
-*Creator minimum per video: ⭐ drop reference → ⭐ record typing clips →
+*Creator minimum per video: ⭐ drop reference → ⭐ optional existing recording →
 ⭐ watch finals in Drive (the only stop) → ⭐ 2 Termux commands →
 ⭐ publish-day taps → ⭐ merge. Everything else is Arena's job.*
 *CoderAnimeMe — Code. Create. Grow. 🚀*
