@@ -271,6 +271,11 @@ pattern (measured from Video-008's final file) is mandatory for every Long:
   keeps natural sentence pauses (0.4–0.7 s, NOT tightened); same mono −14 LUFS spec.
 - **QC before upload:** contact sheet + card/boundary frames viewed, chapter
   timestamps in description = card/speech starts, SRT cues = final audio timings.
+- **Sentence-level code sync (creator reminder from Video-009):** chapter-level
+  matching is NOT enough. Check every narration sentence against the exact code
+  lines on screen at its start/end; adjust boundaries/speeds/order until the words
+  follow the typed code. Video-009 Long passed despite drift (notably Ch2 numbers),
+  so treat this as a required QC check, not an automatic rebuild trigger.
 
 ### Step 6 — ⭐ THE ONLY STOP: you watch finals in Drive + approve
 
