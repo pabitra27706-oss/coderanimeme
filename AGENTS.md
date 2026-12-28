@@ -50,12 +50,31 @@ Set everything before anything; do not start Phase 0 until all are true:
 4. Handoff values recorded (doc 08 checklist): exact config paths, expected
    video IDs/count, Gate-3 status = not approved, upload authorization = none,
    secrets-dir **name** only — never contents.
-5. Creator confirmed: finals are output-only (zero code on screen) and
-   land in Drive (never committable media/notes). Arena never requests
-   typing/code recordings — it uses any existing Drive recordings or
-   renders output from code. Narration uses the locked channel voice
-   (`voice-06`, steps.md). The only creator approval stop is watching
-   the finals.
+5. **Minimum-creator rule (28 Dec 2026): the creator does ONLY 2 things
+   per video — (1) type/record the 2 takes Arena prepares (landscape
+   complete LONG code + portrait complete SHORT code; upload to
+   `02_recordings-from-you/`, reply "uploaded"), (2) after the edit,
+   watch the finals in Drive and validate/approve.** Ask for nothing
+   else during production: no concept/script/title/voice/thumbnail
+   approvals, no auditions or A/B picks, no Drive-ID/file hunting
+   (locate packs and files in Drive yourself), no metadata questions.
+   The recording request is the ONE mid-production ask — send it once,
+   short, with a `recording-instructions.md` in `01_code/` (exact
+   filenames + settings). If no reference/topic was given, Arena picks
+   the concept itself. Voiceover AUTO-SELECTS the locked channel voice
+   (`voice-06`, steps.md — no audition/approval). A code-writing/typing
+   segment is COMPULSORY in every final (Long + Short), then the output
+   payoff; finals land in Drive (never committable media/notes). Source:
+   the creator's 2 takes, used as-is with speed fixed in the edit (never
+   demand a re-record; never window-cut); Arena-rendered typing only as
+   a fallback if the creator explicitly opts out or a take is truly
+   unusable. The creator's only approval stop (Job #2) is watching +
+   validating the exact finals.
+6. Previous-pack check done (steps.md Step 0): the 3 newest completed Drive
+   packs inspected; newest pack copied as template (structure + filenames).
+   Code-writing recordings: separate landscape (Long) + portrait (Short)
+   takes, **complete code** each — never one clip stretched/cropped to fake
+   both, never window-cut typing that hides part of the file.
 
 ## Drive and folder layout
 

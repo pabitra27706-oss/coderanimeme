@@ -46,6 +46,14 @@
    voice (always locked `voice-06`) without waiting. The creator's only
    approval is watching the actual final files in Drive (the finals stop),
    where disclosure/audience answers recorded in the pack are confirmed.
+9. **Voiceover auto-selects; code-writing is compulsory (28 Dec 2026).**
+   Narration always uses the locked channel voice automatically — no
+   audition, no approval ask. Every final (Long + Short) MUST include a
+   code-writing/typing segment showing the shipped code being written,
+   then the output payoff: use any creator typing clip in Drive as-is
+   (speed fixed in the edit, never a re-record demand), otherwise Arena
+   renders the typing animation from the shipped code itself. The
+   creator's last step remains the finals review/approval (Gate 3).
 
 ## 1. Folder & file map (create all of these per video)
 
@@ -55,7 +63,7 @@
 assets/code/video/video-00X/
 ├─ brief-and-script.md                 # Phase 0–2: concept, titles, script, chapters (tentative)
 ├─ <topic>.py                          # long-form teaching code (commented)
-├─ recording-instructions.md           # Phase 3: only if creator offers a demo clip (typing never requested)
+├─ recording-instructions.md           # Phase 3: code-writing segment plan (compulsory) + settings if creator offers a clip
 ├─ voice-script-final.md               # locked-voice (`voice-06`) narration (code/output order) + chunk durations
 ├─ voice/L1.mp3 … L7.mp3, S.mp3        # voice-06 chunks (Short: S, or SA/SB if two Shorts)
 ├─ captions.srt                        # long-form timed captions (also burned in)
@@ -81,7 +89,7 @@ assets/data/videos/video-00Xs.json     # Phase 7 Short entry
 
 ```
 01_code/                 code files, GUIDE, brief
-02_recordings-from-you/  any existing recordings if present (typing never requested; otherwise empty)
+02_recordings-from-you/  creator typing clip if present (used as-is, speed fixed in edit); otherwise empty — Arena renders typing
 03_exports/              final MP4s (Long + Short(s)) · upload-package MD · scheduled-upload-pack.md
 04_upload-package/       thumbnail candidates A/B (+ final), captions.srt copies
 short/ (if used)         Short code/guide duplicates
@@ -101,7 +109,7 @@ pack's Drive links come from there.
 - Files taught + Arena-rendered outputs to make
 - Format/specs; tentative chapters; retention re-hooks
 - Voiceover script draft (finalised by Arena; locked voice `voice-06`) + Short script (~30 s, sentence-split = burned caption lines)
-- Recording note → `recording-instructions.md` (default: no recording requested — output-only)
+- Recording note → `recording-instructions.md` (code-writing segment is compulsory: creator clip if in Drive, else Arena-rendered typing from shipped code)
 - Thumbnail brief (base frame, A/B text ≤5 words) and upload sketch (title/tags/pinned draft)
 
 Code rules:
@@ -109,13 +117,16 @@ Code rules:
 - Long file: commented teaching version; Short file: same drawing/numbers, comments stripped.
 - **Mock-verify before rendering** (bounds/closure checks with a harness) — the shipped
   code must provably draw the shipped output.
-- Note char/line counts in the brief (typing-speed planning only if a typing version is explicitly requested).
+- Note char/line counts in the brief (typing-speed planning for the compulsory code-writing segment — presets doc 05 formula).
 
 ## 3. Phase 3–4 files: recordings, voice, captions, edit-notes, thumbnails
 
-- **Recording instructions (only if creator offers a clip):** suggested settings
-  (preset doc 05). Default: **no typing recording is ever requested** — Arena
-  uses any existing Drive recordings or renders output from the code's exact calls.
+- **Code-writing segment (compulsory):** every final shows the shipped code
+  being written before the payoff. Use any creator typing clip in Drive
+  as-is (speed fixed in the edit; never demand a re-record), otherwise
+  Arena renders the typing animation from the shipped code's exact lines.
+  `recording-instructions.md` (preset doc 05 settings) only when the
+  creator offers a clip. Voiceover auto-selects the locked channel voice.
 - **`voice-script-final.md`:** final narration in code/output order with locked
   voice `voice-06`, chunked L1–Ln (+ S/SA/SB), measured durations listed.
   No approval stop before voiceover — Arena proceeds (one-stop rule).

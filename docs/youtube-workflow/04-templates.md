@@ -22,9 +22,9 @@ result first, then rewind. Write the first 15 s on paper before anything else.
 # Video-XXX Script (≈___ words ≈ ___s spoken)
 [0:00 HOOK — output on screen, payoff stated]
 "<sentence that shows the result + promises the how>"
-[0:03 REWIND — output beats begin (zero code on screen)]
+[0:03 REWIND — typing beats begin (code being written on screen)]
 "<watch these few lines…>"
-[BEATS — one per code idea, synced to output beats ___–___]
+[BEATS — one per code idea, synced to the typing sections ___–___]
 "<line-by-line micro-explanation, pattern interrupt every ~5s>"
 [PAYOFF RETURN — output again, full-screen]
 "<there it is — <finish the promise>>"
@@ -32,13 +32,18 @@ result first, then rewind. Write the first 15 s on paper before anything else.
 "Copy the code below — now watch it happen again. Code. Create. Grow."
 ```
 
-## C. Shot list (output-only — no recording requested from creator)
+## C. Shot list + recording request (creator Job #1 — the only mid-production ask)
 
 ```markdown
 # Output plan (Video-XXX)
-Default: Arena renders the output from the code (zero code on screen).
-Use any existing recording in `02_recordings-from-you/` if one is already there.
-Only if a typing version is explicitly requested: CodeType ratio 9:16 · 1080p · MP4 · speed ___ cps · Humanize ON · …
+Every final contains the complete code-writing segment from the creator's
+2 Job-#1 takes (speed fixed in the edit), then the output payoff
+(pattern: steps.md FINAL EDIT PATTERN / newest approved pack).
+ONE short recording request to the creator + recording-instructions.md in
+01_code/: landscape 16:9 complete LONG code (___ chars, ~___ cps) +
+portrait 9:16 complete SHORT code (___ chars, ~___ cps) · 1080p MP4 ·
+sound off · whole file top-to-bottom in one take each · file names
+___ / ___ → upload to 02_recordings-from-you/, reply "uploaded".
 ```
 
 ## D. Thumbnail brief (Phase 4c — Arena generates 2, Arena picks winner)

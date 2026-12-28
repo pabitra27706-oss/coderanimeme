@@ -1,0 +1,36 @@
+{
+  "id": "video-009",
+  "title": "One Petal × 72 = Rainbow Spiral in Python 🌸 | Glowing Neon Flower Tutorial",
+  "description": "One petal outline, rotated 72 times in rainbow hues with a numpy neon glow — a glowing flower grown from pure Python maths with Pillow. No images.",
+  "longDescription": "This glowing flower was not drawn by hand — it grew from one petal. Learn the maths petal outline (centreline + swelling width), the rotate-and-recolour loop (5° × 72), and the neon glow trick: draw twice, blur the copy with GaussianBlur, add it back with numpy. Chapters: 00:00 The finished flower · 00:12 Setup & numbers · 00:28 Rainbow colours · 00:40 One petal, pure maths · 01:00 The outline closes · 01:09 Draw every frame · 01:30 The neon glow trick · 01:41 It blooms! Grab the full code below, change PETAL_COUNT, CURVE or GLOW_BLUR, and make it yours. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "neon flower python",
+    "rainbow spiral python",
+    "python animation tutorial",
+    "pillow python animation",
+    "numpy glow effect",
+    "generative art python",
+    "creative coding",
+    "python tutorial for beginners",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-009/thumbnail-final.jpg",
+  "youtubeUrl": "https://www.youtube.com/watch?v=7f_VezS82gY",
+  "youtubeId": "7f_VezS82gY",
+  "datePublished": "2027-01-01",
+  "duration": "01:56",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "neon_petal.py",
+      "path": "assets/code/video/video-009/neon_petal.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-009/neon_petal.py"
+    }
+  ]
+}

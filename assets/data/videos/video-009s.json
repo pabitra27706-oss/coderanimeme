@@ -1,0 +1,32 @@
+{
+  "id": "video-009s",
+  "title": "1 petal × 72 = glowing rainbow flower 🌸 #shorts",
+  "description": "One petal outline rotated 72 times in rainbow hues with a numpy neon glow. Pure Python maths, no images.",
+  "longDescription": "One maths outline, rotated 5° seventy-two times, each copy the next rainbow hue — plus a blurred numpy glow layer for the neon halo. Grab the clean Short code (no comments) below, remix PETAL_COUNT, CURVE or GLOW_BLUR, and make it yours. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "neon flower python shorts",
+    "rainbow spiral",
+    "python coding shorts",
+    "creative coding",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-009/thumbnail-short.jpg",
+  "youtubeUrl": "https://www.youtube.com/shorts/KeIEWdD33gs",
+  "youtubeId": "KeIEWdD33gs",
+  "datePublished": "2027-01-01",
+  "duration": "00:23",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "neon-petal-short.py",
+      "path": "assets/code/video/video-009/short/neon-petal-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-009/short/neon-petal-short.py"
+    }
+  ]
+}
