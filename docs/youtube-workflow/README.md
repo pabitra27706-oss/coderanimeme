@@ -17,7 +17,7 @@
 
 | File | Read it when |
 |---|---|
-| [00-FULL-WORKFLOW.md](00-FULL-WORKFLOW.md) | **⭐ START HERE — the ENTIRE workflow in ONE file**: what to read before starting, every step first-to-last (idea → audit), your minimum jobs marked ⭐, exact Termux commands, and a reference to every other doc at its step |
+| [steps.md](../../steps.md) | **⭐ START HERE — the ENTIRE workflow in ONE file**: what to read before starting, every step first-to-last (idea → audit), your minimum jobs marked ⭐, exact Termux commands, and a reference to every other doc at its step |
 | [09-easy-future-video-workflow.md](09-easy-future-video-workflow.md) | **Easy path for every future video — read this first**: you only pick/drop a reference + record typing + Gate-3 watch; Arena suggests OR copies frame-by-frame, builds everything, ends with one Termux pipeline command |
 | [03-step-by-step.md](03-step-by-step.md) | **Every video** — the 9-phase workflow with exactly who does each step |
 | [04-templates.md](04-templates.md) | Starting a video — brief, script, shot-list, thumbnail & upload-package templates (copy-paste) |

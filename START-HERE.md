@@ -7,7 +7,7 @@ Copy everything in the box below as your first message in a new chat
 Read AGENTS.md fully, then follow docs/youtube-workflow/08-agent-handoff.md.
 Before any video work: run python3 tools/check_boundary.py and do the AGENTS
 preflight (incl. Drive pack count ≤ 20). Also read
-docs/youtube-workflow/00-FULL-WORKFLOW.md (the whole workflow in one file),
+steps.md (repo root — the whole workflow in one file),
 skill.md,
 docs/youtube-workflow/06-drive-and-git.md, and tools/youtube/README.md
 (pipeline section). GitHub holds website files only — all audio, notes,
@@ -21,7 +21,7 @@ never an execute command until I confirm the plan.
 1. `AGENTS.md` — hard rules: GitHub↔Drive boundary, preflight, retention.
 2. `docs/youtube-workflow/08-agent-handoff.md` — handoff values, exclusions,
    one-command pipeline template + creator verification checklist.
-3. `docs/youtube-workflow/00-FULL-WORKFLOW.md` — **the whole workflow in one
+3. `steps.md` (repo root) — **the whole workflow in one
    file (read first)**: every step first-to-last, creator minimum jobs marked
    ⭐, and a reference to every other doc at its step. Then `skill.md` — the
    9-phase workflow and the 3 gates. **Simple creator-led

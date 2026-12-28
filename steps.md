@@ -15,57 +15,82 @@
 
 ---
 
+## ▶️ HOW TO START A NEW VIDEO — paste this prompt in a new chat
+
+Copy the block below, fill the two blanks, and send it. The agent then reads
+this file itself and starts at Step 0 — your job after that is only the
+⭐ items in Part 1.
+
+```text
+Read steps.md (repo root) fully first, then AGENTS.md and
+docs/youtube-workflow/08-agent-handoff.md. Before any video work, run
+python3 tools/check_boundary.py and do the AGENTS preflight (incl. Drive
+pack count <= 20). GitHub holds website files only — audio, notes, video
+and captions stay in Drive.
+My referring video is: <abc.mp4 — already uploaded in the new pack's Drive
+01_code folder>   (or write: "no reference file, topic is ___")
+Start a new video by following steps.md. Do Step 0-1 now (topic fit, hook
+options, script) and STOP at Gate 1 for my approval. Never assume Drive
+IDs, approvals or upload authorization — ask me. Give me every Termux
+command exactly; never an execute command until I confirm the plan output.
+```
+
+Short version (if you prefer one line):
+`Read steps.md and start a new video. Referring video: abc.mp4 (in Drive 01_code). Follow steps.md exactly, stop at Gate 1.`
+
+---
+
 ## PART 0 — READ BEFORE STARTING ANY VIDEO
 
 ### Creator (you) — read these, in this order, once:
 
 | # | File | Why |
 |---|---|---|
-| 1 | **This file** (`00-FULL-WORKFLOW.md`) | The whole journey + your minimum jobs |
-| 2 | [`09-easy-future-video-workflow.md`](09-easy-future-video-workflow.md) | The short creator-led version of the same steps |
-| 3 | [`START-HERE.md`](../../START-HERE.md) | Repo entry point + doc pointers |
-| 4 | [`AGENTS.md`](../../AGENTS.md) | Hard rules (secrets, Drive↔Git boundary, upload safety) |
-| 5 | [`SCHEDULED-UPLOADS-005-007.md`](SCHEDULED-UPLOADS-005-007.md) | Posting slots (IST pair-days) + current schedule |
+| 1 | **This file** (`steps.md` — this file, at repo root) | The whole journey + your minimum jobs |
+| 2 | [`09-easy-future-video-workflow.md`](docs/youtube-workflow/09-easy-future-video-workflow.md) | The short creator-led version of the same steps |
+| 3 | [`START-HERE.md`](START-HERE.md) | Repo entry point + doc pointers |
+| 4 | [`AGENTS.md`](AGENTS.md) | Hard rules (secrets, Drive↔Git boundary, upload safety) |
+| 5 | [`SCHEDULED-UPLOADS-005-007.md`](docs/youtube-workflow/SCHEDULED-UPLOADS-005-007.md) | Posting slots (IST pair-days) + current schedule |
 | 6 | The per-video pack doc for the current video (in `assets/code/video/video-00X/scheduled-upload-pack.md` and Drive `04_upload-package/`) | Exact titles, descriptions, tags, pinned comments, settings for *this* video |
 
 ### Arena (assistant) — must read before acting, every new chat:
 
 | # | File | Why |
 |---|---|---|
-| 1 | [`08-agent-handoff.md`](08-agent-handoff.md) | Persistent values, completed-package exclusions, command rules — **read first, always** |
-| 2 | [`AGENTS.md`](../../AGENTS.md) | Hard rules; safety sections override chat memory |
+| 1 | [`08-agent-handoff.md`](docs/youtube-workflow/08-agent-handoff.md) | Persistent values, completed-package exclusions, command rules — **read first, always** |
+| 2 | [`AGENTS.md`](AGENTS.md) | Hard rules; safety sections override chat memory |
 | 3 | **This file** | Step order + gates |
-| 4 | [`tools/youtube/README.md`](../../tools/youtube/README.md) §Strict full pipeline | Exact CLI flags, stages, quota behaviour |
-| 5 | [`07-future-video-pack-playbook.md`](07-future-video-pack-playbook.md) | Exact files/templates to create per video |
-| 6 | Latest [`WORKLOG-2026-12-28.md`](WORKLOG-2026-12-28.md) (and newer) | What already happened; never repeat finished uploads |
+| 4 | [`tools/youtube/README.md`](tools/youtube/README.md) §Strict full pipeline | Exact CLI flags, stages, quota behaviour |
+| 5 | [`07-future-video-pack-playbook.md`](docs/youtube-workflow/07-future-video-pack-playbook.md) | Exact files/templates to create per video |
+| 6 | Latest [`WORKLOG-2026-12-28.md`](docs/youtube-workflow/WORKLOG-2026-12-28.md) (and newer) | What already happened; never repeat finished uploads |
 
 ### Reference library (open at the step that cites it)
 
 | File | Use it for |
 |---|---|
-| [`01-research-2026.md`](01-research-2026.md) | Hooks, retention/CTR metrics, posting-time research, channel decisions |
-| [`02-code-writer-verified.md`](02-code-writer-verified.md) | CodeType Studio verified features + channel presets |
-| [`03-step-by-step.md`](03-step-by-step.md) | The classic 9-phase workflow (who does each phase) |
-| [`04-templates.md`](04-templates.md) | Brief, script, shot-list, thumbnail, upload-package templates |
-| [`05-presets-and-specs.md`](05-presets-and-specs.md) | Recording/editing specs: sizes, fps, audio, CodeType settings, ffmpeg |
-| [`06-drive-and-git.md`](06-drive-and-git.md) | Drive layout, Git boundary, naming, retention |
-| [`07-future-video-pack-playbook.md`](07-future-video-pack-playbook.md) | Per-video file checklist (pack contents) |
-| [`checklist.md`](checklist.md) | Per-video tick-list (copy into the Drive pack) |
-| [`../youtube-upload-automation/README.md`](../youtube-upload-automation/README.md) | Automation library index (docs 01–09 below) |
-| [`../youtube-upload-automation/01-google-cloud-project-setup.md`](../youtube-upload-automation/01-google-cloud-project-setup.md) | Google Cloud project + Desktop OAuth client setup |
-| [`../youtube-upload-automation/02-oauth-scopes-and-tokens.md`](../youtube-upload-automation/02-oauth-scopes-and-tokens.md) | Scope choices, personal-mode token lifetime, when re-login happens |
-| [`../youtube-upload-automation/03-upload-flow-resumable.md`](../youtube-upload-automation/03-upload-flow-resumable.md) | How resumable upload + pending marker + lock work |
-| [`../youtube-upload-automation/04-processing-thumbnail-captions-playlist-publish.md`](../youtube-upload-automation/04-processing-thumbnail-captions-playlist-publish.md) | Processing/thumbnail/captions/playlist/publish stage details |
-| [`../youtube-upload-automation/05-shorts-specifics-and-manual-steps.md`](../youtube-upload-automation/05-shorts-specifics-and-manual-steps.md) | Shorts specifics + steps that stay manual forever |
-| [`../youtube-upload-automation/06-quota-costs-and-error-handling.md`](../youtube-upload-automation/06-quota-costs-and-error-handling.md) | Quota buckets/costs, error meanings |
-| [`../youtube-upload-automation/07-coderanimeme-integration-plan.md`](../youtube-upload-automation/07-coderanimeme-integration-plan.md) | How automation fits this channel's workflow |
-| [`../youtube-upload-automation/08-testing-checklist-and-safety.md`](../youtube-upload-automation/08-testing-checklist-and-safety.md) | Pre-live test/safety checklist |
-| [`../youtube-upload-automation/09-build-plan-and-learning-roadmap.md`](../youtube-upload-automation/09-build-plan-and-learning-roadmap.md) | Build history + learning roadmap |
-| [`../youtube-upload-automation/SOURCES.md`](../youtube-upload-automation/SOURCES.md) | Cited sources for the automation docs |
-| [`../../tools/youtube/README.md`](../../tools/youtube/README.md) | Tool-by-tool manual: pipeline, upload, finish, auth, drive_validate, cleanup |
-| [`../project-log/README.md`](../project-log/README.md) | **Deleted Drive packs only** — history that must survive retention deletions |
-| [`../../skill.md`](../../skill.md) | The original 9-phase workflow + 3 gates (background) |
-| [`WORKLOG-2026-12-26.md`](WORKLOG-2026-12-26.md) · [`WORKLOG-2026-12-28.md`](WORKLOG-2026-12-28.md) | Dated records of what Arena did, in order |
+| [`01-research-2026.md`](docs/youtube-workflow/01-research-2026.md) | Hooks, retention/CTR metrics, posting-time research, channel decisions |
+| [`02-code-writer-verified.md`](docs/youtube-workflow/02-code-writer-verified.md) | CodeType Studio verified features + channel presets |
+| [`03-step-by-step.md`](docs/youtube-workflow/03-step-by-step.md) | The classic 9-phase workflow (who does each phase) |
+| [`04-templates.md`](docs/youtube-workflow/04-templates.md) | Brief, script, shot-list, thumbnail, upload-package templates |
+| [`05-presets-and-specs.md`](docs/youtube-workflow/05-presets-and-specs.md) | Recording/editing specs: sizes, fps, audio, CodeType settings, ffmpeg |
+| [`06-drive-and-git.md`](docs/youtube-workflow/06-drive-and-git.md) | Drive layout, Git boundary, naming, retention |
+| [`07-future-video-pack-playbook.md`](docs/youtube-workflow/07-future-video-pack-playbook.md) | Per-video file checklist (pack contents) |
+| [`checklist.md`](docs/youtube-workflow/checklist.md) | Per-video tick-list (copy into the Drive pack) |
+| [`../youtube-upload-automation/README.md`](docs/youtube-upload-automation/README.md) | Automation library index (docs 01–09 below) |
+| [`../youtube-upload-automation/01-google-cloud-project-setup.md`](docs/youtube-upload-automation/01-google-cloud-project-setup.md) | Google Cloud project + Desktop OAuth client setup |
+| [`../youtube-upload-automation/02-oauth-scopes-and-tokens.md`](docs/youtube-upload-automation/02-oauth-scopes-and-tokens.md) | Scope choices, personal-mode token lifetime, when re-login happens |
+| [`../youtube-upload-automation/03-upload-flow-resumable.md`](docs/youtube-upload-automation/03-upload-flow-resumable.md) | How resumable upload + pending marker + lock work |
+| [`../youtube-upload-automation/04-processing-thumbnail-captions-playlist-publish.md`](docs/youtube-upload-automation/04-processing-thumbnail-captions-playlist-publish.md) | Processing/thumbnail/captions/playlist/publish stage details |
+| [`../youtube-upload-automation/05-shorts-specifics-and-manual-steps.md`](docs/youtube-upload-automation/05-shorts-specifics-and-manual-steps.md) | Shorts specifics + steps that stay manual forever |
+| [`../youtube-upload-automation/06-quota-costs-and-error-handling.md`](docs/youtube-upload-automation/06-quota-costs-and-error-handling.md) | Quota buckets/costs, error meanings |
+| [`../youtube-upload-automation/07-coderanimeme-integration-plan.md`](docs/youtube-upload-automation/07-coderanimeme-integration-plan.md) | How automation fits this channel's workflow |
+| [`../youtube-upload-automation/08-testing-checklist-and-safety.md`](docs/youtube-upload-automation/08-testing-checklist-and-safety.md) | Pre-live test/safety checklist |
+| [`../youtube-upload-automation/09-build-plan-and-learning-roadmap.md`](docs/youtube-upload-automation/09-build-plan-and-learning-roadmap.md) | Build history + learning roadmap |
+| [`../youtube-upload-automation/SOURCES.md`](docs/youtube-upload-automation/SOURCES.md) | Cited sources for the automation docs |
+| [`../../tools/youtube/README.md`](tools/youtube/README.md) | Tool-by-tool manual: pipeline, upload, finish, auth, drive_validate, cleanup |
+| [`../project-log/README.md`](docs/project-log/README.md) | **Deleted Drive packs only** — history that must survive retention deletions |
+| [`../../skill.md`](skill.md) | The original 9-phase workflow + 3 gates (background) |
+| [`WORKLOG-2026-12-26.md`](docs/youtube-workflow/WORKLOG-2026-12-26.md) · [`WORKLOG-2026-12-28.md`](docs/youtube-workflow/WORKLOG-2026-12-28.md) | Dated records of what Arena did, in order |
 
 ---
 
@@ -103,14 +128,14 @@
 
 - Drop the reference MP4 into the new Drive pack `01_code/`, **or** just tell
   Arena the topic ("make a video about X").
-- Arena checks channel fit + hook potential. Basis: [`01-research-2026.md`](01-research-2026.md),
-  [`07-future-video-pack-playbook.md`](07-future-video-pack-playbook.md).
+- Arena checks channel fit + hook potential. Basis: [`01-research-2026.md`](docs/youtube-workflow/01-research-2026.md),
+  [`07-future-video-pack-playbook.md`](docs/youtube-workflow/07-future-video-pack-playbook.md).
 - Output: agreed topic + format (**long tutorial + clean Short(s)**, pair-day).
 
 ### Step 1 — Brief, hooks, script (Arena → ⭐ Gate 1 approval)
 
 - Arena writes brief + 3–5 hook variants + full script + shot list using
-  [`04-templates.md`](04-templates.md); specs basis: [`03-step-by-step.md`](03-step-by-step.md), [`skill.md`](../../skill.md).
+  [`04-templates.md`](docs/youtube-workflow/04-templates.md); specs basis: [`03-step-by-step.md`](docs/youtube-workflow/03-step-by-step.md), [`skill.md`](skill.md).
 - ⭐ You approve or correct the script. **Nothing is voiced or rendered before this.**
 
 ### Step 2 — Code (Arena)
@@ -121,7 +146,7 @@
   `assets/code/video/video-00X/`. Code links are always website pages
   (`video.html?id=video-00X`), never GitHub blob links.
 - Typing tool: CodeType Studio — verified features + channel preset in
-  [`02-code-writer-verified.md`](02-code-writer-verified.md).
+  [`02-code-writer-verified.md`](docs/youtube-workflow/02-code-writer-verified.md).
 
 ### Step 3 — Voice + thumbnail direction (Arena → ⭐ Gate 2 pick)
 
@@ -137,7 +162,7 @@ Upload both into Drive `02_recordings-from-you/`:
    (the hook must already move/sway — no still-poster holds).
 2. **Typing recordings:** record yourself typing in CodeType Studio —
    the long code, and separately the clean Short code.
-- Exact settings (sizes, fps, fonts, speed): [`05-presets-and-specs.md`](05-presets-and-specs.md).
+- Exact settings (sizes, fps, fonts, speed): [`05-presets-and-specs.md`](docs/youtube-workflow/05-presets-and-specs.md).
 - Tell Arena *"recordings done"* — Arena verifies duration/completeness in Drive.
 
 ### Step 5 — Edit + finals (Arena)
@@ -145,7 +170,7 @@ Upload both into Drive `02_recordings-from-you/`:
 - Arena merges recordings + voice, adds chapter cards + zoom punches
   (visible edit effort), loudnorms audio, and exports specs:
   Long **1920×1080**, Short **1080×1920**, 30 fps, H.264 + **AAC 48 kHz**,
-  faststart. (Detail: [`05-presets-and-specs.md`](05-presets-and-specs.md), [`07-future-video-pack-playbook.md`](07-future-video-pack-playbook.md).)
+  faststart. (Detail: [`05-presets-and-specs.md`](docs/youtube-workflow/05-presets-and-specs.md), [`07-future-video-pack-playbook.md`](docs/youtube-workflow/07-future-video-pack-playbook.md).)
 - **Captions:** SRT files are built and uploaded via the pipeline
   (`--upload-captions`) so YouTube CC provides them — **not** burned into
   the picture (burned captions must never cover code).
@@ -174,12 +199,12 @@ CoderAnimeMe - Video-00X - <Topic>/
   `containsSyntheticMedia`, kids=false, category Education, SRT pinned when used),
   builds the **pinned manifest** (Drive IDs + sizes + SHA-256), zero-call
   validates locally, uploads everything, and records every exact value in
-  [`08-agent-handoff.md`](08-agent-handoff.md) rules.
+  [`08-agent-handoff.md`](docs/youtube-workflow/08-agent-handoff.md) rules.
 - The pack folder is made *anyone-with-link (reader, not discoverable)* only
   for Termux fetching, and made private again after your run.
-  Rules: [`06-drive-and-git.md`](06-drive-and-git.md), [`AGENTS.md`](../../AGENTS.md).
+  Rules: [`06-drive-and-git.md`](docs/youtube-workflow/06-drive-and-git.md), [`AGENTS.md`](AGENTS.md).
 - Scheduling rule (**pair-day, IST**): Long **5:30 PM** → Short **6:30 PM** same
-  day (second Short 7:30 PM). Slots: [`SCHEDULED-UPLOADS-005-007.md`](SCHEDULED-UPLOADS-005-007.md).
+  day (second Short 7:30 PM). Slots: [`SCHEDULED-UPLOADS-005-007.md`](docs/youtube-workflow/SCHEDULED-UPLOADS-005-007.md).
 
 ### Step 8 — ⭐ One Termux command ×2 (plan, then execute)
 
@@ -225,10 +250,10 @@ Private-only variant: same execute **without** captions/publish flags
 required scopes (checked before quota) · uploads start private · thumbnail
 only after processing succeeds · resume-safe (re-run skips finished stages) ·
 pending marker/lock = **check Studio first**, never blind-retry.
-How it works inside: [`../../tools/youtube/README.md`](../../tools/youtube/README.md),
-[`../youtube-upload-automation/03-upload-flow-resumable.md`](../youtube-upload-automation/03-upload-flow-resumable.md),
-[`../youtube-upload-automation/04-processing-thumbnail-captions-playlist-publish.md`](../youtube-upload-automation/04-processing-thumbnail-captions-playlist-publish.md),
-[`../youtube-upload-automation/06-quota-costs-and-error-handling.md`](../youtube-upload-automation/06-quota-costs-and-error-handling.md).
+How it works inside: [`../../tools/youtube/README.md`](tools/youtube/README.md),
+[`../youtube-upload-automation/03-upload-flow-resumable.md`](docs/youtube-upload-automation/03-upload-flow-resumable.md),
+[`../youtube-upload-automation/04-processing-thumbnail-captions-playlist-publish.md`](docs/youtube-upload-automation/04-processing-thumbnail-captions-playlist-publish.md),
+[`../youtube-upload-automation/06-quota-costs-and-error-handling.md`](docs/youtube-upload-automation/06-quota-costs-and-error-handling.md).
 
 **c) CLEANUP — frees phone storage (~65 MB/pair):**
 ```bash
@@ -245,8 +270,8 @@ No API exists for these — pack doc `04_upload-package/` has exact texts:
 2. ⭐ Post + **pin** both comments (texts in the pack doc).
 3. ⭐ Phone-check: CC playback (captions on) + AI-disclosure tick in Studio.
 
-Basis: [`../youtube-upload-automation/05-shorts-specifics-and-manual-steps.md`](../youtube-upload-automation/05-shorts-specifics-and-manual-steps.md),
-[`SCHEDULED-UPLOADS-005-007.md`](SCHEDULED-UPLOADS-005-007.md).
+Basis: [`../youtube-upload-automation/05-shorts-specifics-and-manual-steps.md`](docs/youtube-upload-automation/05-shorts-specifics-and-manual-steps.md),
+[`SCHEDULED-UPLOADS-005-007.md`](docs/youtube-workflow/SCHEDULED-UPLOADS-005-007.md).
 
 ### Step 10 — Website Phase 7 (Arena → ⭐ you merge)
 
@@ -255,21 +280,21 @@ Basis: [`../youtube-upload-automation/05-shorts-specifics-and-manual-steps.md`](
   `youtubeUrl`/`youtubeId`, runs boundary check + offline tests, commits/pushes
   the current branch. ⭐ You **merge** when ready → website rebuilds → the
   `video.html?id=video-00X` code links in descriptions go live.
-- Boundary rules: [`06-drive-and-git.md`](06-drive-and-git.md), [`AGENTS.md`](../../AGENTS.md).
+- Boundary rules: [`06-drive-and-git.md`](docs/youtube-workflow/06-drive-and-git.md), [`AGENTS.md`](AGENTS.md).
 
 ### Step 11 — 48-hour audit (both)
 
 - ⭐ Send Arena the live URLs (and screenshots if handy). Arena compares
   views/impressions/CTR/swipe-away/retention vs the 003–004 baseline and
   proposes hook/thumbnail/slot fixes for the next video.
-  Metrics basis: [`01-research-2026.md`](01-research-2026.md).
+  Metrics basis: [`01-research-2026.md`](docs/youtube-workflow/01-research-2026.md).
 
 ### Step 12 — Retention (only when Drive fills)
 
 - Drive is exchange-only (15 GB, newest 20 packs). Before any deletion:
   creator confirms the list → Arena writes `docs/project-log/<slug>.md`,
   commits+pushes → **only then** delete. Never delete an unlogged pack.
-  Rules: [`../project-log/README.md`](../project-log/README.md), [`06-drive-and-git.md`](06-drive-and-git.md).
+  Rules: [`../project-log/README.md`](docs/project-log/README.md), [`06-drive-and-git.md`](docs/youtube-workflow/06-drive-and-git.md).
 
 ---
 
@@ -330,8 +355,8 @@ pipeline **or** Studio, never both for the same videos.
 | Code links | `https://pabitra27706-oss.github.io/coderanimeme/video.html?id=video-00X` (after Phase 7 + merge) |
 | Short description pointer | *"Full tutorial + code: see the relevant video attached to this Short 👆"* (verbatim) |
 
-Full detail: [`05-presets-and-specs.md`](05-presets-and-specs.md) ·
-[`07-future-video-pack-playbook.md`](07-future-video-pack-playbook.md)
+Full detail: [`05-presets-and-specs.md`](docs/youtube-workflow/05-presets-and-specs.md) ·
+[`07-future-video-pack-playbook.md`](docs/youtube-workflow/07-future-video-pack-playbook.md)
 
 ---
 
