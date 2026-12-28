@@ -295,11 +295,17 @@ pin comments + phone check → send all live URLs.
   `files[]`: `{name, path, language: "python", directLink: raw.githubusercontent…/main/<path>}`.
 - Short entry `video-00Xs.json` similarly (its code file = the Short cut).
 - Copy Arena-picked winner → `thumbnail-final.jpg`; register both in `assets/data/index.json`
-  (videos array, newest first); validate JSON parses; commit on the working branch, push.
+  (videos array, newest first; Long `featured: true`, Short `false` — mirror the newest
+  approved pack); validate JSON parses **and simulate the lookup locally** (id found in
+  index → data file loads → every `files[].path` exists); commit on the working branch, push.
+  ⚠️ Missing index registration = live page renders "Video not found" even though the
+  per-video JSON exists (Video-009 bug, 28 Dec 2026 — this step was skipped once).
 - **Then** the description code links work: `video.html?id=video-00X` resolves via
   `index.json` → `detail.js` (highlighted code + copy/download) once the entry is on `main`
-  and Pages rebuilds (minutes). If a description was published with the blank/channel fallback,
-  either leave the channel link or edit the description to the site link — creator's choice, note it in edit-notes.
+  and Pages rebuilds (minutes). Arena verifies the LIVE pages render after the merge.
+  The uploaded Long description intentionally leaves the FULL CODE link blank until then:
+  publish-day step = paste `video.html?id=video-00X` under the FULL CODE heading in Studio
+  (steps.md Step 9 item 0 — never assume it's already there).
 - Update `edit-notes.md` status with live URLs + IDs (archive record).
 
 ## 9. Pre-Gate-3 QA checklist (tick every line, every video)

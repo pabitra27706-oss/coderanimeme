@@ -35,7 +35,9 @@ Video-XXX: ______________________ · Format: Short 9:16 / Long 16:9 · Target le
 - [ ] Final files played end-to-end by you · ⭐ **ONLY STOP: finals approved**
 - [ ] Upload package final: title / description (+code link) / tags / pinned comment / chapters (long-form)
 - [ ] **You uploaded to YouTube** · YouTube URL sent to Arena
+- [ ] `assets/data/index.json` registration: BOTH ids prepended newest-first (Long featured=true, Short=false) — per-video JSON alone renders "Video not found" (Video-009 bug) · lookup simulated locally (id → data file → files[].path exists)
 - [ ] Git updated with ONLY site-needed files: `video-XXX.json` + `index.json` + JSON-listed code + referenced thumbnail · JSON validated · `tools/check_boundary.py` passes · committed & pushed (current branch only)
+- [ ] After merge + Pages rebuild: LIVE `video.html?id=video-XXX` (+Short) verified rendering (not "not found") · Long YouTube description code link pasted under FULL CODE heading + saved (uploaded description is blank there by design)
 - [ ] ALL audio, video, notes (.md), captions (.srt), previews/candidates stay in Drive only (not in Git) · folder tidied
 - [ ] After 7 days: check viewed-vs-swiped / % viewed (Shorts) or CTR+retention (long) — note the lesson in the brief
 

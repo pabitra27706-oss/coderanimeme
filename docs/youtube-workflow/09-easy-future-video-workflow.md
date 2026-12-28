@@ -223,10 +223,13 @@ video), post + **pin** comments, spot-check the AI-disclosure tick in Studio
 ### Step 9 — Website (Arena → you merge)
 Pipeline writes `site/<video-id>.json` + `site/index-entry.json` into the
 package (handoff, not auto-commit). Arena copies only the JSON-referenced
-code file + final thumbnail into the repo, registers the entry in
-`assets/data/index.json` (newest first), runs boundary check + offline tests,
-commits/pushes the current branch. You merge → Pages rebuilds → the
-`video.html?id=video-00X` code links in the YouTube descriptions go live.
+code file + final thumbnail into the repo, registers **both** entries in
+`assets/data/index.json` (newest first — without this the page renders
+"Video not found": the Video-009 bug), runs boundary check + offline tests,
+commits/pushes the current branch. You merge → Pages rebuilds → Arena
+verifies the live `video.html?id=video-00X` pages render → creator pastes
+the site code link into the Long description (blank in the uploaded text;
+Step 9 publish-day item 0).
 
 ### Step 10 — Audit loop (both)
 At **48 h**: views, impressions, CTR, Shorts swipe-away %, average view % —

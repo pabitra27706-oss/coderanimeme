@@ -428,6 +428,13 @@ Deletes only packs whose result says completed (asks first; Drive originals stay
 
 No API exists for these — pack doc `04_upload-package/` has exact texts:
 
+0. ⭐ **Long description code link:** the uploaded Long description has a
+   *blank* line under its "FULL CODE" heading (the website wasn't live at
+   upload time). After Phase 7 is verified live (Step 10), paste
+   `https://pabitra27706-oss.github.io/coderanimeme/video.html?id=video-00X`
+   under that heading in Studio and save (can be done while scheduled).
+   Never assume it's already there — Video-009 shipped blank (missed
+   28 Dec 2026). Short keeps its verbatim pointer to the attached Long.
 1. ⭐ Set each Short's **Related video** = its Long (descriptions already say
    *"see the relevant video attached to this Short 👆"* — never paste links).
 2. ⭐ Post + **pin** both comments (texts in the pack doc).
@@ -440,9 +447,17 @@ Basis: [`../youtube-upload-automation/05-shorts-specifics-and-manual-steps.md`](
 
 - Pipeline writes `site/<video-id>.json` handoffs in Termux; Arena copies only
   JSON-referenced code + final thumbnail into the repo, fills
-  `youtubeUrl`/`youtubeId`, runs boundary check + offline tests, commits/pushes
-  the current branch. ⭐ You **merge** when ready → website rebuilds → the
-  `video.html?id=video-00X` code links in descriptions go live.
+  `youtubeUrl`/`youtubeId`, **and registers both ids in
+  `assets/data/index.json` (newest first: Long featured)** — the per-video
+  JSON alone is NOT enough: `video.html?id=…` looks the id up in
+  `index.json`, so a missing entry renders "Video not found" (the
+  Video-009 bug, 28 Dec 2026 — registration + live verify are now
+  checklist items). Runs boundary check + offline tests (incl. a local
+  lookup simulation: id in index → data file loads → `files[].path`
+  exists), commits/pushes the current branch. ⭐ You **merge** when
+  ready → website rebuilds → **Arena verifies the live
+  `video.html?id=video-00X` pages render** (not "not found") → then the
+  Step 9 code-link paste into the Long description is safe.
 - Boundary rules: [`06-drive-and-git.md`](docs/youtube-workflow/06-drive-and-git.md), [`AGENTS.md`](AGENTS.md).
 
 ### Step 11 — 48-hour audit (both)
