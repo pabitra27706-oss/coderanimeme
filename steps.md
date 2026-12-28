@@ -34,9 +34,11 @@ Start a new video by following steps.md exactly. ONE-STOP RULE: never
 stop me for script, title, voice or thumbnail approvals — decide those
 yourself (narration = the locked channel voice, Part 2) and keep going. The ONLY stop
 is after the edit is done and finals are uploaded to Drive: wait for me
-to watch + approve the exact files. Never ask me for typing/code recordings. Finals are output-only
-(zero code on screen): use any existing recordings already in Drive,
-otherwise render the output from the code yourself. Keep chat updates
+to watch + approve the exact files. Voiceover AUTO-SELECTS (locked channel voice — no audition,
+no approval). A CODE-WRITING segment is COMPULSORY in every final: use any typing clip already
+in Drive exactly as-is (fix its speed in the edit — never ask me to re-record), otherwise render
+the code-writing/typing animation from the code yourself, then the output payoff. My final
+review of the exact finals in Drive is the last step. Keep chat updates
 short: only what you need from me, or a milestone done. Never assume
 Drive IDs or upload authorization — ask me. Give me every Termux command
 exactly; never an execute command until I confirm the plan output.
@@ -109,8 +111,8 @@ Short version (if you prefer one line):
 | Script | — (Arena decides; correct anytime, never required) | Writes script + shot list, picks title/hook itself |
 | Code | — (read only if curious) | Writes long + Short code files |
 | Voice/thumbnail | — (Arena picks: male voice default, best thumbnail) | Generates narration + thumbnail candidates, picks winner |
-| Recordings | ⭐ Optional: upload any existing recording to Drive | Uses existing Drive recordings if present; otherwise renders output from code. Never asks for typing recordings |
-| Typing/code footage | — (never requested; finals output-only by default) | Renders output from code; typing version only if creator explicitly asks |
+| Recordings | ⭐ Optional: upload any existing typing recording to Drive | Code-writing segment is COMPULSORY: uses any Drive typing clip as-is (speed fixed in edit), otherwise Arena renders the typing animation from the shipped code itself. Never demands a re-record |
+| Typing/code footage | — (compulsory segment, creator clip optional) | Arena renders code-writing animation from code when no clip exists, then the output payoff |
 | Edit | — | Merges, chapters, zoom punches, loudnorm, SRT captions, finals |
 | Finals check ⭐ THE ONLY STOP | ⭐ Watch both finals with sound, approve exact files | Sets `gate3Approved` only after your approval |
 | Upload pack | — | Builds Drive pack: configs, pinned manifest, share link |
@@ -134,12 +136,19 @@ this file overrides Gate 1/Gate 2 wording in older docs):
   itself · best title/hook chosen by Arena. Mention each in one line as
   you go; the creator may correct anytime, but **never wait** for a reply.
   No voice auditions, no A/B pick requests, no alternatives lists.
-- **Recordings: never ask for typing/code recordings.** Finals are
-  output-only (zero code on screen) by default. Use any existing
-  recordings already in the Drive pack (any filenames/speeds — adapt
-  in the edit); if none exist, Arena renders the output from the code
-  itself. Only ask the creator if a needed output/demo clip is truly
-  missing and cannot be rendered — one short line, no lecture.
+- **Voiceover AUTO-SELECTS.** The locked channel voice (`voice-06`) is applied
+  automatically to every video — no audition, no approval, no asking. (If a
+  session's TTS rejects the old ID, re-audition one masculine voice once.)
+- **Code-writing segment is COMPULSORY in every final (Long + Short).** Each
+  final must show the code being written/typed, then the output payoff.
+  Source priority: (1) any typing clip already in Drive — used exactly as-is,
+  speed fixed in the edit, never ask for a re-record for speed/duration/name;
+  (2) otherwise Arena renders the code-writing animation itself from the
+  shipped code (the segment still exists — only its source changes). Only ask
+  the creator if a needed clip is truly missing and cannot be rendered — one
+  short line, no lecture.
+- **The creator's LAST step is the finals review** (the only stop below):
+  watch the exact finals in Drive with sound + approve, or describe fixes.
 - **Chat style: short.** Report only (a) what you need from the creator,
   (b) a milestone done (finals in Drive, with links), (c) a real blocker.
   No preflight reports, QA lectures, or narrated internal file edits.
@@ -183,30 +192,37 @@ this file overrides Gate 1/Gate 2 wording in older docs):
 
 ### Step 3 — Voice + thumbnail (Arena picks — no stop)
 
-- Narration: the **locked channel voice `voice-06`** (male, creator-picked
-  28 Dec 2026) — reuse it in every video, no auditions. A second locked
-  alternate voice only if the creator picks one.
+- Narration: **auto-select the locked channel voice `voice-06`** (male,
+  creator-picked 28 Dec 2026) — reuse it in every video, no auditions, no
+  approval ask. A second locked alternate voice only if the creator picks one.
 - Thumbnails: Arena prepares candidates and **picks the winner itself**.
   No A/B request to the creator.
 
-### Step 4 — Recordings (Arena does NOT ask for typing recordings)
+### Step 4 — Code-writing segment (COMPULSORY — every final)
 
-- **Never ask the creator for CodeType/typing recordings.** Finals are
-  output-only (zero code on screen) by default.
-- If the Drive pack already contains recordings (any filenames/speeds),
-  Arena uses/adapts them in the edit. If none exist, Arena renders the
-  output from the code itself (Step 5) — the creator films nothing.
+- **Every final (Long + Short) MUST contain a code-writing/typing segment**
+  showing the shipped code being written, followed by the output payoff.
+  No output-only finals anymore (creator rule, 28 Dec 2026).
+- Source priority: (1) a typing clip already in the Drive pack — use it
+  exactly as-is (any filename/speed/duration), fix speed in the edit;
+  (2) otherwise Arena renders the code-writing animation from the shipped
+  code itself (typing frames of the exact file) — the creator films nothing
+  and is never asked to re-record. Plan the segment against the narration
+  (typing seconds ≈ spoken seconds for that section, presets doc 05 speed
+  formula; speed up/slow down in the edit as needed).
 - Only if a needed output/demo clip is truly missing and cannot be
   rendered does Arena ask once, in one short line. No re-record demands,
-  no speed/duration/naming criteria.
+  no speed/duration/naming criteria for creator clips.
 - If the creator *offers* a demo clip, suggested settings (sizes, fps):
   [`05-presets-and-specs.md`](docs/youtube-workflow/05-presets-and-specs.md) — guidance only.
 
 ### Step 5 — Edit + finals (Arena)
 
-- Arena builds the output segment from the existing Drive recording if
-  present, otherwise from Arena-rendered output frames (finals = output
-  only, zero code), merges it with the locked-channel-voice narration,
+- Arena builds the compulsory code-writing segment (creator Drive clip
+  as-is with speed fixed, otherwise Arena-rendered typing frames of the
+  shipped code), then the output/payoff segment (existing Drive recording
+  or Arena-rendered output frames), merges both with the auto-selected
+  locked-channel-voice narration,
   adds chapter cards + zoom punches (visible edit effort), loudnorms audio,
   and exports specs:
   Long **1920×1080**, Short **1080×1920**, 30 fps, H.264 + **AAC 48 kHz**,

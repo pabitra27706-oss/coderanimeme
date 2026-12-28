@@ -50,12 +50,15 @@ Set everything before anything; do not start Phase 0 until all are true:
 4. Handoff values recorded (doc 08 checklist): exact config paths, expected
    video IDs/count, Gate-3 status = not approved, upload authorization = none,
    secrets-dir **name** only — never contents.
-5. Creator confirmed: finals are output-only (zero code on screen) and
-   land in Drive (never committable media/notes). Arena never requests
-   typing/code recordings — it uses any existing Drive recordings or
-   renders output from code. Narration uses the locked channel voice
-   (`voice-06`, steps.md). The only creator approval stop is watching
-   the finals.
+5. Creator confirmed (28 Dec 2026 rule change): voiceover AUTO-SELECTS
+   the locked channel voice (`voice-06`, steps.md — no audition/approval).
+   A code-writing/typing segment is COMPULSORY in every final (Long +
+   Short), then the output payoff; finals land in Drive (never
+   committable media/notes). Source: any existing Drive typing clip used
+   as-is with speed fixed in the edit (never demand a re-record), else
+   Arena renders the typing animation from the shipped code itself. The
+   creator's last step / only approval stop is watching + approving the
+   exact finals.
 
 ## Drive and folder layout
 

@@ -177,6 +177,8 @@ For each new package, record these values before acting:
   deletion-eligible, and only after the creator confirms the list in chat.
   Before deleting, each pack's history goes to `docs/project-log/<slug>.md`
   (committed + pushed) so the project record carries on after deletion.
+- Voiceover: **auto-select** the locked channel voice (`voice-06`) — no audition/approval (creator rule, 28 Dec 2026).
+- Code-writing segment: **compulsory** in every final (Long + Short) before the output payoff — creator Drive typing clip as-is (speed fixed in edit, never a re-record demand), else Arena-rendered typing from the shipped code.
 - Gate 3 status: **not approved** until the creator explicitly approves the exact
   final media.
 - Upload authorization: **not granted** by this handoff.
