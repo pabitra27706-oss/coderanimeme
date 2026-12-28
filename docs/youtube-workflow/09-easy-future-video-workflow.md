@@ -176,8 +176,10 @@ Stage‑1 token in that directory):
 python3 -m tools.youtube.auth --secrets-dir ~/.coderanimeme-youtube-channel-stage2 --stage2 --phone --consent-only
 ```
 Private-only variant (check in Studio first): same execute **without**
-`--upload-captions/--publish-at/--allow-live-publish`, Stage‑1 secrets dir
-`~/.coderanimeme-youtube-channel`. Use `--publish-now` instead of
+`--upload-captions/--publish-at/--allow-live-publish`, any consented secrets dir works — a Stage‑2 token covers upload-only
+runs too, so the Stage‑2 dir `~/.coderanimeme-youtube-channel-stage2` is
+the one to keep (Stage‑1 dir `~/.coderanimeme-youtube-channel` also works);
+no re-login needed between modes. Use `--publish-now` instead of
 `--publish-at <…>` only when you want immediate publish at that slot
 (the two are mutually exclusive). `publishAt` is RFC‑3339 — Arena converts
 your IST slot (e.g. `17:30 IST = 12:00Z`).

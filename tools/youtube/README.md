@@ -23,11 +23,12 @@ auth → dry-run → private test → real draft. Do not skip the safety gates.
   Combining `--dry-run` with live flags is refused outright in every CLI.
 - Finishing is a separate stage: live processing/thumbnail calls require both
   `--execute` and `--allow-live-finish`, and never imply another upload.
-- Execution uses a saved token with exactly the two initial scopes and never
+- Execution uses a saved token covering the required scopes and never
   starts a new consent flow. A missing, unreadable, expired-unrefreshable, or
-  differently-scoped token requires deliberate re-consent first. (The strict
-  pipeline below is the one exception that can use an exact Stage-2 token —
-  after verifying its scope set before any upload.)
+  under-scoped token requires deliberate re-consent first. A broader
+  deliberately-consented Stage-2 token also satisfies upload-only runs, so
+  one token serves every stage; the pipeline verifies coverage before any
+  upload quota is spent.
 - Duplicate uploads are guarded three ways: a pending attempt marker is saved
   *before* the first upload byte, a per-package run lock refuses concurrent
   runs, and a completed `publish-result.json` (hash-checked) refuses re-runs.

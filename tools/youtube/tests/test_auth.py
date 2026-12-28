@@ -210,6 +210,37 @@ class ManualOAuthTests(unittest.TestCase):
                 with self.assertRaises(AuthError):
                     load_or_consent(secrets_dir, allow_consent=False)
 
+            # A broader deliberately-consented Stage-2 token also satisfies
+            # a narrower Stage-1 (upload-only) request: one token, all runs.
+            stage2_token = types.SimpleNamespace(
+                valid=True,
+                refresh_token=None,
+                scopes=list(STAGE2_SCOPES),
+            )
+            with patch.dict(sys.modules, modules_for(stage2_token)):
+                self.assertIs(
+                    load_or_consent(secrets_dir, allow_consent=False),
+                    stage2_token,
+                )
+                self.assertIs(
+                    load_or_consent(
+                        secrets_dir,
+                        scopes=STAGE2_SCOPES,
+                        allow_consent=False,
+                    ),
+                    stage2_token,
+                )
+
+            # The reverse stays refused: a Stage-1 token never covers a
+            # Stage-2 (publish/captions/playlist) request.
+            with patch.dict(sys.modules, modules_for(exact)):
+                with self.assertRaises(AuthError):
+                    load_or_consent(
+                        secrets_dir,
+                        scopes=STAGE2_SCOPES,
+                        allow_consent=False,
+                    )
+
 
 if __name__ == "__main__":
     unittest.main()

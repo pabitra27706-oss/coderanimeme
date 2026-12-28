@@ -1062,7 +1062,7 @@ def run_pipeline(
         ui.done("Dry-run plan complete — zero API calls made")
         return payload
 
-    # 4. Credential preflight: exact required scopes BEFORE any upload quota.
+    # 4. Credential preflight: token must cover required scopes BEFORE quota.
     ui.stage("Checking saved login")
     secrets_dir = Path(options.secrets_dir).expanduser()  # type: ignore[arg-type]
     required_scopes = _required_scopes(options)
