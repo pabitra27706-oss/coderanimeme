@@ -6,7 +6,9 @@ Copy everything in the box below as your first message in a new chat
 ```text
 Read AGENTS.md fully, then follow docs/youtube-workflow/08-agent-handoff.md.
 Before any video work: run python3 tools/check_boundary.py and do the AGENTS
-preflight (incl. Drive pack count ≤ 20). Also read skill.md,
+preflight (incl. Drive pack count ≤ 20). Also read
+docs/youtube-workflow/00-FULL-WORKFLOW.md (the whole workflow in one file),
+skill.md,
 docs/youtube-workflow/06-drive-and-git.md, and tools/youtube/README.md
 (pipeline section). GitHub holds website files only — all audio, notes,
 video and captions stay in Drive. Ask me for the exact Drive pack and Gate
@@ -19,7 +21,10 @@ never an execute command until I confirm the plan.
 1. `AGENTS.md` — hard rules: GitHub↔Drive boundary, preflight, retention.
 2. `docs/youtube-workflow/08-agent-handoff.md` — handoff values, exclusions,
    one-command pipeline template + creator verification checklist.
-3. `skill.md` — the 9-phase workflow and the 3 gates. **Simple creator-led
+3. `docs/youtube-workflow/00-FULL-WORKFLOW.md` — **the whole workflow in one
+   file (read first)**: every step first-to-last, creator minimum jobs marked
+   ⭐, and a reference to every other doc at its step. Then `skill.md` — the
+   9-phase workflow and the 3 gates. **Simple creator-led
    path (read first): `docs/youtube-workflow/09-easy-future-video-workflow.md`**
    — creator only picks/drops a reference + records typing + Gate-3 watch;
    Arena suggests or copies frame-by-frame and builds the rest, ending with

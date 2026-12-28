@@ -1,5 +1,7 @@
 # 09 — Easy Future Video Workflow (type → Arena builds → 1 Termux command)
 
+> Full first-to-last master file (all steps + every reference): [`00-FULL-WORKFLOW.md`](00-FULL-WORKFLOW.md).
+
 > **The simple path for every future video (Video-008 onwards).**
 > **Your job is only 3 things:** ① pick a concept *or* drop a reference clip ·
 > ② record the typing video and upload it to Drive · ③ watch the finals (Gate 3).
