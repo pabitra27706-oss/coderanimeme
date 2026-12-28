@@ -32,6 +32,13 @@ conversation or workspace.
 - Historical `d6IF_1HrPJc` is complete. Do not upload or finish it again.
 - `watched-both` approval applies only to `real-test-001`; it does not transfer
   to another package or to source JSON automatically.
+- Video-008 (3D Sunflower pair): uploaded privately via the pipeline on
+  28 Dec 2026 and **scheduled** — Long `iHImGe8U9nM`
+  (https://www.youtube.com/watch?v=iHImGe8U9nM) Wed 30 Dec 2026 5:30 PM IST,
+  Short `wwz9rIh1xGc` (https://www.youtube.com/shorts/wwz9rIh1xGc) 6:30 PM IST.
+  Captions uploaded, thumbnails verified, Phase-7 site URLs filled on the
+  branch. Do not upload again. Remaining creator steps are publish-day only:
+  Short Related Video = Long, pin comments, phone CC/AI-disclosure check.
 
 ## Standard workflow for a genuinely new video or pair
 
@@ -114,14 +121,29 @@ package-specific and are never in this document):
    ```
 
    With a Drive pack, add `--package-dir <EXACT_PACKAGE_DIR>` and
-   `--drive-manifest <EXACT_MANIFEST_PATH>` to download the pinned files
-   first; with a manifest instead of a config, use
+   `--drive-manifest-id <EXACT_MANIFEST_DRIVE_ID>` so the pipeline fetches
+   the manifest itself and downloads the pinned files first (use
+   `--drive-manifest <EXACT_MANIFEST_PATH>` only for an already-local
+   manifest copy); with a manifest instead of a config, use
    `--manifest <EXACT_MANIFEST_PATH> --output <EXACT_OUTPUT_CONFIG>`.
+   Record the manifest Drive ID in the checklist below. Use separate
+   `long/` / `short/` config directories (per-video result files); both
+   configs may travel in one command. Secrets dir: the Stage-2 folder
+   (`~/.coderanimeme-youtube-channel-stage2`) serves every stage — its token
+   covers upload-only runs too, so no second login is needed between modes.
+   The pipeline prints live progress (stage lines, speed/ETA bars, spinner
+   waits) on stderr; stdout stays JSON. After a successful execute, the
+   creator may run `bash tools/youtube/cleanup_termux.sh` to free phone
+   storage (completed packs only). If earlier uploads were deleted in
+   Studio, start any retry in a fresh Termux package folder — old local
+   records point to dead video IDs.
 4. **Creator verification before running EXECUTE:** plan output shows
    `apiCallsMade: 0`, the expected video count and every expected video ID,
    `stage2Required` matches the approved stages, and the publish mode
    (`keep-private` / `public` / `scheduled`) matches what was approved. If
    anything differs, do not run the execute command — ask the agent to fix it.
+   Live progress on stderr during the run is normal; stdout JSON is the
+   record to paste back.
 5. Even if a wrong command is pasted, the pipeline refuses wrong paths,
    missing/hash-changed files, pending attempts and scope mismatches rather
    than uploading the wrong video. Re-running the *same* execute command
@@ -137,8 +159,11 @@ For each new package, record these values before acting:
 - Manifest path and validation command location.
 - Local Termux paths: `--package-dir` / `--base-dir`, config/manifest/output
   paths exactly as they will appear in the command (never examples).
-- Secrets directory **name** for the approved route (Stage-1 dir, or Stage-2
-  dir when captions/publish/playlist are approved) — never its contents.
+- Secrets directory **name** for the approved route (Stage-2 dir
+  `~/.coderanimeme-youtube-channel-stage2` serves all stages — its token
+  covers upload-only runs too; Stage-1 dir works for upload-only) — never
+  its contents. One-time Stage-2 consent (phone flow) is the only login;
+  re-login only if Google expires/revokes the saved token.
 - Approved pipeline stages: thumbnail on/off, captions yes/no, playlist
   yes/no, publish mode (`keep-private` / `publish-now` / `publish-at`
   `<exact RFC-3339>`), each tied to the creator's explicit approval.

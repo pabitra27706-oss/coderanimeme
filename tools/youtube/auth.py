@@ -32,8 +32,9 @@ DEFAULT_SCOPES: Tuple[str, ...] = (
 # unlocks videos.update (publish/schedule), captions.insert, and
 # playlistItems.insert. It is broader (edit/delete level), so it must never be
 # requested silently online by the Stage-1 upload/finish executors — only via
-# an explicit `--stage2` consent run, and the pipeline verifies the exact
-# scope set before it spends any upload quota.
+# an explicit `--stage2` consent run, and the pipeline verifies the saved
+# token covers the required scope set before it spends any upload quota (a
+# Stage-2 token also satisfies upload-only runs, so one token serves all).
 STAGE2_SCOPES: Tuple[str, ...] = DEFAULT_SCOPES + (
     "https://www.googleapis.com/auth/youtube.force-ssl",
 )
@@ -152,12 +153,19 @@ def _save_credentials(token_path: Path, credentials: Any) -> None:
 
 
 def _scopes_match(credentials: Any, scopes: Sequence[str]) -> bool:
+    """True when the saved token covers at least the required scopes.
+
+    A broader, deliberately-consented token (e.g. Stage-2, which adds
+    youtube.force-ssl) also satisfies narrower runs such as upload-only
+    execution, so one saved token can serve every stage. A token missing
+    any required scope never matches.
+    """
     token_scopes = getattr(credentials, "scopes", None)
     if isinstance(token_scopes, str):
         token_scopes = [token_scopes]
     if token_scopes is None:
         return False
-    return set(token_scopes) == set(scopes)
+    return set(scopes).issubset(set(token_scopes))
 
 
 def load_or_consent(
@@ -174,7 +182,9 @@ def load_or_consent(
     run) does not require the Google packages to be installed. ``manual_flow``
     uses the phone-friendly copied-redirect flow instead of a local listener.
     ``allow_consent=False`` is for upload execution: a missing, invalid, or
-    differently-scoped saved token is refused instead of starting a new flow.
+    under-scoped saved token is refused instead of starting a new flow (a
+    broader deliberately-consented token, e.g. Stage-2, satisfies narrower
+    requests such as upload-only runs).
     """
 
     secrets_dir = Path(secrets_dir).expanduser()

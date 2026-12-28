@@ -27,7 +27,7 @@ except ImportError:  # pragma: no cover - direct script execution
     from config import VideoConfig, build_insert_request
 
 
-DEFAULT_CHUNK_SIZE = 8 * 1024 * 1024  # multiple of the required 256 KiB
+DEFAULT_CHUNK_SIZE = 2 * 1024 * 1024  # multiple of the required 256 KiB; finer chunks keep progress lively
 TRANSIENT_HTTP_STATUSES = frozenset({500, 502, 503, 504})
 SAFE_VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]+$")
 
@@ -101,6 +101,30 @@ def _file_sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _chunk_bytes_sent(progress_obj: Any, file_size: int, chunks_done: int) -> int:
+    """Best-effort uploaded-byte count from a ``next_chunk()`` status value.
+
+    Current googleapiclient returns an int byte count; older versions
+    returned an object with ``.progress()`` (a 0..1 fraction). Anything else
+    falls back to a chunk-count estimate. Never raises.
+    """
+    try:
+        progress_method = getattr(progress_obj, "progress", None)
+        if callable(progress_method):
+            fraction = float(progress_method())
+            if 0.0 <= fraction <= 1.0:
+                return int(fraction * file_size)
+        if isinstance(progress_obj, bool):
+            pass
+        elif isinstance(progress_obj, float) and 0.0 <= progress_obj <= 1.0:
+            return int(progress_obj * file_size)
+        elif isinstance(progress_obj, int) and progress_obj > 0:
+            return min(progress_obj, file_size)
+    except Exception:
+        pass
+    return min(file_size, chunks_done * DEFAULT_CHUNK_SIZE)
+
+
 def upload_private_video(
     service: Any,
     video: VideoConfig,
@@ -109,6 +133,7 @@ def upload_private_video(
     media_factory: Optional[Callable[..., Any]] = None,
     sleep: Callable[[float], None] = time.sleep,
     max_attempts: int = 3,
+    on_progress: Optional[Callable[[int, int], None]] = None,
 ) -> Dict[str, Any]:
     """Insert one validated private video using a resumable media upload.
 
@@ -170,7 +195,7 @@ def upload_private_video(
         if iterations > max_iterations:
             raise UploadError("upload did not complete; inspect Studio before retrying")
         try:
-            _, response = request.next_chunk()
+            chunk_status, response = request.next_chunk()
         except Exception as exc:
             # If no resumable session URI exists, the insert may not have been
             # accepted. Do not repeat it automatically: that could create a
@@ -187,6 +212,16 @@ def upload_private_video(
             retries += 1
             sleep(min(2 ** (retries - 1), 8))
             continue
+        if on_progress is not None:
+            sent = (
+                file_size
+                if response is not None
+                else _chunk_bytes_sent(chunk_status, file_size, iterations)
+            )
+            try:
+                on_progress(sent, file_size)
+            except Exception:
+                pass  # progress display must never break a live upload
 
     if not isinstance(response, dict):
         raise UploadError("YouTube returned an invalid insert response")
@@ -458,6 +493,7 @@ def _execute_prepared(
     allow_live_upload: bool,
     media_factory: Optional[Callable[..., Any]],
     sleep: Callable[[float], None],
+    on_progress: Optional[Callable[[Any, int, int], None]] = None,
 ) -> None:
     for video in prepared.videos:
         metadata = prepared.file_metadata[video.id]
@@ -477,6 +513,11 @@ def _execute_prepared(
             allow_live_upload=allow_live_upload,
             media_factory=media_factory,
             sleep=sleep,
+            on_progress=(
+                (lambda done, total, _v=video: on_progress(_v, done, total))
+                if on_progress is not None
+                else None
+            ),
         )
         record = make_result_record(
             video,
@@ -506,6 +547,7 @@ def execute_publish(
     service_factory: Optional[Callable[[Any], Any]] = None,
     media_factory: Optional[Callable[..., Any]] = None,
     sleep: Callable[[float], None] = time.sleep,
+    on_progress: Optional[Callable[[Any, int, int], None]] = None,
 ) -> Dict[str, Any]:
     """Execute validated private inserts and save non-secret result records.
 
@@ -524,6 +566,7 @@ def execute_publish(
             allow_live_upload=allow_live_upload,
             media_factory=media_factory,
             sleep=sleep,
+            on_progress=on_progress,
         )
         return prepared.result
     finally:
@@ -540,6 +583,7 @@ def execute_publish_batch(
     service_factory: Optional[Callable[[Any], Any]] = None,
     media_factory: Optional[Callable[..., Any]] = None,
     sleep: Callable[[float], None] = time.sleep,
+    on_progress: Optional[Callable[[Any, int, int], None]] = None,
 ) -> Dict[Path, Dict[str, Any]]:
     """Preflight and upload multiple config packages in one authorized call.
 
@@ -596,6 +640,7 @@ def execute_publish_batch(
                     allow_live_upload=allow_live_upload,
                     media_factory=media_factory,
                     sleep=sleep,
+                    on_progress=on_progress,
                 )
             except Exception as exc:
                 # Earlier configs have already written their own atomic results.

@@ -499,6 +499,7 @@ def execute_finish(
     max_polls: int = DEFAULT_MAX_POLLS,
     poll_interval: float = DEFAULT_POLL_INTERVAL,
     max_attempts: int = DEFAULT_MAX_ATTEMPTS,
+    on_poll: Optional[Callable[[Dict[str, Any]], None]] = None,
 ) -> Dict[str, Any]:
     """Finish one existing upload using injected or lazy Google services."""
     if allow_live_finish is not True:
@@ -550,6 +551,11 @@ def execute_finish(
             raise FinishError(f"processing ended with {reason}")
         _update_record(context, state)
         _save_context(context)
+        if on_poll is not None:
+            try:
+                on_poll(state)
+            except Exception:
+                pass  # progress display must never break finishing
         if state["processingStatus"] == "succeeded":
             break
         if state["privacyStatus"] not in {None, "private"}:

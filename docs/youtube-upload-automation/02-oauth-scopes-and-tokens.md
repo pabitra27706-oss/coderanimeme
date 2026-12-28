@@ -52,6 +52,15 @@ Method facts verified against Google's reference pages (Dec 2026):
 > to publish in Studio. With `youtube.force-ssl` it can also flip `private →
 > public` itself via `videos.update` — see the traps in
 > [04](04-processing-thumbnail-captions-playlist-publish.md).
+>
+> **Implemented reality (28 Dec 2026, `tools/youtube/auth.py`):** the pipeline
+> accepts a saved token whose scopes **cover** the required set (superset
+> allowed), so the single deliberately-consented Stage-2 token serves
+> upload-only runs too — one secrets folder, no re-login between modes.
+> Tokens missing a required scope still refuse before any quota is spent.
+> Re-login is needed only if Google expires/revokes the refresh token
+> (personal-mode apps have no 7-day expiry — see §2/§4), the token file is
+> deleted, or a broader scope set is requested for the first time.
 
 ## 2. Personal vs External/Testing vs Production — token lifetime
 

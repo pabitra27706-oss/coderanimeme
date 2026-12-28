@@ -63,17 +63,19 @@ try:
         load_publish_config,
     )
     from .drive_validate import ValidationError as DriveValidationError
-    from .drive_validate import download_package
+    from .drive_validate import download_package, fetch_manifest
     from .finish import FinishError, execute_finish, prepare_finish
     from .prepare_batch import PrepareError, prepare_batch
+    from .progress import ProgressUI
     from .upload import UploadError, execute_publish, publish_result_path
 except ImportError:  # pragma: no cover - direct script execution
     from auth import DEFAULT_SCOPES, STAGE2_SCOPES, AuthError, load_or_consent  # type: ignore
     from config import ConfigValidationError, VideoConfig, load_publish_config  # type: ignore
     from drive_validate import ValidationError as DriveValidationError  # type: ignore
-    from drive_validate import download_package  # type: ignore
+    from drive_validate import download_package, fetch_manifest  # type: ignore
     from finish import FinishError, execute_finish, prepare_finish  # type: ignore
     from prepare_batch import PrepareError, prepare_batch  # type: ignore
+    from progress import ProgressUI  # type: ignore
     from upload import UploadError, execute_publish, publish_result_path  # type: ignore
 
 
@@ -96,6 +98,8 @@ class PipelineOptions:
     output_config: Optional[Path] = None
     package_dir: Optional[Path] = None
     drive_manifest: Optional[Path] = None
+    drive_manifest_id: Optional[str] = None
+    progress: bool = True
     base_dir: Path = Path(".")
     gate3_approved: bool = False
     execute: bool = False
@@ -279,6 +283,18 @@ def validate_options(options: PipelineOptions) -> List[str]:
         )
     if options.drive_manifest is not None and options.package_dir is None:
         errors.append("--package-dir is required with --drive-manifest")
+    if options.drive_manifest_id is not None:
+        if not isinstance(options.drive_manifest_id, str) or not options.drive_manifest_id.strip():
+            errors.append("--drive-manifest-id must be a non-empty Drive file ID")
+        if options.package_dir is None:
+            errors.append("--package-dir is required with --drive-manifest-id")
+        if options.drive_manifest is not None:
+            errors.append(
+                "choose either --drive-manifest-id (fetch the manifest from "
+                "Drive) or --drive-manifest (local copy), not both"
+            )
+    if type(options.progress) is not bool:
+        errors.append("progress must be boolean")
     if type(options.max_polls) is not int or options.max_polls <= 0:
         errors.append("max_polls must be a positive integer")
     if (
@@ -967,8 +983,10 @@ def _plan_payload(
 # --------------------------------------------------------------------------
 
 
-def _default_downloader(package_dir: Path, manifest_path: Path) -> None:
-    download_package(package_dir, manifest_path)
+def _default_downloader(
+    package_dir: Path, manifest_path: Path, progress: Any = None
+) -> None:
+    download_package(package_dir, manifest_path, progress)
 
 
 def _default_credentials_loader(secrets_dir: Path, scopes: Sequence[str]) -> Any:
@@ -991,6 +1009,7 @@ def run_pipeline(
     media_factory: Optional[Callable[..., Any]] = None,
     sleep: Callable[[float], None] = time.sleep,
     downloader: Optional[Callable[[Path, Path], None]] = None,
+    progress_ui: Optional[ProgressUI] = None,
 ) -> Dict[str, Any]:
     """Run (or plan) the strict pipeline. Returns JSON-safe summary dict."""
     errors = validate_options(options)
@@ -998,14 +1017,30 @@ def run_pipeline(
         raise PipelineError("\n".join(errors), exit_code=2)
     now = _now_utc(options)
     base_dir = Path(options.base_dir).expanduser().resolve()
+    ui = progress_ui if progress_ui is not None else ProgressUI(
+        enabled=options.progress
+    )
 
     # 1. Optional Drive download (pinned, hashed) — same rules as drive_validate.
-    if options.drive_manifest is not None:
+    #    --drive-manifest-id first fetches the manifest itself from Drive, so
+    #    the creator needs no manual curl/copy step before running.
+    fetch_via_drive_id = options.drive_manifest_id is not None
+    if fetch_via_drive_id or options.drive_manifest is not None:
+        package_dir = Path(options.package_dir).expanduser().resolve()  # type: ignore[arg-type]
         try:
-            (downloader or _default_downloader)(
-                Path(options.package_dir).expanduser().resolve(),  # type: ignore[arg-type]
-                Path(options.drive_manifest).expanduser(),
-            )
+            if fetch_via_drive_id:
+                ui.stage("Fetching manifest from Drive")
+                manifest_path = fetch_manifest(
+                    options.drive_manifest_id, package_dir, ui  # type: ignore[arg-type]
+                )
+            else:
+                manifest_path = Path(options.drive_manifest).expanduser()  # type: ignore[arg-type]
+            ui.stage("Downloading package from Drive (pinned + SHA-256 verified)")
+            if downloader is not None:
+                downloader(package_dir, manifest_path)
+            else:
+                _default_downloader(package_dir, manifest_path, ui)
+            ui.done("Drive package ready")
         except (DriveValidationError, OSError, ValueError) as exc:
             raise PipelineError(_safe_error(exc), exit_code=2) from exc
 
@@ -1023,9 +1058,12 @@ def run_pipeline(
     )
 
     if not options.execute:
-        return _plan_payload(options, packages, states, now)
+        payload = _plan_payload(options, packages, states, now)
+        ui.done("Dry-run plan complete — zero API calls made")
+        return payload
 
-    # 4. Credential preflight: exact required scopes BEFORE any upload quota.
+    # 4. Credential preflight: token must cover required scopes BEFORE quota.
+    ui.stage("Checking saved login")
     secrets_dir = Path(options.secrets_dir).expanduser()  # type: ignore[arg-type]
     required_scopes = _required_scopes(options)
     try:
@@ -1042,6 +1080,7 @@ def run_pipeline(
         raise PipelineError(_safe_error(exc)) from exc
     if service is None:
         raise PipelineError("no YouTube service was created")
+    ui.done("Login ready — scopes verified")
 
     def injected_credentials(_path: Path) -> Any:
         return credentials
@@ -1094,6 +1133,7 @@ def run_pipeline(
         entry["failedStage"] = stage
         entry["error"] = _safe_error(exc)
         save_state()
+        ui.fail(f"{video_id} · {stage}", _safe_error(exc))
         return PipelineError(
             f"pipeline stopped at stage '{stage}' for {video_id}: "
             f"{_safe_error(exc)}; state saved in {result_path} — fix the cause "
@@ -1106,6 +1146,8 @@ def run_pipeline(
         if not new_videos:
             continue
         try:
+            for video in new_videos:
+                ui.stage(f"Uploading {video.id} (private, resumable)")
             execute_publish(
                 config_path,
                 new_videos,
@@ -1115,8 +1157,15 @@ def run_pipeline(
                 credentials_loader=injected_credentials,
                 service_factory=injected_service,
                 media_factory=media_factory,
-                sleep=sleep,
+                sleep=lambda s: ui.wait(
+                    s, "Uploading — retrying after a network hiccup", sleeper=sleep
+                ),
+                on_progress=lambda _video, done, total: ui.bytes_bar(
+                    f"Uploading {_video.id}", done, total
+                ),
             )
+            for video in new_videos:
+                ui.done(f"Uploaded {video.id}")
         except (UploadError, AuthError, OSError) as exc:
             raise fail(new_videos[0].id, "uploaded", exc) from exc
         except Exception as exc:
@@ -1177,6 +1226,29 @@ def run_pipeline(
                         options.apply_thumbnail
                         and record.get("thumbnailApplied") is not True
                     )
+                    ui.stage(f"Processing {video.id} on YouTube")
+
+                    def _on_poll(state: Dict[str, Any]) -> None:
+                        prog = state.get("processingProgress") or {}
+                        parts_done = prog.get("partsProcessed")
+                        parts_total = prog.get("partsTotal")
+                        if type(parts_total) is int and parts_total > 0:
+                            ui.bar(
+                                f"Processing {video.id}",
+                                parts_done if type(parts_done) is int else 0,
+                                parts_total,
+                                suffix=(
+                                    f"parts {parts_done}/{parts_total}"
+                                    if type(parts_done) is int
+                                    else ""
+                                ),
+                            )
+                        else:
+                            ui.info(
+                                f"Processing {video.id}: "
+                                f"{state.get('processingStatus') or 'waiting'}…"
+                            )
+
                     execute_finish(
                         context,
                         allow_live_finish=True,
@@ -1185,11 +1257,17 @@ def run_pipeline(
                         credentials_loader=injected_credentials,
                         service_factory=injected_service,
                         media_factory=media_factory,
-                        sleep=sleep,
+                        sleep=lambda secs, _id=video.id: ui.wait(
+                            secs, f"Processing {_id} on YouTube", sleeper=sleep
+                        ),
                         max_polls=options.max_polls,
                         poll_interval=options.poll_interval,
                         max_attempts=options.max_attempts,
+                        on_poll=_on_poll,
                     )
+                    ui.finish_bar(f"Processing {video.id}")
+                    if apply_thumb:
+                        ui.done(f"Thumbnail set + verified for {video.id}")
                     record = _read_publish_record(config_path, video.id)
                     if record.get("processingStatus") != "succeeded":
                         raise PipelineError(
@@ -1217,9 +1295,11 @@ def run_pipeline(
                     pass  # resume: already done in a previous run
                 else:
                     try:
+                        ui.stage(f"Uploading captions for {video.id}")
                         caption_info = _ensure_captions(
                             service, video, youtube_id, media_factory
                         )
+                        ui.done(f"Captions done for {video.id}")
                     except PipelineError as exc:
                         raise fail(video.id, "captions", exc) from exc
                     entry["stages"]["captions"] = caption_info
@@ -1241,9 +1321,11 @@ def run_pipeline(
                     publish_at_value = prior.get("publishAt")
                 else:
                     try:
+                        ui.stage(f"Publishing/scheduling {video.id}")
                         publish_info = _ensure_published(
                             service, video, youtube_id, options, now
                         )
+                        ui.done(f"Publish state set for {video.id}")
                     except PipelineError as exc:
                         raise fail(video.id, "publish", exc) from exc
                     entry["stages"]["publish"] = publish_info
@@ -1262,9 +1344,11 @@ def run_pipeline(
                     pass
                 else:
                     try:
+                        ui.stage(f"Adding {video.id} to playlist")
                         playlist_info = _ensure_playlist_item(
                             service, video, youtube_id
                         )
+                        ui.done(f"Playlist done for {video.id}")
                     except PipelineError as exc:
                         raise fail(video.id, "playlist", exc) from exc
                     entry["stages"]["playlist"] = playlist_info
@@ -1380,6 +1464,20 @@ def build_parser() -> argparse.ArgumentParser:
         help="Pinned Drive manifest inside --package-dir (download step)",
     )
     parser.add_argument(
+        "--drive-manifest-id",
+        default=None,
+        help=(
+            "Drive file ID of drive-manifest.json: fetch the manifest itself "
+            "from Drive, then download the pinned package (no manual curl). "
+            "Mutually exclusive with --drive-manifest."
+        ),
+    )
+    parser.add_argument(
+        "--no-progress",
+        action="store_true",
+        help="Disable the stderr progress UI (stage lines + bars)",
+    )
+    parser.add_argument(
         "--base-dir", default=".", help="Base directory for relative paths"
     )
     parser.add_argument(
@@ -1444,6 +1542,8 @@ def options_from_args(args: argparse.Namespace) -> PipelineOptions:
         output_config=Path(args.output) if args.output else None,
         package_dir=Path(args.package_dir) if args.package_dir else None,
         drive_manifest=Path(args.drive_manifest) if args.drive_manifest else None,
+        drive_manifest_id=args.drive_manifest_id,
+        progress=not bool(args.no_progress),
         base_dir=Path(args.base_dir),
         gate3_approved=bool(args.gate3_approved),
         execute=bool(args.execute),

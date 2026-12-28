@@ -137,7 +137,7 @@ def _is_transient_download_error(exc: Exception) -> bool:
     return isinstance(exc, (URLError, HTTPException, ConnectionError, TimeoutError))
 
 
-def _download_file(package_dir: Path, item: Dict[str, Any]) -> Path:
+def _download_file(package_dir: Path, item: Dict[str, Any], progress: Any = None) -> Path:
     destination = _destination(package_dir, item["path"])
     destination.parent.mkdir(parents=True, exist_ok=True)
     url = "https://drive.google.com/uc?" + urlencode(
@@ -164,6 +164,12 @@ def _download_file(package_dir: Path, item: Dict[str, Any]) -> Path:
                             output.write(chunk)
                             digest.update(chunk)
                             size += len(chunk)
+                            if progress is not None:
+                                progress.bytes_bar(
+                                    f"Downloading {destination.name}",
+                                    size,
+                                    item["size"],
+                                )
                     output.flush()
                     os.fsync(output.fileno())
             except (HTTPError, URLError, HTTPException, OSError) as exc:
@@ -364,7 +370,9 @@ def _run_zero_call_validation(package_dir: Path, data: Dict[str, Any], repo: Pat
     print(json.dumps(combined, ensure_ascii=False, indent=2))
 
 
-def download_package(package_dir: Path, manifest_path: Path) -> Dict[str, Any]:
+def download_package(
+    package_dir: Path, manifest_path: Path, progress: Any = None
+) -> Dict[str, Any]:
     """Verify/download every manifest-pinned file; return the manifest.
 
     Shared with pipeline.py so the strict full-automation command can fetch a
@@ -381,9 +389,84 @@ def download_package(package_dir: Path, manifest_path: Path) -> Dict[str, Any]:
             _verify(destination, item["size"], item["sha256"])
     for item in data["files"]:
         destination = _destination(package_dir, item["path"])
-        if not destination.exists():
-            _download_file(package_dir, item)
+        if destination.exists():
+            if progress is not None:
+                progress.info(f"{item['path'].as_posix()} already present (verified)")
+        else:
+            _download_file(package_dir, item, progress)
     return data
+
+
+def fetch_manifest(
+    drive_id: str,
+    package_dir: Path,
+    progress: Any = None,
+    *,
+    timeout: int = 60,
+) -> Path:
+    """Download the pinned manifest itself from Drive into ``package_dir``.
+
+    This is the one bootstrap fetch: the manifest is small, public-readable
+    (``uc?export=download``), and validated with the exact same rules as a
+    local manifest before it is installed as ``drive-manifest.json``. Every
+    file the manifest pins is then downloaded and SHA-256-verified by
+    :func:`download_package`, so a wrong/stale manifest cannot smuggle
+    unverified content in. Refuses (without installing anything) on any
+    network, size, or manifest-shape failure.
+    """
+    if not isinstance(drive_id, str) or not DRIVE_ID.fullmatch(drive_id):
+        raise ValidationError("manifest Drive ID is invalid")
+    package_dir = Path(package_dir).expanduser().resolve()
+    package_dir.mkdir(parents=True, exist_ok=True)
+    url = "https://drive.google.com/uc?" + urlencode(
+        {"export": "download", "id": drive_id}
+    )
+    request = Request(url, headers={"User-Agent": "CoderAnimeMe-Drive-Validator/1.0"})
+    fd, temporary_name = tempfile.mkstemp(prefix=".drive-manifest-", dir=str(package_dir))
+    temporary = Path(temporary_name)
+    try:
+        size = 0
+        try:
+            with os.fdopen(fd, "wb") as output:
+                with urlopen(request, timeout=timeout) as response:
+                    total = 0
+                    try:
+                        headers = getattr(response, "headers", None)
+                        total = int(headers.get("Content-Length") or 0) if headers else 0
+                    except (TypeError, ValueError, AttributeError):
+                        total = 0
+                    while True:
+                        chunk = response.read(64 * 1024)
+                        if not chunk:
+                            break
+                        output.write(chunk)
+                        size += len(chunk)
+                        if size > 5 * 1024 * 1024:
+                            raise ValidationError(
+                                "downloaded manifest exceeds 5 MB; refusing"
+                            )
+                        if progress is not None and total > 0:
+                            progress.bytes_bar("Fetching manifest", size, total)
+                output.flush()
+                os.fsync(output.fileno())
+        except ValidationError:
+            raise
+        except (HTTPError, URLError, HTTPException, OSError) as exc:
+            raise ValidationError(
+                f"could not download the Drive manifest ({type(exc).__name__})"
+            ) from exc
+        # Same manifest rules as a local file before installing anything.
+        _load_manifest(temporary)
+        destination = package_dir / "drive-manifest.json"
+        os.replace(temporary, destination)
+        if progress is not None:
+            progress.done("Fetched drive-manifest.json from Drive")
+        return destination
+    finally:
+        try:
+            temporary.unlink()
+        except OSError:
+            pass
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:

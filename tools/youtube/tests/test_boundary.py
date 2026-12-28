@@ -77,6 +77,7 @@ class BoundaryRulesTest(unittest.TestCase):
         self.assertTrue(self.violations(["notes.md"]))
         self.assertEqual(self.violations(["skill.md"]), [])
         self.assertEqual(self.violations(["START-HERE.md"]), [])
+        self.assertEqual(self.violations(["steps.md"]), [])
         self.assertEqual(self.violations(["docs/youtube-workflow/README.md"]), [])
 
     def test_secrets_and_oversize_fail(self):
