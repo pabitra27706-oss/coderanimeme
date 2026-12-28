@@ -113,6 +113,7 @@ Short version (if you prefer one line):
 | [`../youtube-upload-automation/09-build-plan-and-learning-roadmap.md`](docs/youtube-upload-automation/09-build-plan-and-learning-roadmap.md) | Build history + learning roadmap |
 | [`../youtube-upload-automation/SOURCES.md`](docs/youtube-upload-automation/SOURCES.md) | Cited sources for the automation docs |
 | [`../../tools/youtube/README.md`](tools/youtube/README.md) | Tool-by-tool manual: pipeline, upload, finish, auth, drive_validate, cleanup |
+| [`docs/content-ideas-reference.md`](docs/content-ideas-reference.md) | Future-proof library of 9 coding video pillars + 27 YouTube reference links beyond Turtle |
 | [`../project-log/README.md`](docs/project-log/README.md) | **Deleted Drive packs only** — history that must survive retention deletions |
 | [`../../skill.md`](skill.md) | The original 9-phase workflow (background — old approval stops superseded by Part 2) |
 | [`WORKLOG-2026-12-26.md`](docs/youtube-workflow/WORKLOG-2026-12-26.md) · [`WORKLOG-2026-12-28.md`](docs/youtube-workflow/WORKLOG-2026-12-28.md) | Dated records of what Arena did, in order |

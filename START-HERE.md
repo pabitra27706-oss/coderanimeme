@@ -43,6 +43,8 @@ exact Termux commands. Never assume upload authorization.
    enter Git, 15 GB retention (newest 20 packs, oldest-10 deletion).
 5. `docs/project-log/README.md` — if a deletion is due: log file first,
    commit + push, *then* delete. No log = no deletion.
+6. `docs/content-ideas-reference.md` — future-proof library of 9 coding video
+   pillars and 27 YouTube reference links beyond Python Turtle.
 6. `tools/youtube/README.md` §"Strict full pipeline" — before drafting or
    running any upload command (verify `tools/youtube/pipeline.py` exists in
    this checkout; older checkouts use the staged commands instead).
