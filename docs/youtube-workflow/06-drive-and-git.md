@@ -129,6 +129,13 @@ from prior commit history until/unless the creator orders a history purge.)
   repository checkouts. It has no live-upload flags and never reads OAuth
   credentials. A successful run must show `apiCallsMade: 0` and the expected
   config/video counts; an incomplete result is refused rather than trusted.
+- The pipeline downloads the same pinned files on Termux — and can fetch the
+  manifest itself by Drive file ID (`--drive-manifest-id`), with identical
+  pinning/validation before install and no manual curl/copy step. Progress
+  prints to stderr only (stdout stays JSON). Termux copies are disposable
+  working storage (`~/coderanimeme-<pack>/…`, ~65 MB per pair); after a
+  completed upload, `tools/youtube/cleanup_termux.sh` deletes completed
+  packs only. Drive remains exchange-only — no backups.
 - If the video is already in YouTube Studio, this is validation only. Do not
   upload it again or provide a live-upload command for that package.
 - Keep long and Short configs in separate directories so their result files are

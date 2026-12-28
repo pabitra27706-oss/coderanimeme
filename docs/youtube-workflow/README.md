@@ -27,8 +27,9 @@
 | [01-research-2026.md](01-research-2026.md) | Why the workflow is shaped this way (2025–2026 YouTube research, with sources) |
 | [02-code-writer-verified.md](02-code-writer-verified.md) | Proof Code-writer / CodeType Studio is fixed & live (checked 26 Dec 2026) |
 | [WORKLOG-2026-12-26.md](WORKLOG-2026-12-26.md) | **Everything Arena did today**, in order — what was checked, written, and what is still yours to do |
+| [WORKLOG-2026-12-28.md](WORKLOG-2026-12-28.md) | **28 Dec 2026**: Video-008 uploaded + scheduled, automation round 2 (manifest self-fetch, live progress UI), one-token login, cleanup script, 3-second experiment (built, uploaded twice privately, deleted), docs refresh — and what is still yours |
 | [../youtube-upload-automation/README.md](../youtube-upload-automation/README.md) | **Upload automation and Drive validation (27 Dec 2026)** — staged private-upload tools, offline tests, Google Cloud/OAuth setup, quotas, and Drive download + zero-call validation. Live finishing and publishing remain separate stages |
-| [SCHEDULED-UPLOADS-005-007.md](SCHEDULED-UPLOADS-005-007.md) | **Scheduled-upload plan for Videos 005–007 (7 uploads, 27–29 Dec 2026 IST, long+Shorts together)** — researched posting times + links to each video's copy-paste scheduled pack (titles/descriptions/tags/captions/thumbnails) |
+| [SCHEDULED-UPLOADS-005-007.md](SCHEDULED-UPLOADS-005-007.md) | **Scheduled-upload plan for Videos 005–007 (7 uploads, 27–29 Dec 2026 IST, long+Shorts together)** — researched posting times + links to each video's copy-paste scheduled pack (titles/descriptions/tags/captions/thumbnails) + **008 addendum: uploaded + scheduled Wed 30 Dec 2026 via pipeline** |
 | [07-future-video-pack-playbook.md](07-future-video-pack-playbook.md) | **Playbook for every next video** — exact files/templates to create (brief, code, voice, captions, descriptions, scheduled pack, site entries), attached-Related-Video rule, code-link blank→site-page rule, AAC audio check, QA gates |
 
 ## The 3 approval gates (you stay in control)

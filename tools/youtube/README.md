@@ -317,11 +317,15 @@ never from these examples or a previous chat, and must give the zero-call
 plan command first for the creator to verify (video IDs/count,
 `apiCallsMade: 0`, stage/scope mode) before the execute version.
 
-### One-time Stage-2 setup (only for captions/publish/playlist)
+### One-time Stage-2 setup (recommended for everything; required for captions/publish/playlist)
 
-Private upload + processing + thumbnail need only the Stage-1 token. For
-captions, publishing/scheduling and playlist adds, first do one deliberate
-broader-scope consent (this replaces the token in that secrets directory):
+Private upload + processing + thumbnail need only upload+readonly scopes —
+but a Stage-2 token's scopes include those, and the pipeline accepts any
+saved token covering the required set, so this one consent covers every
+run (upload-only included). For captions, publishing/scheduling and
+playlist adds the Stage-2 scopes are required; do this deliberate
+broader-scope consent once (it replaces any token in that directory) and
+re-login is only needed if Google expires/revokes the token:
 
 ```bash
 python3 -m tools.youtube.auth \
@@ -351,7 +355,7 @@ originals stay in Drive). The plan prints every stage, the required
 scope set, whether
 Stage-2 is needed, and the known quota estimate with `apiCallsMade: 0`.
 
-### Execute the private pipeline (Stage-1 token)
+### Execute the private pipeline (upload-only; any consented token)
 
 ```bash
 python3 -m tools.youtube.pipeline \
@@ -359,7 +363,7 @@ python3 -m tools.youtube.pipeline \
   --base-dir /path/to/package \
   --gate3-approved \
   --execute --allow-live-pipeline \
-  --secrets-dir ~/.coderanimeme-youtube-channel
+  --secrets-dir ~/.coderanimeme-youtube-channel-stage2
 ```
 
 ### Execute with captions + publish (Stage-2 token, every flag explicit)
@@ -386,9 +390,11 @@ Strictness notes:
 - Gate 3 is required on every run (`--gate3-approved` **and** each config's
   `gate3Approved: true`); configs must be private with no `publishAt` — the
   pipeline owns scheduling at its own stage.
-- The exact scope set for the requested stages is verified from the saved
-  token **before** any upload quota is spent; a Stage-1 token with publish
-  flags (or vice versa) refuses at preflight, and no new consent is started.
+- The saved token must **cover** the required scope set for the requested
+  stages, verified **before** any upload quota is spent; a broader Stage-2
+  token also satisfies upload-only runs (one token serves all stages),
+  while an under-scoped token (e.g. a Stage-1 token with publish flags)
+  refuses at preflight, and no new consent is started.
 - Publish uses one `videos.update` of the complete snippet/status parts
   (resending `containsSyntheticMedia` from the approved config, since
   `videos.list` does not return it) and verifies privacy/`publishAt` with a

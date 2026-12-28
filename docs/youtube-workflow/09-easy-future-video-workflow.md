@@ -171,8 +171,8 @@ python3 -m tools.youtube.pipeline \
   --upload-captions --publish-at <RFC3339_IST_TIME> --allow-live-publish \
   --secrets-dir ~/.coderanimeme-youtube-channel-stage2
 ```
-One-time Stage‑2 consent (only for captions/publish/playlist; replaces the
-Stage‑1 token in that directory):
+One-time Stage‑2 consent (do this once — this single token then covers
+every run, upload-only included; no separate Stage‑1 login needed):
 ```bash
 python3 -m tools.youtube.auth --secrets-dir ~/.coderanimeme-youtube-channel-stage2 --stage2 --phone --consent-only
 ```
@@ -185,12 +185,21 @@ no re-login needed between modes. Use `--publish-now` instead of
 (the two are mutually exclusive). `publishAt` is RFC‑3339 — Arena converts
 your IST slot (e.g. `17:30 IST = 12:00Z`).
 
-Safety behaviour: scope set verified *before* quota is spent · uploads start
+Safety behaviour: saved token must cover the required scopes, verified *before* quota is spent · uploads start
 private · thumbnail set only after processing succeeds · resume-safe —
 re-running the **same** command skips finished stages; a failure records the
 stage in `pipeline-result.json` (fix cause → re-run same command) · a leftover
 lock/pending marker means **check Studio first**, never blind-retry ·
 duplicate/collision = refuse.
+
+**c) CLEANUP after a successful execute (frees phone storage):**
+```bash
+bash tools/youtube/cleanup_termux.sh
+```
+Packs download into Termux phone storage (`~/coderanimeme-<pack>/…`, ~65 MB
+per long+Short pair) and stay there for resume safety. This script deletes
+only packs whose pipeline result says completed (it lists sizes and asks
+first); originals stay in Drive. Run it after every finished upload.
 
 **Still manual on release day** (no API for these): set each Short’s
 **Related video** = its long (descriptions already point to the attached

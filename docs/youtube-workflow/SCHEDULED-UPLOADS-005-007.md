@@ -101,6 +101,22 @@ Per upload (~5 min each; full checklist inside each pack):
    `video-005sa.json`, `video-005sb.json`, `video-006.json`, `video-006s.json`, `video-007.json`,
    `video-007s.json`).
 
+## ➕ Addendum — Video-008 pair, Wed 30 Dec 2026 (uploaded + scheduled via pipeline)
+
+Video-008 was **not** Studio-uploaded: on 28 Dec 2026 the pipeline uploaded
+both videos privately (captions + thumbnails verified) and scheduled them:
+
+| Pair day | Upload | Time (IST) | YouTube |
+|---|---|---|---|
+| Wed 30 Dec 2026 | 008 LONG — 3D Sunflower | **5:30 PM IST** | https://www.youtube.com/watch?v=iHImGe8U9nM |
+| Wed 30 Dec 2026 | 008 SHORT — Sways in 3D | **6:30 PM IST** | https://www.youtube.com/shorts/wwz9rIh1xGc |
+
+Phase-7 site URLs are already filled on the branch (`video-008.json`,
+`video-008s.json`). On publish day (30 Dec): set the Short's Related Video =
+the Long, post + pin both comments, phone-check CC + AI disclosure.
+The manual-Studio instructions above remain the route for the still-pending
+005 Short A/B, 006 pair, and 007 pair uploads.
+
 ## Sources
 
 - Buffer (1.8M videos): https://buffer.com/resources/best-time-to-post-on-youtube/

@@ -84,7 +84,7 @@ Built with **vanilla JavaScript**, **modern CSS**, and a **glass-morphism design
 ### 🤖 YouTube Upload Automation (`tools/youtube/`)
 
 - **Strict staged pipeline** — prepare → zero-call validate → private upload → processing/thumbnail → optional captions/publish/playlist → website handoff files, in one resume-safe command after Gate 3
-- **Fail-closed safety** — private-by-default, explicit Gate-3 approval, duplicate-upload guards (pending marker + run lock + result hashes), exact OAuth scope checks, no secrets in Git/Drive
+- **Fail-closed safety** — private-by-default, explicit Gate-3 approval, duplicate-upload guards (pending marker + run lock + result hashes), OAuth scope-coverage checks (one Stage-2 token serves all stages), no secrets in Git/Drive
 - **Offline-tested** — 100+ standard-library tests with fake services; see [`tools/youtube/README.md`](tools/youtube/README.md)
 
 ---

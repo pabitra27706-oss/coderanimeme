@@ -121,6 +121,15 @@ Set everything before anything; do not start Phase 0 until all are true:
   credentials.
 - If the video already exists in YouTube Studio, use download + validation only.
   Do not upload it again or provide a live-upload command for that package.
+- The manifest itself may be fetched by Drive file ID (`--drive-manifest-id`):
+  the same pinning/validation rules apply before anything is installed, and
+  no manual curl/copy step is needed. Progress bars/stage lines print to
+  stderr only (stdout stays JSON).
+- After a run completes successfully, `tools/youtube/cleanup_termux.sh` may
+  delete the Termux pack folders (completed packs only; Drive originals
+  remain). If previously uploaded videos were deleted in YouTube Studio, the
+  local result records point to dead video IDs — use a fresh Termux package
+  folder for any retry; never resurrect old records.
 
 ## YouTube safety
 
@@ -139,8 +148,11 @@ Set everything before anything; do not start Phase 0 until all are true:
 - Pipeline captions/publish/playlist stages require a deliberate Stage-2
   (`youtube.force-ssl`) re-consent token and their own explicit flags
   (`--upload-captions`, `--publish-now`/`--publish-at` +
-  `--allow-live-publish`); the pipeline verifies the exact scope set before
-  spending upload quota. Website files it generates under `site/` are a
+  `--allow-live-publish`); the pipeline verifies the saved token covers the
+  required scope set before spending upload quota — a deliberately consented
+  Stage-2 token also satisfies upload-only runs, so one saved token serves
+  all stages (an under-scoped token still refuses). Website files it
+  generates under `site/` are a
   Phase-7 handoff only — an agent/creator still commits them deliberately.
 
 ## Repository work
