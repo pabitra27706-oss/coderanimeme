@@ -170,6 +170,18 @@ this file overrides Gate 1/Gate 2 wording in older docs):
   Arena the topic ("make a video about X").
 - Arena checks channel fit + hook potential. Basis: [`01-research-2026.md`](docs/youtube-workflow/01-research-2026.md),
   [`07-future-video-pack-playbook.md`](docs/youtube-workflow/07-future-video-pack-playbook.md).
+- **MANDATORY previous-pack check (before brief/instructions/edit):** list the
+  **3 newest completed Drive packs** (root + every subfolder) and copy the
+  **newest pack's structure exactly** — folder layout, file names, where each
+  file type lives. The newest pack is the template; docs never override it.
+  If a doc paragraph conflicts with pack reality, follow the pack and fix
+  the doc in the same session. (Added 28 Dec 2026 after Video-009 missed
+  pack patterns by following stale text.)
+- **Recordings gate (from the newest pack's pattern):** ask for **2 separate
+  code-writing recordings** — landscape 16:9 for the Long, portrait 9:16 for
+  the Short — each typing the **complete code** top→bottom in one take
+  (creator speeds are welcome; Arena fixes speed in the edit, never cuts
+  windows that hide part of the code).
 - Output: agreed topic + format (**long tutorial + clean Short(s)**, pair-day).
 
 ### Step 1 — Brief, hooks, script (Arena decides — no stop)

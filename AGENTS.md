@@ -59,6 +59,11 @@ Set everything before anything; do not start Phase 0 until all are true:
    Arena renders the typing animation from the shipped code itself. The
    creator's last step / only approval stop is watching + approving the
    exact finals.
+6. Previous-pack check done (steps.md Step 0): the 3 newest completed Drive
+   packs inspected; newest pack copied as template (structure + filenames).
+   Code-writing recordings: separate landscape (Long) + portrait (Short)
+   takes, **complete code** each — never one clip stretched/cropped to fake
+   both, never window-cut typing that hides part of the file.
 
 ## Drive and folder layout
 
