@@ -117,6 +117,17 @@ the Long, post + pin both comments, phone-check CC + AI disclosure.
 The manual-Studio instructions above remain the route for the still-pending
 005 Short A/B, 006 pair, and 007 pair uploads.
 
+## ➕ Addendum — Video-009 pair, Fri 1 Jan 2027 (uploaded + scheduled via pipeline)
+
+| Pair day | Upload | Time (IST) | YouTube |
+|---|---|---|---|
+| Fri 1 Jan 2027 | 009 LONG — Neon Petal | **5:30 PM IST** | https://www.youtube.com/watch?v=7f_VezS82gY |
+| Fri 1 Jan 2027 | 009 SHORT — Neon Petal | **5:30 PM IST** (one combined pipeline command) | https://www.youtube.com/shorts/KeIEWdD33gs |
+
+Phase-7 site URLs filled on the branch (`video-009.json`, `video-009s.json`).
+On publish day (1 Jan): set the Short's Related Video = the Long, post + pin
+both comments, phone-check CC + AI disclosure.
+
 ## Sources
 
 - Buffer (1.8M videos): https://buffer.com/resources/best-time-to-post-on-youtube/

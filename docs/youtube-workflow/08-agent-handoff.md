@@ -39,6 +39,13 @@ conversation or workspace.
   Captions uploaded, thumbnails verified, Phase-7 site URLs filled on the
   branch. Do not upload again. Remaining creator steps are publish-day only:
   Short Related Video = Long, pin comments, phone CC/AI-disclosure check.
+- Video-009 (Neon Petal pair): uploaded via the pipeline on 28 Dec 2026 and
+  **scheduled** — Long `7f_VezS82gY`
+  (https://www.youtube.com/watch?v=7f_VezS82gY) Fri 1 Jan 2027 5:30 PM IST,
+  Short `KeIEWdD33gs` (https://www.youtube.com/shorts/KeIEWdD33gs) same slot.
+  Captions uploaded, thumbnails verified, Phase-7 site URLs filled on the
+  branch. Do not upload again. Remaining creator steps are publish-day only:
+  Short Related Video = Long, pin comments, phone CC/AI-disclosure check.
 
 ## Standard workflow for a genuinely new video or pair
 
