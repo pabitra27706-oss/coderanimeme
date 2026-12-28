@@ -1,17 +1,18 @@
 # 🎬 CoderAnimeMe — THE FULL WORKFLOW (first to last, one file)
 
 > **One file for the whole journey**: idea → script → code → recordings →
-> edit → Gate 3 → Drive pack → one Termux command → publish day → website →
+> edit → finals in Drive → ⭐ you watch + approve (the ONLY stop) →
+> Drive pack → one Termux command → publish day → website →
 > 48-hour audit. Every supporting document is referenced at the exact step
 > where it is needed — you never have to hunt for which file to open.
 >
 > **Creator minimum job** (everything else is Arena's): ⭐ pick/drop a
-> reference → ⭐ record demo + typing on your phone → ⭐ watch finals
-> (Gate 3) → ⭐ run 2 Termux commands → ⭐ publish-day taps (Related Video,
+> reference → ⭐ record typing clips on your phone → ⭐ watch finals
+> in Drive (your only approval) → ⭐ run 2 Termux commands → ⭐ publish-day taps (Related Video,
 > pin comments) → ⭐ merge the branch when ready.
 >
-> Status snapshot: **28 Dec 2026** · branch `arena/9f8b52c0-coderanimeme`
-> (creator merges later; YouTube scheduling works regardless).
+> Status snapshot: **28 Dec 2026** · merged to `main` (PR #5); new videos
+> start from the latest `main` on a fresh branch.
 
 ---
 
@@ -29,14 +30,20 @@ pack count <= 20). GitHub holds website files only — audio, notes, video
 and captions stay in Drive.
 My referring video is: <abc.mp4 — already uploaded in the new pack's Drive
 01_code folder>   (or write: "no reference file, topic is ___")
-Start a new video by following steps.md. Do Step 0-1 now (topic fit, hook
-options, script) and STOP at Gate 1 for my approval. Never assume Drive
-IDs, approvals or upload authorization — ask me. Give me every Termux
-command exactly; never an execute command until I confirm the plan output.
+Start a new video by following steps.md exactly. ONE-STOP RULE: never
+stop me for script, title, voice or thumbnail approvals — decide those
+yourself (male narration voice by default) and keep going. The ONLY stop
+is after the edit is done and finals are uploaded to Drive: wait for me
+to watch + approve the exact files. Accept my recordings exactly as
+uploaded (any filenames/speeds) — fix typing speed in the edit, never
+ask me to re-record for speed, duration or naming. Keep chat updates
+short: only what you need from me, or a milestone done. Never assume
+Drive IDs or upload authorization — ask me. Give me every Termux command
+exactly; never an execute command until I confirm the plan output.
 ```
 
 Short version (if you prefer one line):
-`Read steps.md and start a new video. Referring video: abc.mp4 (in Drive 01_code). Follow steps.md exactly, stop at Gate 1.`
+`Read steps.md and start a new video. Referring video: abc.mp4 (in Drive 01_code). Follow steps.md exactly — one-stop rule: no script/voice/thumbnail approvals, only stop after finals are in Drive.`
 
 ---
 
@@ -59,7 +66,7 @@ Short version (if you prefer one line):
 |---|---|---|
 | 1 | [`08-agent-handoff.md`](docs/youtube-workflow/08-agent-handoff.md) | Persistent values, completed-package exclusions, command rules — **read first, always** |
 | 2 | [`AGENTS.md`](AGENTS.md) | Hard rules; safety sections override chat memory |
-| 3 | **This file** | Step order + gates |
+| 3 | **This file** | Step order + the one-stop rule |
 | 4 | [`tools/youtube/README.md`](tools/youtube/README.md) §Strict full pipeline | Exact CLI flags, stages, quota behaviour |
 | 5 | [`07-future-video-pack-playbook.md`](docs/youtube-workflow/07-future-video-pack-playbook.md) | Exact files/templates to create per video |
 | 6 | Latest [`WORKLOG-2026-12-28.md`](docs/youtube-workflow/WORKLOG-2026-12-28.md) (and newer) | What already happened; never repeat finished uploads |
@@ -99,13 +106,13 @@ Short version (if you prefer one line):
 | Stage | ⭐ Creator (you) | Arena |
 |---|---|---|
 | Idea | ⭐ Drop a reference video in Drive `01_code/` **or** just name a topic | Research, hook options, script |
-| Script | ⭐ Approve/change the script (Gate 1) | Writes script + shot list |
+| Script | — (Arena decides; correct anytime, never required) | Writes script + shot list, picks title/hook itself |
 | Code | — (read only if curious) | Writes long + Short code files |
-| Voice/thumbnail direction | ⭐ Pick a voice sample + thumbnail direction (Gate 2) — or say "your choice" | Generates voice, thumbnail candidates |
-| Recordings | ⭐ Record the running demo on your phone | Gives exact recording settings |
-| Typing clips | ⭐ Record CodeType typing (long + clean Short code) | Gives preset + clean Short code |
+| Voice/thumbnail | — (Arena picks: male voice default, best thumbnail) | Generates narration + thumbnail candidates, picks winner |
+| Recordings | ⭐ Record typing clips (+ running demo if easy), upload any filenames | Adapts everything in the edit — speeds fixed there, never asks re-records |
+| Typing clips | ⭐ Record CodeType typing (long + clean Short code), any speed | Gives preset + clean Short code; speed-adjusts clips in edit |
 | Edit | — | Merges, chapters, zoom punches, loudnorm, SRT captions, finals |
-| Finals check | ⭐ Watch both finals with sound, approve exact files (Gate 3) | Sets `gate3Approved` only after your approval |
+| Finals check ⭐ THE ONLY STOP | ⭐ Watch both finals with sound, approve exact files | Sets `gate3Approved` only after your approval |
 | Upload pack | — | Builds Drive pack: configs, pinned manifest, share link |
 | Upload | ⭐ Run plan command, paste output · ⭐ run execute command | Verifies plan, stays on standby |
 | Publish day | ⭐ Related Video attach + pin comments + phone check | Provides comment texts in the pack |
@@ -114,11 +121,31 @@ Short version (if you prefer one line):
 
 ---
 
-## PART 2 — THE 3 GATES (never skipped, never inferred)
+## PART 2 — THE ONE STOP (the only time Arena waits for you)
 
-1. **Gate 1 — Script approval.** No voiceover/render before you approve the script.
-2. **Gate 2 — Visual approval.** You pick the voice + thumbnail direction (or delegate: *"your choice"*).
-3. **Gate 3 — Final approval.** You watch every final MP4 **with sound** and approve the exact files. Only then does any upload command exist. The pipeline double-locks this: `--gate3-approved` flag **and** `gate3Approved: true` in each config.
+Creator's rule (28 Dec 2026, replaces the old three-approval stops —
+this file overrides Gate 1/Gate 2 wording in older docs):
+
+- **Script, title, hook, voice, thumbnail: Arena decides and keeps going.**
+  Defaults: male narration voice · Arena picks the strongest thumbnail
+  itself · best title/hook chosen by Arena. Mention each in one line as
+  you go; the creator may correct anytime, but **never wait** for a reply.
+  No voice auditions, no A/B pick requests, no alternatives lists.
+- **Recordings: accept as uploaded.** Any filenames, any typing speed,
+  any reasonable duration. Speed/trim/framing are fixed **in the edit** —
+  never ask the creator to re-record for speed, duration, naming or
+  resolution nits. Only ask again if a needed clip is truly missing or
+  unusable (black/cut-off/never recorded) — one short line, no lecture.
+- **Chat style: short.** Report only (a) what you need from the creator,
+  (b) a milestone done (finals in Drive, with links), (c) a real blocker.
+  No preflight reports, QA lectures, or narrated internal file edits.
+- **THE ONLY STOP — finals approval.** After the edit, finals are uploaded
+  to Drive `03_exports/` and Arena stops: creator watches every final MP4
+  **with sound** and approves the exact files (or describes fixes). Only
+  then does any upload command exist. The pipeline double-locks this:
+  `--gate3-approved` flag **and** `gate3Approved: true` in each config.
+  (Step 8's plan→paste→execute is the creator running commands, not an
+  approval stop — keep it exactly as documented.)
 
 ---
 
@@ -132,11 +159,13 @@ Short version (if you prefer one line):
   [`07-future-video-pack-playbook.md`](docs/youtube-workflow/07-future-video-pack-playbook.md).
 - Output: agreed topic + format (**long tutorial + clean Short(s)**, pair-day).
 
-### Step 1 — Brief, hooks, script (Arena → ⭐ Gate 1 approval)
+### Step 1 — Brief, hooks, script (Arena decides — no stop)
 
-- Arena writes brief + 3–5 hook variants + full script + shot list using
+- Arena writes brief + hook options + full script + shot list using
   [`04-templates.md`](docs/youtube-workflow/04-templates.md); specs basis: [`03-step-by-step.md`](docs/youtube-workflow/03-step-by-step.md), [`skill.md`](skill.md).
-- ⭐ You approve or correct the script. **Nothing is voiced or rendered before this.**
+- Arena picks the title + hook itself and **keeps going** — mention the
+  chosen title in one line. The creator may correct anytime; never wait
+  for approval (the only stop is Step 6).
 
 ### Step 2 — Code (Arena)
 
@@ -148,27 +177,34 @@ Short version (if you prefer one line):
 - Typing tool: CodeType Studio — verified features + channel preset in
   [`02-code-writer-verified.md`](docs/youtube-workflow/02-code-writer-verified.md).
 
-### Step 3 — Voice + thumbnail direction (Arena → ⭐ Gate 2 pick)
+### Step 3 — Voice + thumbnail (Arena picks — no stop)
 
-- Arena generates short voice samples; ⭐ you pick one (reply with the number).
-- Arena prepares thumbnail candidates; ⭐ you pick one — or write
-  *"thumbnail your choice"* and Arena selects.
+- Narration: **male voice by default** (creator preference) — generate it
+  directly, no audition round-trip. Reuse the creator's chosen voice from
+  earlier videos/chat if one was already picked.
+- Thumbnails: Arena prepares candidates and **picks the winner itself**.
+  No A/B request to the creator.
 
 ### Step 4 — Your recordings (⭐ you, on your phone — the only "filming" you do)
 
-Upload both into Drive `02_recordings-from-you/`:
+Upload into Drive `02_recordings-from-you/` — **any filenames, any typing
+speed** (Arena fixes speed/framing in the edit; never re-record for nits):
 
-1. **Demo recording:** run the code and screen-record the output moving
-   (the hook must already move/sway — no still-poster holds).
-2. **Typing recordings:** record yourself typing in CodeType Studio —
+1. **Typing recordings:** record yourself typing in CodeType Studio —
    the long code, and separately the clean Short code.
-- Exact settings (sizes, fps, fonts, speed): [`05-presets-and-specs.md`](docs/youtube-workflow/05-presets-and-specs.md).
-- Tell Arena *"recordings done"* — Arena verifies duration/completeness in Drive.
+2. **Demo recording (if easy):** run the code and screen-record the output
+   moving. If none was recorded, Arena builds the demo segment from its
+   own rendered output frames in Step 5.
+- Suggested settings (sizes, fps, fonts): [`05-presets-and-specs.md`](docs/youtube-workflow/05-presets-and-specs.md) — guidance only, not acceptance criteria.
+- Tell Arena *"uploaded"*. Arena checks silently; only if a clip is truly
+  missing/unusable does it ask once, in one short line.
 
 ### Step 5 — Edit + finals (Arena)
 
-- Arena merges recordings + voice, adds chapter cards + zoom punches
-  (visible edit effort), loudnorms audio, and exports specs:
+- Arena merges recordings + voice, **speed-adjusts typing clips to fit
+  the structure** (uploaded speed is never a reason to bounce the creator),
+  adds chapter cards + zoom punches (visible edit effort), loudnorms audio,
+  and exports specs:
   Long **1920×1080**, Short **1080×1920**, 30 fps, H.264 + **AAC 48 kHz**,
   faststart. (Detail: [`05-presets-and-specs.md`](docs/youtube-workflow/05-presets-and-specs.md), [`07-future-video-pack-playbook.md`](docs/youtube-workflow/07-future-video-pack-playbook.md).)
 - **Captions:** SRT files are built and uploaded via the pipeline
@@ -176,8 +212,9 @@ Upload both into Drive `02_recordings-from-you/`:
   the picture (burned captions must never cover code).
 - Uploads finals to Drive `03_exports/`; Arena QA-checks frames/posters.
 
-### Step 6 — ⭐ Gate 3: you watch + approve
+### Step 6 — ⭐ THE ONLY STOP: you watch finals in Drive + approve
 
+- Finals are in Drive `03_exports/`. Arena stops here (nowhere earlier).
 - Watch each final **with sound on your phone** (Drive app). Reply approving
   the exact files, or describe fixes. Arena sets `gate3Approved` **only after this**.
 
@@ -360,7 +397,7 @@ Full detail: [`05-presets-and-specs.md`](docs/youtube-workflow/05-presets-and-sp
 
 ---
 
-*Creator minimum per video: ⭐ drop reference → ⭐ record demo+typing →
-⭐ Gate 1/2 picks → ⭐ watch finals (Gate 3) → ⭐ 2 Termux commands →
+*Creator minimum per video: ⭐ drop reference → ⭐ record typing clips →
+⭐ watch finals in Drive (the only stop) → ⭐ 2 Termux commands →
 ⭐ publish-day taps → ⭐ merge. Everything else is Arena's job.*
 *CoderAnimeMe — Code. Create. Grow. 🚀*

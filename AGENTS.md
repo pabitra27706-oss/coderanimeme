@@ -43,15 +43,18 @@ Set everything before anything; do not start Phase 0 until all are true:
 
 1. Drive pack folder `CoderAnimeMe - Video-XXX - <slug>` exists (or is being
    created this session) with `01_code/`, `02_recordings-from-you/`,
-   `03_exports/`, `04_upload-package/`; folder renamed once Gate-1 title final.
+   `03_exports/`, `04_upload-package/`; folder renamed once Arena finalizes the title (no approval stop — steps.md).
 2. Current branch confirmed; if the automation route may be used,
    `tools/youtube/pipeline.py` exists in this checkout (else staged commands).
 3. `python3 tools/check_boundary.py` passes on the current tree.
 4. Handoff values recorded (doc 08 checklist): exact config paths, expected
    video IDs/count, Gate-3 status = not approved, upload authorization = none,
    secrets-dir **name** only — never contents.
-5. Creator confirmed: recording plan, Gate-1 approver, and that finals will
-   land in Drive (never committable media/notes).
+5. Creator confirmed: recordings will be uploaded to Drive
+   `02_recordings-from-you/` (Arena accepts them as-is — any filenames/
+   speeds — and adapts in the edit; never bounce the creator for
+   re-records), and that finals will land in Drive (never committable
+   media/notes). The only creator approval stop is watching the finals.
 
 ## Drive and folder layout
 
@@ -133,7 +136,7 @@ Set everything before anything; do not start Phase 0 until all are true:
 
 ## YouTube safety
 
-- Gate 3 requires the creator to watch the final MP4 and explicitly approve it.
+- The only approval stop: the creator watches the final MP4s in Drive and explicitly approves them ("Gate 3") before any upload authorization.
 - Uploads start private. Public visibility, scheduling, publishing, captions,
   thumbnails, Related video, and website updates are separate stages requiring
   their own explicit authorization.
