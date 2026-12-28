@@ -1,0 +1,32 @@
+{
+  "id": "video-010",
+  "title": "Happy New Year 2027 in Python 🎆 | Neon Fireworks Particle Reveal",
+  "description": "Neon fireworks and a particle reveal of HAPPY NEW YEAR 2027, built from pure Python maths with numpy and Pillow. Synthesised firework sound included.",
+  "longDescription": "This neon fireworks show was not drawn by hand, it is built from pure Python maths. Learn how a spark moves (velocity, gravity and drag every frame), how one burst makes a ring of 140 sparks, how to synthesise a firework launch and pop with wave + numpy, and how the sparks gather into HAPPY NEW YEAR 2027. Chapters: 00:00 Setup · 00:14 Sparks · 00:29 Launch Sound · 00:44 The Night Sky · 01:04 Twinkle and Words · 01:17 The Payoff. Grab the full code below, change count=140 or the REVEAL text, and make it yours.",
+  "category": "tutorial",
+  "tags": [
+    "happy new year 2027 python",
+    "neon fireworks python",
+    "python fireworks animation",
+    "pillow python animation",
+    "numpy particle effect",
+    "creative coding",
+    "python tutorial for beginners"
+  ],
+  "thumbnail": "assets/images/videos/video-010/thumbnail-final.jpg",
+  "datePublished": "2027-01-01",
+  "duration": "02:13",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "neon_fireworks.py",
+      "path": "assets/code/video/video-010/neon_fireworks.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-010/neon_fireworks.py"
+    }
+  ]
+}

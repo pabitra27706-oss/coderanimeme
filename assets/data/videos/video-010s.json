@@ -1,0 +1,28 @@
+{
+  "id": "video-010s",
+  "title": "Neon fireworks in Python 🎆 #shorts",
+  "description": "Three, two, one: neon fireworks and a particle reveal of HAPPY NEW YEAR 2027, built in Python with numpy and Pillow.",
+  "category": "short",
+  "tags": [
+    "neon fireworks python shorts",
+    "happy new year 2027",
+    "python coding shorts",
+    "creative coding"
+  ],
+  "thumbnail": "assets/images/videos/video-010/thumbnail-short.jpg",
+  "datePublished": "2027-01-01",
+  "duration": "00:27",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "neon-fireworks-short.py",
+      "path": "assets/code/video/video-010/short/neon-fireworks-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-010/short/neon-fireworks-short.py"
+    }
+  ]
+}
