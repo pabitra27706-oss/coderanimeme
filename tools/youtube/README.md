@@ -343,9 +343,12 @@ python3 -m tools.youtube.pipeline \
 run; add `--package-dir … --drive-manifest-id <ID>` to fetch the manifest
 itself from Drive and download the pinned Drive package (or
 `--drive-manifest …` for an already-local manifest copy). A stderr
-progress UI (stage lines + download/upload/processing bars) runs by
-default; `--no-progress` disables it
-package first.) The plan prints every stage, the required scope set, whether
+progress UI (stage lines + download/upload/processing bars, live speed
+and ETA, spinner waits) runs by default; `--no-progress` disables it.
+After uploads finish, `bash tools/youtube/cleanup_termux.sh` frees phone
+storage by deleting only completed pack folders (confirm-first;
+originals stay in Drive). The plan prints every stage, the required
+scope set, whether
 Stage-2 is needed, and the known quota estimate with `apiCallsMade: 0`.
 
 ### Execute the private pipeline (Stage-1 token)
