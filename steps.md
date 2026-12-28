@@ -350,6 +350,27 @@ CoderAnimeMe - Video-00X - <Topic>/
 
 ### Step 8 — ⭐ One Termux command ×2 (plan, then execute)
 
+**Prevention checklist (from the Video-009 upload errors, 28 Dec 2026 — full
+playbook in the newest pack's Drive `agent-note.txt`, "TERMUX UPLOAD
+PLAYBOOK"; copy it into the next pack's root note):**
+1. **Sharing first:** before sending any command, Arena verifies Drive
+   permissions on the manifest + `03_exports` include anyone/Reader —
+   otherwise the manifest fetch returns a sign-in HTML page
+   ("manifest cannot be read as JSON"). Only creator ask: the one Drive
+   tap (Anyone with the link → Reader), then Restricted again after.
+2. **Config layout:** configs must sit in separate `long/` / `short/`
+   folders or their `publish-result.json` files collide. Future packs:
+   manifest paths already separate. Flat packs: Arena includes the
+   `mkdir` + `cp` preamble in the creator's copy-paste block and points
+   `--config` at the subfolder copies (`--base-dir` stays package root).
+3. **`publishAt=None` after successful upload/thumb/captions** = read-back
+   lag (schedule usually already set). Creator checks Studio once, then
+   re-runs the *same* execute command **once** (resume-safe, completed
+   stages skipped). Identical error again → stop, screenshot Studio;
+   never loop retries or delete result files/locks.
+4. One combined execute = both videos share the same `--publish-at`
+   slot; differing Long/Short slots need per-config executes.
+
 On your phone in Termux (repo pulled to the current branch):
 
 **a) PLAN — zero API calls, downloads + validates everything:**
