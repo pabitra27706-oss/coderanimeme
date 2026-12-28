@@ -23,6 +23,12 @@
 
 ---
 
+## ✅ AGENT TO-DO LIST (4 Phases — Mandatory File)
+
+**First action on every new video:** copy [`docs/youtube-workflow/AGENT-TODO.md`](docs/youtube-workflow/AGENT-TODO.md) into the root of the new Drive video pack (`CoderAnimeMe - Video-XXX - <slug>/AGENT-TODO.md`). Tick every step `[x]` right after completing it, and run the **Stop/Ask Check** before ending each step.
+
+---
+
 ## ▶️ HOW TO START A NEW VIDEO — paste this prompt in a new chat
 
 Copy the block below, fill the two blanks, and send it. The agent then reads
