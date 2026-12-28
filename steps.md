@@ -265,6 +265,10 @@ pattern (measured from Video-008's final file) is mandatory for every Long:
 - **Build:** per-segment renders (typing via `trim` filter — never output-seek,
   never demuxer-copy concat) + filter-concat + looped banner overlay. Verify every
   segment's duration before concat; a 261-byte segment once silently broke v4's build.
+- **SHORT pattern (from Video-008S):** ~2 s output flash → COMPLETE portrait typing
+  at montage speed (≈4–6×, whole short-code file passes on screen) → output payoff
+  ending on the complete flower. Portrait pink banner on everything; narration
+  keeps natural sentence pauses (0.4–0.7 s, NOT tightened); same mono −14 LUFS spec.
 - **QC before upload:** contact sheet + card/boundary frames viewed, chapter
   timestamps in description = card/speech starts, SRT cues = final audio timings.
 
