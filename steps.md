@@ -235,7 +235,7 @@ this file overrides Gate 1/Gate 2 wording in older docs):
   shipped code), then the output/payoff segment (existing Drive recording
   or Arena-rendered output frames), merges both with the auto-selected
   locked-channel-voice narration,
-  adds chapter cards + zoom punches (visible edit effort), loudnorms audio,
+  adds chapter cards exactly like the newest approved final (see FINAL EDIT PATTERN under Step 6), loudnorms audio,
   and exports specs:
   Long **1920×1080**, Short **1080×1920**, 30 fps, H.264 + **AAC 48 kHz**,
   faststart. (Detail: [`05-presets-and-specs.md`](docs/youtube-workflow/05-presets-and-specs.md), [`07-future-video-pack-playbook.md`](docs/youtube-workflow/07-future-video-pack-playbook.md).)
@@ -243,6 +243,30 @@ this file overrides Gate 1/Gate 2 wording in older docs):
   (`--upload-captions`) so YouTube CC provides them — **not** burned into
   the picture (burned captions must never cover code).
 - Uploads finals to Drive `03_exports/`; Arena QA-checks frames/posters.
+
+#### FINAL EDIT PATTERN — copy the newest approved final exactly (Video-008, codified 28 Dec 2026)
+
+Video-009 v1–v3 failed by inventing overlays and squeezing typing at 2.5×. The approved
+pattern (measured from Video-008's final file) is mandatory for every Long:
+- **Structure:** ~2.7 s output flash → CUT to typing (the COMPLETE file, semantic
+  sections per chapter) → CUT to output payoff during the final chapter's narration.
+- **Chapter cards:** hard CUT to a black card during a **1.42 s narration breath**
+  (silence) before chapters 2…N−1: pink pill `CHAPTER N`, big white bold title,
+  small output-still icon. NO card before the payoff chapter.
+- **Persistent pink banner** top-center (`<TITLE> IN PYTHON`) on EVERYTHING —
+  typing, cards, flash, payoff. Nothing else is burned in: **no burned subtitles,
+  no chapter pills, no info panels, no end cards.** Captions ride in the SRT only.
+- **Narration sized to the typing, not vice versa:** on-screen typing ≈60 chars/s
+  (segment speed 1.3–1.7× the creator's take). Clean the audio like 008: sentence
+  joins tightened to 0.12 s, internal pauses >0.28 s cut down, chapters separated
+  by exactly the 1.42 s card breath. QC: silence ≥0.35 s may occur ONLY at cards.
+- **Audio spec:** mono 48 kHz, loudnorm −14 LUFS (TP −1, two-pass linear), AAC 192k.
+  Verify the FINAL file measures ≈−14.5±0.5 LUFS with TP ≈−1.
+- **Build:** per-segment renders (typing via `trim` filter — never output-seek,
+  never demuxer-copy concat) + filter-concat + looped banner overlay. Verify every
+  segment's duration before concat; a 261-byte segment once silently broke v4's build.
+- **QC before upload:** contact sheet + card/boundary frames viewed, chapter
+  timestamps in description = card/speech starts, SRT cues = final audio timings.
 
 ### Step 6 — ⭐ THE ONLY STOP: you watch finals in Drive + approve
 
