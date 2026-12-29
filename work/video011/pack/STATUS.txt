@@ -1,0 +1,83 @@
+Video-011 - A* vs Dijkstra Maze Race
+Folder date: Jan 1 (Long 4:30 PM IST + Short 5:30 PM IST)
+Status date: 2026-12-29 | Revision: #1 | Gate 5: PENDING creator recording
+(proof images in pack root - recording a version = approved;
+not recording = revise + fresh proofs, loop until recorded)
+
+DELIVERABLES
+LONG version (landscape 1280x720 canvas in code):
+[x] maze_race.py + maze_race.txt uploaded to 01_code/ (.txt = identical paste copy)
+[x] SHA-256 (maze_race.py): 1c1cf27a339a18e2c6ce296926fbef8990de058c1d29b2122f2a8c686f581df0
+[x] Gate 1 syntax PASS (py_compile, zero errors)
+[x] Gate 2 runtime PASS (full headless run, no exceptions, 2223 frames)
+[x] Gate 3 output/accuracy PASS (see below)
+[x] Gate 4 motion PASS (see below)
+[x] proof-long-01..04.png in pack ROOT (frames 90 / 770 / 890 / 2140 from running code)
+[ ] Gate 5: creator recorded / revision #1 pending
+
+SHORT version (portrait 720x1280 canvas in code, designed for portrait):
+[x] maze-race-short.py + maze-race-short.txt uploaded to 01_code/ (.txt = identical paste copy)
+[x] SHA-256 (maze-race-short.py): 79652bcf25f5e70a1a43f51b8abefd3fee4662a86492d859b17c4ffee0c23a19
+[x] Gate 1 syntax PASS (py_compile, zero errors)
+[x] Gate 2 runtime PASS (full headless run, no exceptions, 506 frames)
+[x] Gate 3 output/accuracy PASS (see below)
+[x] Gate 4 motion PASS (see below)
+[x] proof-short-01..04.png in pack ROOT (frames 15 / 170 / 300 / 440 from running code)
+[ ] Gate 5: creator recorded / revision #1 pending
+
+SHARED:
+[x] recording-instructions.md uploaded to 01_code/ (both versions, hashes inside)
+[x] Correct Video-011 folder, no folders renamed/moved/deleted
+[x] Fixed seeds (Long races: 11, 23 - Short: 42). No interaction, no pygame,
+    no installs, no external assets. Creator never runs/tests/debugs.
+
+GATE 3 ACCURACY (independent BFS check in validator):
+- Long race 1 (seed 11, 21x13, 273 cells): Dijkstra visited 254 cells,
+  A* visited 103 cells (saved 151). Both paths valid, identical, and
+  BFS-shortest (34 steps).
+- Long race 2 (seed 23, 21x13): Dijkstra 273, A* 124 (saved 149).
+  Both paths valid, identical, BFS-shortest (36 steps).
+- Short (seed 42, 9x13, 117 cells): Dijkstra 114, A* 63 (saved 51).
+  Both paths valid, identical, BFS-shortest (20 steps).
+- Mazes fully connected (every cell reachable); solver orders have no
+  duplicates and end at the goal. Displayed savings (151 / 149 / 51)
+  are computed from the actual orders in code.
+- Proof sizes exact: Long 1280x720, Short 720x1280. Pixel std 52-80
+  (non-blank). Colour counts rise correctly across stages (e.g. Short
+  mint path pixels 2950 -> 3053 -> 10841 -> 18399).
+
+GATE 4 MOTION (mean absolute pixel difference, MAD):
+- Long proof pairs: 01->02 MAD 29.09, 02->03 MAD 2.32 (mint sprint
+  line drawn over the same maze - small area, clearly visible stage
+  change; mint pixels 2671 -> 11058), 03->04 MAD 23.39.
+- Short proof pairs: 01->02 MAD 22.69, 02->03 MAD 9.27,
+  03->04 MAD 3.01 (burst particles/rings/banner over finished maze).
+- Consecutive sampled frames (headless thumbs): Long every 25 frames
+  min MAD 0.472 / mean 2.536; last 10% min 0.481 / mean 6.964.
+  Short every 5 frames min MAD 0.104 / mean 1.624; last 10% min 1.215 /
+  mean 6.933. Motion present in every sampled interval, including the tail.
+- Motion layers: (1) solver fronts filling cells, (2) runner dots
+  travelling/sub-step interpolated, (3) goal star+ring pulse every
+  frame, (4) counter/status text changes, (5) burst confetti falling +
+  growing rings + orbiting sparkles, (6) gold wipe sweep.
+- SHORT TRAP FIX (previous attempt ended static after ~frame 380):
+  this Short paces the A* sprint LATE - ready beat at frames ~250-267,
+  sprint frames ~268-327 of 506 (53-65%), then a PROGRESSING winner
+  burst (confetti waves at frames ~327 / 372 / 417, growing rings,
+  falling particles, banner size stages) runs to frame ~467, then the
+  wipe-loop sweep frames ~468-503. All 4 Short proofs are clearly
+  different stages. Loop check: last frame vs opening frame MAD 0.107
+  (seamless loop back to the complete-maze opening).
+- Runtimes at code pacing: Short 506 frames x 0.05s = ~25s of motion
+  (plus draw time on the recording machine; edit can trim to 20-35s).
+  Long 2223 frames x 0.03s = ~67s of motion plus draw time and the
+  typing segment in edit (full Long take includes typing the code).
+
+NOTES FOR GOVERNOR:
+- Long is 498 lines / Short 469 lines - above the ~180-line guideline.
+  Reason: two complete solvers + maze + two-race Long structure +
+  portrait loop machinery, kept in one standalone file each. Flagging
+  here for the Gate 5 typing-load decision; no code change made
+  silently. Both files are hash-locked as uploaded.
+- Proofs are frames captured from the RUNNING code under a headless
+  turtle shim (same draw calls), never illustrations.

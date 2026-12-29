@@ -1,0 +1,212 @@
+{
+ "gate3_logic": [
+  {
+   "label": "long seed 11",
+   "cells": 273,
+   "connected_all_cells": true,
+   "dijkstra_visited": 254,
+   "astar_visited": 103,
+   "saved": 151,
+   "astar_fewer": true,
+   "orders_end_at_goal": true,
+   "orders_no_duplicates": true,
+   "dijkstra_path_valid": true,
+   "astar_path_valid": true,
+   "path_lengths_equal": true,
+   "path_is_bfs_shortest": true,
+   "paths_identical": true,
+   "bfs_shortest_len_steps": 34
+  },
+  {
+   "label": "long seed 23",
+   "cells": 273,
+   "connected_all_cells": true,
+   "dijkstra_visited": 273,
+   "astar_visited": 124,
+   "saved": 149,
+   "astar_fewer": true,
+   "orders_end_at_goal": true,
+   "orders_no_duplicates": true,
+   "dijkstra_path_valid": true,
+   "astar_path_valid": true,
+   "path_lengths_equal": true,
+   "path_is_bfs_shortest": true,
+   "paths_identical": true,
+   "bfs_shortest_len_steps": 36
+  },
+  {
+   "label": "short seed 42",
+   "cells": 117,
+   "connected_all_cells": true,
+   "dijkstra_visited": 114,
+   "astar_visited": 63,
+   "saved": 51,
+   "astar_fewer": true,
+   "orders_end_at_goal": true,
+   "orders_no_duplicates": true,
+   "dijkstra_path_valid": true,
+   "astar_path_valid": true,
+   "path_lengths_equal": true,
+   "path_is_bfs_shortest": true,
+   "paths_identical": true,
+   "bfs_shortest_len_steps": 20
+  }
+ ],
+ "gate3_4_proofs": {
+  "long": {
+   "proof-long-01-opening.png": {
+    "size": [
+     1280,
+     720
+    ],
+    "size_ok": true,
+    "pixel_std": 56.61,
+    "mean_luminance": 50.43,
+    "unique_colours_sampled": 125,
+    "mint_px": 2570,
+    "orange_px": 16374,
+    "cyan_px": 14236,
+    "gold_px": 8096
+   },
+   "proof-long-02-action.png": {
+    "size": [
+     1280,
+     720
+    ],
+    "size_ok": true,
+    "pixel_std": 77.93,
+    "mean_luminance": 70.96,
+    "unique_colours_sampled": 129,
+    "mint_px": 2671,
+    "orange_px": 210504,
+    "cyan_px": 63947,
+    "gold_px": 7703
+   },
+   "proof-long-03-mid.png": {
+    "size": [
+     1280,
+     720
+    ],
+    "size_ok": true,
+    "pixel_std": 78.67,
+    "mean_luminance": 71.88,
+    "unique_colours_sampled": 141,
+    "mint_px": 11058,
+    "orange_px": 215406,
+    "cyan_px": 57137,
+    "gold_px": 9790
+   },
+   "proof-long-04-final.png": {
+    "size": [
+     1280,
+     720
+    ],
+    "size_ok": true,
+    "pixel_std": 80.47,
+    "mean_luminance": 74.44,
+    "unique_colours_sampled": 136,
+    "mint_px": 16049,
+    "orange_px": 218034,
+    "cyan_px": 68476,
+    "gold_px": 9328
+   },
+   "_pairwise_mad": {
+    "01->02": 29.09,
+    "02->03": 2.32,
+    "03->04": 23.39
+   }
+  },
+  "short": {
+   "proof-short-01-opening.png": {
+    "size": [
+     720,
+     1280
+    ],
+    "size_ok": true,
+    "pixel_std": 52.55,
+    "mean_luminance": 46.6,
+    "unique_colours_sampled": 103,
+    "mint_px": 2950,
+    "orange_px": 11957,
+    "cyan_px": 11502,
+    "gold_px": 8745
+   },
+   "proof-short-02-action.png": {
+    "size": [
+     720,
+     1280
+    ],
+    "size_ok": true,
+    "pixel_std": 72.32,
+    "mean_luminance": 63.34,
+    "unique_colours_sampled": 105,
+    "mint_px": 3053,
+    "orange_px": 122167,
+    "cyan_px": 94831,
+    "gold_px": 7698
+   },
+   "proof-short-03-mid.png": {
+    "size": [
+     720,
+     1280
+    ],
+    "size_ok": true,
+    "pixel_std": 77.11,
+    "mean_luminance": 68.69,
+    "unique_colours_sampled": 112,
+    "mint_px": 10841,
+    "orange_px": 183216,
+    "cyan_px": 86984,
+    "gold_px": 11121
+   },
+   "proof-short-04-final.png": {
+    "size": [
+     720,
+     1280
+    ],
+    "size_ok": true,
+    "pixel_std": 77.7,
+    "mean_luminance": 69.46,
+    "unique_colours_sampled": 112,
+    "mint_px": 18399,
+    "orange_px": 176447,
+    "cyan_px": 85613,
+    "gold_px": 8730
+   },
+   "_pairwise_mad": {
+    "01->02": 22.69,
+    "02->03": 9.27,
+    "03->04": 3.01
+   }
+  }
+ },
+ "gate4_motion": {
+  "long": {
+   "thumb_every_frames": 25,
+   "thumb_frames": [
+    0,
+    2200
+   ],
+   "consecutive_mad_min": 0.472,
+   "consecutive_mad_mean": 2.536,
+   "tail10pct_frames_from": 1980,
+   "tail10pct_mad_min": 0.481,
+   "tail10pct_mad_mean": 6.964,
+   "tail10pct_pairs": 8
+  },
+  "short": {
+   "thumb_every_frames": 5,
+   "thumb_frames": [
+    0,
+    505
+   ],
+   "consecutive_mad_min": 0.104,
+   "consecutive_mad_mean": 1.624,
+   "tail10pct_frames_from": 454,
+   "tail10pct_mad_min": 1.215,
+   "tail10pct_mad_mean": 6.933,
+   "tail10pct_pairs": 10,
+   "loop_last_vs_opening_mad": 0.107
+  }
+ }
+}
