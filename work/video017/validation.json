@@ -1,0 +1,121 @@
+{
+ "num": "017",
+ "hash_long": "965e0d062976f252b7ca13a84864fd45f8208c51f40a73cc9d96e073a772ea77",
+ "hash_short": "c99f2bd314f440fc474a39db7dc8c9e5ec9c857d0a5cc0b71e755a0cdadd0f2a",
+ "logic": {
+  "long samples": 256,
+  "long terms kept": 23,
+  "long reconstruction RMS err (star units)": 0.0014,
+  "long reconstruction close": true,
+  "long loop seam err": 0.0,
+  "long loop seamless": true,
+  "long theta_of(0)=0": true,
+  "long theta peaks at FWD": true,
+  "long reverse symmetric": true,
+  "long chain tip on curve err": 0.0,
+  "long chain tip on curve": true,
+  "long forward trace monotonic": true,
+  "short samples": 256,
+  "short terms kept": 23,
+  "short reconstruction RMS err (star units)": 0.0014,
+  "short reconstruction close": true,
+  "short loop seam err": 0.0,
+  "short loop seamless": true,
+  "short theta_of(0)=0": true,
+  "short theta peaks at FWD": true,
+  "short reverse symmetric": true,
+  "short chain tip on curve err": 0.0,
+  "short chain tip on curve": true,
+  "short forward trace monotonic": true
+ },
+ "proofs": {
+  "long": {
+   "proof-long-01-opening.png": {
+    "size_ok": true,
+    "pixel_std": 25.16,
+    "mean": 20.33
+   },
+   "proof-long-02-action.png": {
+    "size_ok": true,
+    "pixel_std": 27.49,
+    "mean": 20.94
+   },
+   "proof-long-03-mid.png": {
+    "size_ok": true,
+    "pixel_std": 29.2,
+    "mean": 21.42
+   },
+   "proof-long-04-final.png": {
+    "size_ok": true,
+    "pixel_std": 26.97,
+    "mean": 20.8
+   },
+   "_pairwise": {
+    "proof-long-01-opening.png->proof-long-02-action.png": 1.08,
+    "proof-long-02-action.png->proof-long-03-mid.png": 0.73,
+    "proof-long-03-mid.png->proof-long-04-final.png": 0.89
+   }
+  },
+  "short": {
+   "proof-short-01-opening.png": {
+    "size_ok": true,
+    "pixel_std": 25.39,
+    "mean": 20.39
+   },
+   "proof-short-02-action.png": {
+    "size_ok": true,
+    "pixel_std": 28.42,
+    "mean": 21.22
+   },
+   "proof-short-03-mid.png": {
+    "size_ok": true,
+    "pixel_std": 30.63,
+    "mean": 21.87
+   },
+   "proof-short-04-final.png": {
+    "size_ok": true,
+    "pixel_std": 27.82,
+    "mean": 21.04
+   },
+   "_pairwise": {
+    "proof-short-01-opening.png->proof-short-02-action.png": 1.34,
+    "proof-short-02-action.png->proof-short-03-mid.png": 0.94,
+    "proof-short-03-mid.png->proof-short-04-final.png": 1.13
+   }
+  }
+ },
+ "thumbs": {
+  "long": {
+   "every": 20,
+   "first": 0,
+   "last": 1180,
+   "consec_min": 0.253,
+   "consec_mean": 0.303,
+   "tail10_min": 0.275,
+   "tail10_mean": 0.32
+  },
+  "short": {
+   "every": 5,
+   "first": 0,
+   "last": 595,
+   "consec_min": 0.266,
+   "consec_mean": 0.31,
+   "tail10_min": 0.28,
+   "tail10_mean": 0.323
+  }
+ },
+ "staged": [
+  "STATUS.txt",
+  "fourier-short.py",
+  "fourier.py",
+  "proof-long-01-opening.png",
+  "proof-long-02-action.png",
+  "proof-long-03-mid.png",
+  "proof-long-04-final.png",
+  "proof-short-01-opening.png",
+  "proof-short-02-action.png",
+  "proof-short-03-mid.png",
+  "proof-short-04-final.png",
+  "recording-instructions.md"
+ ]
+}

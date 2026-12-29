@@ -1,0 +1,34 @@
+{
+  "num": "018",
+  "title": "Lava Lamp",
+  "slug_long": "lava_lamp",
+  "slug_short": "lava-lamp-short",
+  "code_long": "/home/user/coderanimeme/work/video018/lava_lamp.py",
+  "code_short": "/home/user/coderanimeme/work/video018/lava-lamp-short.py",
+  "long_size": [1280, 720],
+  "short_size": [720, 1280],
+  "proof_frames_long": {"proof-long-01-opening.png": 20, "proof-long-02-action.png": 400, "proof-long-03-mid.png": 800, "proof-long-04-final.png": 1150},
+  "proof_frames_short": {"proof-short-01-opening.png": 15, "proof-short-02-action.png": 180, "proof-short-03-mid.png": 380, "proof-short-04-final.png": 560},
+  "sample_long_every": 20,
+  "sample_short_every": 5,
+  "total_long": 1200,
+  "total_short": 600,
+  "checker": "check_logic.py",
+  "logic_lines": [
+    "Blob tides are whole-cycle shaped waves: every blob rises and sinks through a full tide (verified).",
+    "Blobs constrained inside the glass outline at every height (sway scaled by local glass width).",
+    "Bubbles rise with whole-lap speeds: frame FRAMES == frame 0 for blobs and bubbles."
+  ],
+  "motion_lines": [
+    "gooey blobs stretch along their motion and ride slow tides up and down",
+    "tiny bubbles stream upward through the lamp",
+    "rising/sinking counters update every 15 frames"
+  ],
+  "notes": [
+    "Runtimes at code pacing: Long 1200f x 0.03s = ~36s of looped motion plus draw time and typing segment in edit (record the full run). Short 600f x 0.045s = ~27s - within 20-35s, seamless loop."
+  ],
+  "rec_lines": [
+    "- Continuous lava loop (Long 1200 frames, Short 600 frames) - record the full run in one take.",
+    ""
+  ]
+}

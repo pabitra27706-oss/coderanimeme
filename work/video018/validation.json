@@ -1,0 +1,111 @@
+{
+ "num": "018",
+ "hash_long": "248674bfbd484359a6e8419a6c34d8b0d45e75046471c9a11015127511a54508",
+ "hash_short": "c09e707c7e4a5f282db92352fd3c11d30a83860834ece2bbade76bf4bdff89e0",
+ "logic": {
+  "long blob count": 7,
+  "long loop seam max err": 0.0,
+  "long loop seamless": true,
+  "long blobs inside glass": true,
+  "long every blob rides a full tide": true,
+  "long goo moves every sampled frame": true,
+  "long bubble count": 26,
+  "short blob count": 6,
+  "short loop seam max err": 0.0,
+  "short loop seamless": true,
+  "short blobs inside glass": true,
+  "short every blob rides a full tide": true,
+  "short goo moves every sampled frame": true,
+  "short bubble count": 26
+ },
+ "proofs": {
+  "long": {
+   "proof-long-01-opening.png": {
+    "size_ok": true,
+    "pixel_std": 38.23,
+    "mean": 33.8
+   },
+   "proof-long-02-action.png": {
+    "size_ok": true,
+    "pixel_std": 39.31,
+    "mean": 34.26
+   },
+   "proof-long-03-mid.png": {
+    "size_ok": true,
+    "pixel_std": 39.17,
+    "mean": 34.24
+   },
+   "proof-long-04-final.png": {
+    "size_ok": true,
+    "pixel_std": 36.27,
+    "mean": 32.95
+   },
+   "_pairwise": {
+    "proof-long-01-opening.png->proof-long-02-action.png": 4.84,
+    "proof-long-02-action.png->proof-long-03-mid.png": 4.94,
+    "proof-long-03-mid.png->proof-long-04-final.png": 3.47
+   }
+  },
+  "short": {
+   "proof-short-01-opening.png": {
+    "size_ok": true,
+    "pixel_std": 40.12,
+    "mean": 35.37
+   },
+   "proof-short-02-action.png": {
+    "size_ok": true,
+    "pixel_std": 40.05,
+    "mean": 35.3
+   },
+   "proof-short-03-mid.png": {
+    "size_ok": true,
+    "pixel_std": 37.21,
+    "mean": 34.11
+   },
+   "proof-short-04-final.png": {
+    "size_ok": true,
+    "pixel_std": 39.39,
+    "mean": 34.98
+   },
+   "_pairwise": {
+    "proof-short-01-opening.png->proof-short-02-action.png": 6.6,
+    "proof-short-02-action.png->proof-short-03-mid.png": 4.03,
+    "proof-short-03-mid.png->proof-short-04-final.png": 4.61
+   }
+  }
+ },
+ "thumbs": {
+  "long": {
+   "every": 20,
+   "first": 0,
+   "last": 1180,
+   "consec_min": 1.609,
+   "consec_mean": 3.015,
+   "tail10_min": 2.029,
+   "tail10_mean": 2.664
+  },
+  "short": {
+   "every": 5,
+   "first": 0,
+   "last": 595,
+   "consec_min": 1.242,
+   "consec_mean": 2.126,
+   "tail10_min": 1.608,
+   "tail10_mean": 1.837
+  }
+ },
+ "staged": [
+  "STATUS.txt",
+  "lava-lamp-short.py",
+  "lava_lamp.py",
+  "proof-long-01-opening.png",
+  "proof-long-02-action.png",
+  "proof-long-03-mid.png",
+  "proof-long-04-final.png",
+  "proof-short-01-opening.png",
+  "proof-short-02-action.png",
+  "proof-short-03-mid.png",
+  "proof-short-04-final.png",
+  "recording-instructions.md"
+ ]
+}

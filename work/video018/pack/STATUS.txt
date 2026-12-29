@@ -1,0 +1,74 @@
+Video-018 - Lava Lamp
+Folder date: Jan 8 (Long 4:30 PM IST + Short 5:30 PM IST)
+Status date: 2026-12-29 | Revision: #1 | Gate 5: PENDING creator recording
+(proof images in pack root - recording a version = approved;
+not recording = revise + fresh proofs, loop until recorded)
+
+LONG version (landscape 1280x720 canvas in code):
+[x] lava_lamp.py uploaded to 01_code/
+[x] SHA-256 (lava_lamp.py): 248674bfbd484359a6e8419a6c34d8b0d45e75046471c9a11015127511a54508
+[x] Gate 1 syntax PASS (py_compile, zero errors)
+[x] Gate 2 runtime PASS (full headless run, no exceptions, 1200 frames)
+[x] Gate 3 output/accuracy PASS (see below)
+[x] Gate 4 motion PASS (see below)
+[x] proof-long-01-opening.png, proof-long-02-action.png, proof-long-03-mid.png, proof-long-04-final.png in pack ROOT (frames 20, 400, 800, 1150, from running code)
+[ ] Gate 5: creator recorded / revision #1 pending
+
+SHORT version (portrait 720x1280 canvas in code, designed for portrait):
+[x] lava-lamp-short.py uploaded to 01_code/
+[x] SHA-256 (lava-lamp-short): c09e707c7e4a5f282db92352fd3c11d30a83860834ece2bbade76bf4bdff89e0
+[x] Gate 1 syntax PASS (py_compile, zero errors)
+[x] Gate 2 runtime PASS (full headless run, no exceptions, 600 frames)
+[x] Gate 3 output/accuracy PASS (see below)
+[x] Gate 4 motion PASS (see below)
+[x] proof-short-01-opening.png, proof-short-02-action.png, proof-short-03-mid.png, proof-short-04-final.png in pack ROOT (frames 15, 180, 380, 560, from running code)
+[ ] Gate 5: creator recorded / revision #1 pending
+
+SHARED:
+[x] recording-instructions.md uploaded to 01_code/ (hashes inside)
+[x] Correct folder, no folders renamed/moved/deleted
+[x] Fixed seeds in code. No interaction, no pygame, no installs, no external assets.
+
+GATE 3 ACCURACY (validator checks):
+- long blob count: 7
+- long loop seam max err: 0.0
+- long loop seamless: True
+- long blobs inside glass: True
+- long every blob rides a full tide: True
+- long goo moves every sampled frame: True
+- long bubble count: 26
+- short blob count: 6
+- short loop seam max err: 0.0
+- short loop seamless: True
+- short blobs inside glass: True
+- short every blob rides a full tide: True
+- short goo moves every sampled frame: True
+- short bubble count: 26
+- Blob tides are whole-cycle shaped waves: every blob rises and sinks through a full tide (verified).
+- Blobs constrained inside the glass outline at every height (sway scaled by local glass width).
+- Bubbles rise with whole-lap speeds: frame FRAMES == frame 0 for blobs and bubbles.
+Proof image checks:
+Long:
+  proof-long-01-opening.png: size_ok=True pixel_std=38.23 mean=33.8 (frame 20)
+  proof-long-02-action.png: size_ok=True pixel_std=39.31 mean=34.26 (frame 400)
+  proof-long-03-mid.png: size_ok=True pixel_std=39.17 mean=34.24 (frame 800)
+  proof-long-04-final.png: size_ok=True pixel_std=36.27 mean=32.95 (frame 1150)
+  pairwise MAD: {'proof-long-01-opening.png->proof-long-02-action.png': 4.84, 'proof-long-02-action.png->proof-long-03-mid.png': 4.94, 'proof-long-03-mid.png->proof-long-04-final.png': 3.47}
+Short:
+  proof-short-01-opening.png: size_ok=True pixel_std=40.12 mean=35.37 (frame 15)
+  proof-short-02-action.png: size_ok=True pixel_std=40.05 mean=35.3 (frame 180)
+  proof-short-03-mid.png: size_ok=True pixel_std=37.21 mean=34.11 (frame 380)
+  proof-short-04-final.png: size_ok=True pixel_std=39.39 mean=34.98 (frame 560)
+  pairwise MAD: {'proof-short-01-opening.png->proof-short-02-action.png': 6.6, 'proof-short-02-action.png->proof-short-03-mid.png': 4.03, 'proof-short-03-mid.png->proof-short-04-final.png': 4.61}
+
+GATE 4 MOTION (mean absolute pixel difference, MAD):
+Long (landscape):
+  sampled every 20 frames (0..1180): consecutive MAD min 1.609 / mean 3.015; last 10% min 2.029 / mean 2.664
+Short (portrait):
+  sampled every 5 frames (0..595): consecutive MAD min 1.242 / mean 2.126; last 10% min 1.608 / mean 1.837
+Motion layers:
+- gooey blobs stretch along their motion and ride slow tides up and down
+- tiny bubbles stream upward through the lamp
+- rising/sinking counters update every 15 frames
+Proofs are frames captured from the RUNNING code under a headless turtle shim (same draw calls), never illustrations.
+Runtimes at code pacing: Long 1200f x 0.03s = ~36s of looped motion plus draw time and typing segment in edit (record the full run). Short 600f x 0.045s = ~27s - within 20-35s, seamless loop.

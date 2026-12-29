@@ -1,0 +1,33 @@
+{
+  "num": "017",
+  "title": "Fourier Drawing",
+  "slug_long": "fourier",
+  "slug_short": "fourier-short",
+  "code_long": "/home/user/coderanimeme/work/video017/fourier.py",
+  "code_short": "/home/user/coderanimeme/work/video017/fourier-short.py",
+  "long_size": [1280, 720],
+  "short_size": [720, 1280],
+  "proof_frames_long": {"proof-long-01-opening.png": 30, "proof-long-02-action.png": 320, "proof-long-03-mid.png": 560, "proof-long-04-final.png": 950},
+  "proof_frames_short": {"proof-short-01-opening.png": 15, "proof-short-02-action.png": 160, "proof-short-03-mid.png": 280, "proof-short-04-final.png": 470},
+  "sample_long_every": 20,
+  "sample_short_every": 5,
+  "total_long": 1200,
+  "total_short": 600,
+  "checker": "check_logic.py",
+  "logic_lines": [
+    "Star outline fitted by DFT (256 samples, 23 harmonics kept); reconstruction RMS error reported in Gate 3.",
+    "Chain tip verified on the fitted curve; forward-then-reverse trace makes the loop seamless."
+  ],
+  "motion_lines": [
+    "epicycle chain rolls around the centre, tip tracing the gold star",
+    "star-traced percentage climbs then unwinds in reverse half",
+    "faint full-star guide shows what remains to draw"
+  ],
+  "notes": [
+    "Runtimes at code pacing: Long 1200f x 0.03s = ~36s (trace forward, then reverse - that is the loop). Short 600f x 0.045s = ~27s - within 20-35s, seamless loop."
+  ],
+  "rec_lines": [
+    "- The star traces forward then un-traces in reverse (perfect loop by design) - record the full run as-is.",
+    ""
+  ]
+}
