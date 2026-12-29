@@ -1,0 +1,33 @@
+{
+  "num": "012",
+  "title": "Black Hole Accretion Disk",
+  "slug_long": "black_hole",
+  "slug_short": "black-hole-short",
+  "code_long": "/home/user/coderanimeme/work/video012/black_hole.py",
+  "code_short": "/home/user/coderanimeme/work/video012/black-hole-short.py",
+  "long_size": [1280, 720],
+  "short_size": [720, 1280],
+  "proof_frames_long": {"proof-long-01-opening.png": 20, "proof-long-02-action.png": 450, "proof-long-03-mid.png": 900, "proof-long-04-final.png": 1350},
+  "proof_frames_short": {"proof-short-01-opening.png": 15, "proof-short-02-action.png": 180, "proof-short-03-mid.png": 380, "proof-short-04-final.png": 560},
+  "sample_long_every": 25,
+  "sample_short_every": 5,
+  "total_long": 1400,
+  "total_short": 600,
+  "checker": "check_logic.py",
+  "logic_lines": [
+    "Disk brightened for phone readability: elliptical orbit guides + denser particles (Long 260, Short 200), soft blue jet dots, readable photon ring."
+  ],
+  "motion_lines": [
+    "disk particles orbit continuously (inner faster than outer, exceeds 2:1 by orbit count)",
+    "photon ring pulses every frame (whole-cycle sine, loop-seamless)",
+    "jet particles stream from both poles and recycle",
+    "background stars twinkle; orbit counters climb every 20 frames"
+  ],
+  "notes": [
+    "Runtimes at code pacing: Long 1400f x 0.03s = ~42s of looped motion plus draw time and typing segment in edit (record the full run). Short 600f x 0.045s = ~27s - within 20-35s, seamless loop (frame 600 = frame 0 by construction)."
+  ],
+  "rec_lines": [
+    "- Long run is a continuous orbit loop (1400 frames) - record the full run; Short loops seamlessly (600 frames).",
+    ""
+  ]
+}

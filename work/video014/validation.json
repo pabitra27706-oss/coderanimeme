@@ -1,0 +1,119 @@
+{
+ "num": "014",
+ "hash_long": "6da2d32a7e9e2255ae72c58ecb999fd61d0f5dc44239e9e130f4dbd0fc696288",
+ "hash_short": "7ce27e510c161ef2e34f6607f59a436067d78151101d3abee2374e11cc99a4b0",
+ "logic": {
+  "long ball count": 14,
+  "long loop seam max err (px)": 0.0,
+  "long loop seamless": true,
+  "long divider crossings (brute force)": 68,
+  "long all crossings inside gap": true,
+  "long escapes (brute force)": 34,
+  "long escape events (analytic)": 34,
+  "long events match brute force": true,
+  "long max balls in lane at once": 10,
+  "long balls stay inside box": true,
+  "long speeds positive": true,
+  "short ball count": 10,
+  "short loop seam max err (px)": 0.0,
+  "short loop seamless": true,
+  "short divider crossings (brute force)": 20,
+  "short all crossings inside gap": true,
+  "short escapes (brute force)": 10,
+  "short escape events (analytic)": 10,
+  "short events match brute force": true,
+  "short max balls in lane at once": 8,
+  "short balls stay inside box": true,
+  "short speeds positive": true
+ },
+ "proofs": {
+  "long": {
+   "proof-long-01-opening.png": {
+    "size_ok": true,
+    "pixel_std": 40.65,
+    "mean": 26.07
+   },
+   "proof-long-02-action.png": {
+    "size_ok": true,
+    "pixel_std": 40.85,
+    "mean": 26.23
+   },
+   "proof-long-03-mid.png": {
+    "size_ok": true,
+    "pixel_std": 40.59,
+    "mean": 26.06
+   },
+   "proof-long-04-final.png": {
+    "size_ok": true,
+    "pixel_std": 40.98,
+    "mean": 26.23
+   },
+   "_pairwise": {
+    "proof-long-01-opening.png->proof-long-02-action.png": 4.99,
+    "proof-long-02-action.png->proof-long-03-mid.png": 2.96,
+    "proof-long-03-mid.png->proof-long-04-final.png": 5.63
+   }
+  },
+  "short": {
+   "proof-short-01-opening.png": {
+    "size_ok": true,
+    "pixel_std": 41.15,
+    "mean": 26.35
+   },
+   "proof-short-02-action.png": {
+    "size_ok": true,
+    "pixel_std": 41.34,
+    "mean": 26.45
+   },
+   "proof-short-03-mid.png": {
+    "size_ok": true,
+    "pixel_std": 40.91,
+    "mean": 26.25
+   },
+   "proof-short-04-final.png": {
+    "size_ok": true,
+    "pixel_std": 41.23,
+    "mean": 26.4
+   },
+   "_pairwise": {
+    "proof-short-01-opening.png->proof-short-02-action.png": 4.26,
+    "proof-short-02-action.png->proof-short-03-mid.png": 4.05,
+    "proof-short-03-mid.png->proof-short-04-final.png": 4.0
+   }
+  }
+ },
+ "thumbs": {
+  "long": {
+   "every": 20,
+   "first": 0,
+   "last": 1180,
+   "consec_min": 4.818,
+   "consec_mean": 5.171,
+   "tail10_min": 5.067,
+   "tail10_mean": 5.22
+  },
+  "short": {
+   "every": 5,
+   "first": 0,
+   "last": 595,
+   "consec_min": 2.478,
+   "consec_mean": 3.121,
+   "tail10_min": 2.787,
+   "tail10_mean": 3.182
+  }
+ },
+ "staged": [
+  "STATUS.txt",
+  "ball-escape-short.py",
+  "ball_escape.py",
+  "proof-long-01-opening.png",
+  "proof-long-02-action.png",
+  "proof-long-03-mid.png",
+  "proof-long-04-final.png",
+  "proof-short-01-opening.png",
+  "proof-short-02-action.png",
+  "proof-short-03-mid.png",
+  "proof-short-04-final.png",
+  "recording-instructions.md"
+ ]
+}

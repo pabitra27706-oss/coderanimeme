@@ -1,0 +1,117 @@
+{
+ "num": "016",
+ "hash_long": "07aba39fa1a471a7a9a692c6f85592b4ab281e09c685f1e758585af15190d51f",
+ "hash_short": "a35766c5b4a9fd4982757990bb18d1cbcd9733643b7b7bd4525428950d86ff82",
+ "logic": {
+  "long loop seam max err (px)": 0.0,
+  "long loop seamless": true,
+  "long six-fold rotation symmetry err": 0.0,
+  "long six-fold symmetry exact": true,
+  "long petal bumps counted": 7,
+  "long petal bumps == PETALS": true,
+  "long radius range sane": true,
+  "long rotation is whole turns": true,
+  "long colour varies along curve": true,
+  "long colour varies over time": true,
+  "short loop seam max err (px)": 0.0,
+  "short loop seamless": true,
+  "short six-fold rotation symmetry err": 0.0,
+  "short six-fold symmetry exact": true,
+  "short petal bumps counted": 7,
+  "short petal bumps == PETALS": true,
+  "short radius range sane": true,
+  "short rotation is whole turns": true,
+  "short colour varies along curve": true,
+  "short colour varies over time": true
+ },
+ "proofs": {
+  "long": {
+   "proof-long-01-opening.png": {
+    "size_ok": true,
+    "pixel_std": 43.88,
+    "mean": 26.2
+   },
+   "proof-long-02-action.png": {
+    "size_ok": true,
+    "pixel_std": 43.77,
+    "mean": 26.14
+   },
+   "proof-long-03-mid.png": {
+    "size_ok": true,
+    "pixel_std": 43.89,
+    "mean": 26.2
+   },
+   "proof-long-04-final.png": {
+    "size_ok": true,
+    "pixel_std": 44.01,
+    "mean": 26.25
+   },
+   "_pairwise": {
+    "proof-long-01-opening.png->proof-long-02-action.png": 11.13,
+    "proof-long-02-action.png->proof-long-03-mid.png": 7.48,
+    "proof-long-03-mid.png->proof-long-04-final.png": 12.07
+   }
+  },
+  "short": {
+   "proof-short-01-opening.png": {
+    "size_ok": true,
+    "pixel_std": 47.83,
+    "mean": 28.62
+   },
+   "proof-short-02-action.png": {
+    "size_ok": true,
+    "pixel_std": 47.52,
+    "mean": 28.43
+   },
+   "proof-short-03-mid.png": {
+    "size_ok": true,
+    "pixel_std": 47.47,
+    "mean": 28.41
+   },
+   "proof-short-04-final.png": {
+    "size_ok": true,
+    "pixel_std": 47.73,
+    "mean": 28.55
+   },
+   "_pairwise": {
+    "proof-short-01-opening.png->proof-short-02-action.png": 15.61,
+    "proof-short-02-action.png->proof-short-03-mid.png": 10.17,
+    "proof-short-03-mid.png->proof-short-04-final.png": 14.95
+   }
+  }
+ },
+ "thumbs": {
+  "long": {
+   "every": 20,
+   "first": 0,
+   "last": 1180,
+   "consec_min": 8.428,
+   "consec_mean": 8.573,
+   "tail10_min": 8.521,
+   "tail10_mean": 8.594
+  },
+  "short": {
+   "every": 5,
+   "first": 0,
+   "last": 595,
+   "consec_min": 15.211,
+   "consec_mean": 15.367,
+   "tail10_min": 15.264,
+   "tail10_mean": 15.352
+  }
+ },
+ "staged": [
+  "STATUS.txt",
+  "kaleidoscope-short.py",
+  "kaleidoscope.py",
+  "proof-long-01-opening.png",
+  "proof-long-02-action.png",
+  "proof-long-03-mid.png",
+  "proof-long-04-final.png",
+  "proof-short-01-opening.png",
+  "proof-short-02-action.png",
+  "proof-short-03-mid.png",
+  "proof-short-04-final.png",
+  "recording-instructions.md"
+ ]
+}

@@ -1,0 +1,79 @@
+Video-012 - Black Hole Accretion Disk
+Folder date: Jan 2 (Long 4:30 PM IST + Short 5:30 PM IST)
+Status date: 2026-12-29 | Revision: #1 | Gate 5: PENDING creator recording
+(proof images in pack root - recording a version = approved;
+not recording = revise + fresh proofs, loop until recorded)
+
+LONG version (landscape 1280x720 canvas in code):
+[x] black_hole.py uploaded to 01_code/
+[x] SHA-256 (black_hole.py): 5f36c11eff24e2f152496d0fbc7440be154ebcf20816b0a06da02510d9a6ec9e
+[x] Gate 1 syntax PASS (py_compile, zero errors)
+[x] Gate 2 runtime PASS (full headless run, no exceptions, 1400 frames)
+[x] Gate 3 output/accuracy PASS (see below)
+[x] Gate 4 motion PASS (see below)
+[x] proof-long-01-opening.png, proof-long-02-action.png, proof-long-03-mid.png, proof-long-04-final.png in pack ROOT (frames 20, 450, 900, 1350, from running code)
+[ ] Gate 5: creator recorded / revision #1 pending
+
+SHORT version (portrait 720x1280 canvas in code, designed for portrait):
+[x] black-hole-short.py uploaded to 01_code/
+[x] SHA-256 (black-hole-short): ee531d209957034e9e29ce877d15ddbcb3f60891eac4566d911831450ac97a66
+[x] Gate 1 syntax PASS (py_compile, zero errors)
+[x] Gate 2 runtime PASS (full headless run, no exceptions, 600 frames)
+[x] Gate 3 output/accuracy PASS (see below)
+[x] Gate 4 motion PASS (see below)
+[x] proof-short-01-opening.png, proof-short-02-action.png, proof-short-03-mid.png, proof-short-04-final.png in pack ROOT (frames 15, 180, 380, 560, from running code)
+[ ] Gate 5: creator recorded / revision #1 pending
+
+SHARED:
+[x] recording-instructions.md uploaded to 01_code/ (hashes inside)
+[x] Correct folder, no folders renamed/moved/deleted
+[x] Fixed seeds in code. No interaction, no pygame, no installs, no external assets.
+
+GATE 3 ACCURACY (validator checks):
+- long particle count: 260
+- long radii in range: True
+- long orbits whole numbers >=2: True
+- long loop seam max pos err (px): 0.0
+- long loop seamless: True
+- long horizon<photon<disk inner: True
+- long faster inside (inner orbits > outer): True
+- long jet cycle divides FRAMES: True
+- long jet sides both used: True
+- long inner arc-speed > outer: True
+- short particle count: 200
+- short radii in range: True
+- short orbits whole numbers >=2: True
+- short loop seam max pos err (px): 0.0
+- short loop seamless: True
+- short horizon<photon<disk inner: True
+- short faster inside (inner orbits > outer): True
+- short jet cycle divides FRAMES: True
+- short jet sides both used: True
+- short inner arc-speed > outer: True
+- Disk brightened for phone readability: elliptical orbit guides + denser particles (Long 260, Short 200), soft blue jet dots, readable photon ring.
+Proof image checks:
+Long:
+  proof-long-01-opening.png: size_ok=True pixel_std=34.86 mean=21.31 (frame 20)
+  proof-long-02-action.png: size_ok=True pixel_std=34.86 mean=21.31 (frame 450)
+  proof-long-03-mid.png: size_ok=True pixel_std=34.85 mean=21.3 (frame 900)
+  proof-long-04-final.png: size_ok=True pixel_std=34.71 mean=21.24 (frame 1350)
+  pairwise MAD: {'proof-long-01-opening.png->proof-long-02-action.png': 3.14, 'proof-long-02-action.png->proof-long-03-mid.png': 3.09, 'proof-long-03-mid.png->proof-long-04-final.png': 3.29}
+Short:
+  proof-short-01-opening.png: size_ok=True pixel_std=33.03 mean=21.05 (frame 15)
+  proof-short-02-action.png: size_ok=True pixel_std=33.05 mean=21.03 (frame 180)
+  proof-short-03-mid.png: size_ok=True pixel_std=33.18 mean=21.11 (frame 380)
+  proof-short-04-final.png: size_ok=True pixel_std=32.99 mean=21.01 (frame 560)
+  pairwise MAD: {'proof-short-01-opening.png->proof-short-02-action.png': 3.48, 'proof-short-02-action.png->proof-short-03-mid.png': 2.19, 'proof-short-03-mid.png->proof-short-04-final.png': 3.9}
+
+GATE 4 MOTION (mean absolute pixel difference, MAD):
+Long (landscape):
+  sampled every 25 frames (0..1375): consecutive MAD min 3.116 / mean 3.533; last 10% min 3.13 / mean 3.502
+Short (portrait):
+  sampled every 5 frames (0..595): consecutive MAD min 2.754 / mean 3.145; last 10% min 2.754 / mean 3.105
+Motion layers:
+- disk particles orbit continuously (inner faster than outer, exceeds 2:1 by orbit count)
+- photon ring pulses every frame (whole-cycle sine, loop-seamless)
+- jet particles stream from both poles and recycle
+- background stars twinkle; orbit counters climb every 20 frames
+Proofs are frames captured from the RUNNING code under a headless turtle shim (same draw calls), never illustrations.
+Runtimes at code pacing: Long 1400f x 0.03s = ~42s of looped motion plus draw time and typing segment in edit (record the full run). Short 600f x 0.045s = ~27s - within 20-35s, seamless loop (frame 600 = frame 0 by construction).

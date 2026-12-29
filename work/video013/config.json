@@ -1,0 +1,33 @@
+{
+  "num": "013",
+  "title": "Aurora Night Sky",
+  "slug_long": "aurora",
+  "slug_short": "aurora-short",
+  "code_long": "/home/user/coderanimeme/work/video013/aurora.py",
+  "code_short": "/home/user/coderanimeme/work/video013/aurora-short.py",
+  "long_size": [1280, 720],
+  "short_size": [720, 1280],
+  "proof_frames_long": {"proof-long-01-opening.png": 20, "proof-long-02-action.png": 400, "proof-long-03-mid.png": 800, "proof-long-04-final.png": 1150},
+  "proof_frames_short": {"proof-short-01-opening.png": 15, "proof-short-02-action.png": 180, "proof-short-03-mid.png": 380, "proof-short-04-final.png": 560},
+  "sample_long_every": 20,
+  "sample_short_every": 5,
+  "total_long": 1200,
+  "total_short": 600,
+  "checker": "check_logic.py",
+  "logic_lines": [
+    "Curtains lengthened so rays drape down toward the mountain skyline (no dead dark band).",
+    "Green/teal dominant; violet only on the bottom fringe segment of each ray."
+  ],
+  "motion_lines": [
+    "curtain rays sway sideways and their tops wave continuously",
+    "ray lengths breathe; brightness wave travels down every ray",
+    "stars twinkle over snowy mountain peaks; counter climbs every 30 frames"
+  ],
+  "notes": [
+    "Runtimes at code pacing: Long 1200f x 0.03s = ~36s of looped motion plus draw time and typing segment in edit (record the full run). Short 600f x 0.045s = ~27s - within 20-35s, seamless loop."
+  ],
+  "rec_lines": [
+    "- Long run is a continuous ripple loop (1200 frames) - record the full run; Short loops seamlessly (600 frames).",
+    ""
+  ]
+}

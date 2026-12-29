@@ -1,0 +1,117 @@
+{
+ "num": "012",
+ "hash_long": "5f36c11eff24e2f152496d0fbc7440be154ebcf20816b0a06da02510d9a6ec9e",
+ "hash_short": "ee531d209957034e9e29ce877d15ddbcb3f60891eac4566d911831450ac97a66",
+ "logic": {
+  "long particle count": 260,
+  "long radii in range": true,
+  "long orbits whole numbers >=2": true,
+  "long loop seam max pos err (px)": 0.0,
+  "long loop seamless": true,
+  "long horizon<photon<disk inner": true,
+  "long faster inside (inner orbits > outer)": true,
+  "long jet cycle divides FRAMES": true,
+  "long jet sides both used": true,
+  "long inner arc-speed > outer": true,
+  "short particle count": 200,
+  "short radii in range": true,
+  "short orbits whole numbers >=2": true,
+  "short loop seam max pos err (px)": 0.0,
+  "short loop seamless": true,
+  "short horizon<photon<disk inner": true,
+  "short faster inside (inner orbits > outer)": true,
+  "short jet cycle divides FRAMES": true,
+  "short jet sides both used": true,
+  "short inner arc-speed > outer": true
+ },
+ "proofs": {
+  "long": {
+   "proof-long-01-opening.png": {
+    "size_ok": true,
+    "pixel_std": 34.86,
+    "mean": 21.31
+   },
+   "proof-long-02-action.png": {
+    "size_ok": true,
+    "pixel_std": 34.86,
+    "mean": 21.31
+   },
+   "proof-long-03-mid.png": {
+    "size_ok": true,
+    "pixel_std": 34.85,
+    "mean": 21.3
+   },
+   "proof-long-04-final.png": {
+    "size_ok": true,
+    "pixel_std": 34.71,
+    "mean": 21.24
+   },
+   "_pairwise": {
+    "proof-long-01-opening.png->proof-long-02-action.png": 3.14,
+    "proof-long-02-action.png->proof-long-03-mid.png": 3.09,
+    "proof-long-03-mid.png->proof-long-04-final.png": 3.29
+   }
+  },
+  "short": {
+   "proof-short-01-opening.png": {
+    "size_ok": true,
+    "pixel_std": 33.03,
+    "mean": 21.05
+   },
+   "proof-short-02-action.png": {
+    "size_ok": true,
+    "pixel_std": 33.05,
+    "mean": 21.03
+   },
+   "proof-short-03-mid.png": {
+    "size_ok": true,
+    "pixel_std": 33.18,
+    "mean": 21.11
+   },
+   "proof-short-04-final.png": {
+    "size_ok": true,
+    "pixel_std": 32.99,
+    "mean": 21.01
+   },
+   "_pairwise": {
+    "proof-short-01-opening.png->proof-short-02-action.png": 3.48,
+    "proof-short-02-action.png->proof-short-03-mid.png": 2.19,
+    "proof-short-03-mid.png->proof-short-04-final.png": 3.9
+   }
+  }
+ },
+ "thumbs": {
+  "long": {
+   "every": 25,
+   "first": 0,
+   "last": 1375,
+   "consec_min": 3.116,
+   "consec_mean": 3.533,
+   "tail10_min": 3.13,
+   "tail10_mean": 3.502
+  },
+  "short": {
+   "every": 5,
+   "first": 0,
+   "last": 595,
+   "consec_min": 2.754,
+   "consec_mean": 3.145,
+   "tail10_min": 2.754,
+   "tail10_mean": 3.105
+  }
+ },
+ "staged": [
+  "STATUS.txt",
+  "black-hole-short.py",
+  "black_hole.py",
+  "proof-long-01-opening.png",
+  "proof-long-02-action.png",
+  "proof-long-03-mid.png",
+  "proof-long-04-final.png",
+  "proof-short-01-opening.png",
+  "proof-short-02-action.png",
+  "proof-short-03-mid.png",
+  "proof-short-04-final.png",
+  "recording-instructions.md"
+ ]
+}

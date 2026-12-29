@@ -1,0 +1,34 @@
+{
+  "num": "016",
+  "title": "Kaleidoscope",
+  "slug_long": "kaleidoscope",
+  "slug_short": "kaleidoscope-short",
+  "code_long": "/home/user/coderanimeme/work/video016/kaleidoscope.py",
+  "code_short": "/home/user/coderanimeme/work/video016/kaleidoscope-short.py",
+  "long_size": [1280, 720],
+  "short_size": [720, 1280],
+  "proof_frames_long": {"proof-long-01-opening.png": 20, "proof-long-02-action.png": 400, "proof-long-03-mid.png": 800, "proof-long-04-final.png": 1150},
+  "proof_frames_short": {"proof-short-01-opening.png": 15, "proof-short-02-action.png": 180, "proof-short-03-mid.png": 380, "proof-short-04-final.png": 560},
+  "sample_long_every": 20,
+  "sample_short_every": 5,
+  "total_long": 1200,
+  "total_short": 600,
+  "checker": "check_logic.py",
+  "logic_lines": [
+    "Six-fold symmetry verified numerically: fold k is fold 0 rotated by exactly k*60 degrees.",
+    "Petal bumps counted from the radius curve == 7; mandala reads as one curve copied six ways.",
+    "Whole-cycle rotation/breathing/colour: frame FRAMES == frame 0 (seam < 0.01px)."
+  ],
+  "motion_lines": [
+    "mandala rotates continuously while petals breathe in and out",
+    "colours cycle around the curve and over time",
+    "centre rings pulse; outer gold dot ring counter-rotates; stars twinkle"
+  ],
+  "notes": [
+    "Runtimes at code pacing: Long 1200f x 0.03s = ~36s of looped motion plus draw time and typing segment in edit (record the full run). Short 600f x 0.045s = ~27s - within 20-35s, seamless loop."
+  ],
+  "rec_lines": [
+    "- Continuous rotation loop (Long 1200 frames, Short 600 frames) - record the full run in one take.",
+    ""
+  ]
+}

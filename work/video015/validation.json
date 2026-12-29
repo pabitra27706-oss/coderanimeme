@@ -1,0 +1,127 @@
+{
+ "num": "015",
+ "hash_long": "cd804ca014f58c1d15872014437cedff68056647418f2ad299c3bac98bc9648c",
+ "hash_short": "5d1c047b1a49a4c65c02b0df2fa89933a8035f39fb995f7b55c8a70c82b00e35",
+ "logic": {
+  "long cycle cells": 416,
+  "long cycle covers grid": true,
+  "long cycle adjacency (incl wrap)": true,
+  "long sim frames": 601,
+  "long apples eaten (forward)": 20,
+  "long final score matches eats": true,
+  "long max length": 26,
+  "long length never fills grid": true,
+  "long length grows by 1 only": true,
+  "long apple never on body": true,
+  "long s monotonic forward": true,
+  "long frame_g(0) is start": true,
+  "long frame_g(FRAMES-1) is 1": true,
+  "long reverse playback symmetric": true,
+  "long loop seam identical state": true,
+  "short cycle cells": 300,
+  "short cycle covers grid": true,
+  "short cycle adjacency (incl wrap)": true,
+  "short sim frames": 301,
+  "short apples eaten (forward)": 15,
+  "short final score matches eats": true,
+  "short max length": 20,
+  "short length never fills grid": true,
+  "short length grows by 1 only": true,
+  "short apple never on body": true,
+  "short s monotonic forward": true,
+  "short frame_g(0) is start": true,
+  "short frame_g(FRAMES-1) is 1": true,
+  "short reverse playback symmetric": true,
+  "short loop seam identical state": true
+ },
+ "proofs": {
+  "long": {
+   "proof-long-01-opening.png": {
+    "size_ok": true,
+    "pixel_std": 31.55,
+    "mean": 26.99
+   },
+   "proof-long-02-action.png": {
+    "size_ok": true,
+    "pixel_std": 33.03,
+    "mean": 27.51
+   },
+   "proof-long-03-mid.png": {
+    "size_ok": true,
+    "pixel_std": 33.86,
+    "mean": 27.91
+   },
+   "proof-long-04-final.png": {
+    "size_ok": true,
+    "pixel_std": 32.55,
+    "mean": 27.39
+   },
+   "_pairwise": {
+    "proof-long-01-opening.png->proof-long-02-action.png": 1.78,
+    "proof-long-02-action.png->proof-long-03-mid.png": 2.14,
+    "proof-long-03-mid.png->proof-long-04-final.png": 2.36
+   }
+  },
+  "short": {
+   "proof-short-01-opening.png": {
+    "size_ok": true,
+    "pixel_std": 32.76,
+    "mean": 30.43
+   },
+   "proof-short-02-action.png": {
+    "size_ok": true,
+    "pixel_std": 35.38,
+    "mean": 31.55
+   },
+   "proof-short-03-mid.png": {
+    "size_ok": true,
+    "pixel_std": 35.94,
+    "mean": 31.77
+   },
+   "proof-short-04-final.png": {
+    "size_ok": true,
+    "pixel_std": 33.21,
+    "mean": 30.58
+   },
+   "_pairwise": {
+    "proof-short-01-opening.png->proof-short-02-action.png": 2.75,
+    "proof-short-02-action.png->proof-short-03-mid.png": 4.21,
+    "proof-short-03-mid.png->proof-short-04-final.png": 3.48
+   }
+  }
+ },
+ "thumbs": {
+  "long": {
+   "every": 20,
+   "first": 0,
+   "last": 1180,
+   "consec_min": 0.652,
+   "consec_mean": 0.97,
+   "tail10_min": 0.736,
+   "tail10_mean": 0.836
+  },
+  "short": {
+   "every": 5,
+   "first": 0,
+   "last": 595,
+   "consec_min": 0.8,
+   "consec_mean": 1.035,
+   "tail10_min": 0.8,
+   "tail10_mean": 0.911
+  }
+ },
+ "staged": [
+  "STATUS.txt",
+  "proof-long-01-opening.png",
+  "proof-long-02-action.png",
+  "proof-long-03-mid.png",
+  "proof-long-04-final.png",
+  "proof-short-01-opening.png",
+  "proof-short-02-action.png",
+  "proof-short-03-mid.png",
+  "proof-short-04-final.png",
+  "recording-instructions.md",
+  "snake-short.py",
+  "snake.py"
+ ]
+}

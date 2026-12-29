@@ -1,0 +1,80 @@
+Video-016 - Kaleidoscope
+Folder date: Jan 6 (Long 4:30 PM IST + Short 5:30 PM IST)
+Status date: 2026-12-29 | Revision: #1 | Gate 5: PENDING creator recording
+(proof images in pack root - recording a version = approved;
+not recording = revise + fresh proofs, loop until recorded)
+
+LONG version (landscape 1280x720 canvas in code):
+[x] kaleidoscope.py uploaded to 01_code/
+[x] SHA-256 (kaleidoscope.py): 07aba39fa1a471a7a9a692c6f85592b4ab281e09c685f1e758585af15190d51f
+[x] Gate 1 syntax PASS (py_compile, zero errors)
+[x] Gate 2 runtime PASS (full headless run, no exceptions, 1200 frames)
+[x] Gate 3 output/accuracy PASS (see below)
+[x] Gate 4 motion PASS (see below)
+[x] proof-long-01-opening.png, proof-long-02-action.png, proof-long-03-mid.png, proof-long-04-final.png in pack ROOT (frames 20, 400, 800, 1150, from running code)
+[ ] Gate 5: creator recorded / revision #1 pending
+
+SHORT version (portrait 720x1280 canvas in code, designed for portrait):
+[x] kaleidoscope-short.py uploaded to 01_code/
+[x] SHA-256 (kaleidoscope-short): a35766c5b4a9fd4982757990bb18d1cbcd9733643b7b7bd4525428950d86ff82
+[x] Gate 1 syntax PASS (py_compile, zero errors)
+[x] Gate 2 runtime PASS (full headless run, no exceptions, 600 frames)
+[x] Gate 3 output/accuracy PASS (see below)
+[x] Gate 4 motion PASS (see below)
+[x] proof-short-01-opening.png, proof-short-02-action.png, proof-short-03-mid.png, proof-short-04-final.png in pack ROOT (frames 15, 180, 380, 560, from running code)
+[ ] Gate 5: creator recorded / revision #1 pending
+
+SHARED:
+[x] recording-instructions.md uploaded to 01_code/ (hashes inside)
+[x] Correct folder, no folders renamed/moved/deleted
+[x] Fixed seeds in code. No interaction, no pygame, no installs, no external assets.
+
+GATE 3 ACCURACY (validator checks):
+- long loop seam max err (px): 0.0
+- long loop seamless: True
+- long six-fold rotation symmetry err: 0.0
+- long six-fold symmetry exact: True
+- long petal bumps counted: 7
+- long petal bumps == PETALS: True
+- long radius range sane: True
+- long rotation is whole turns: True
+- long colour varies along curve: True
+- long colour varies over time: True
+- short loop seam max err (px): 0.0
+- short loop seamless: True
+- short six-fold rotation symmetry err: 0.0
+- short six-fold symmetry exact: True
+- short petal bumps counted: 7
+- short petal bumps == PETALS: True
+- short radius range sane: True
+- short rotation is whole turns: True
+- short colour varies along curve: True
+- short colour varies over time: True
+- Six-fold symmetry verified numerically: fold k is fold 0 rotated by exactly k*60 degrees.
+- Petal bumps counted from the radius curve == 7; mandala reads as one curve copied six ways.
+- Whole-cycle rotation/breathing/colour: frame FRAMES == frame 0 (seam < 0.01px).
+Proof image checks:
+Long:
+  proof-long-01-opening.png: size_ok=True pixel_std=43.88 mean=26.2 (frame 20)
+  proof-long-02-action.png: size_ok=True pixel_std=43.77 mean=26.14 (frame 400)
+  proof-long-03-mid.png: size_ok=True pixel_std=43.89 mean=26.2 (frame 800)
+  proof-long-04-final.png: size_ok=True pixel_std=44.01 mean=26.25 (frame 1150)
+  pairwise MAD: {'proof-long-01-opening.png->proof-long-02-action.png': 11.13, 'proof-long-02-action.png->proof-long-03-mid.png': 7.48, 'proof-long-03-mid.png->proof-long-04-final.png': 12.07}
+Short:
+  proof-short-01-opening.png: size_ok=True pixel_std=47.83 mean=28.62 (frame 15)
+  proof-short-02-action.png: size_ok=True pixel_std=47.52 mean=28.43 (frame 180)
+  proof-short-03-mid.png: size_ok=True pixel_std=47.47 mean=28.41 (frame 380)
+  proof-short-04-final.png: size_ok=True pixel_std=47.73 mean=28.55 (frame 560)
+  pairwise MAD: {'proof-short-01-opening.png->proof-short-02-action.png': 15.61, 'proof-short-02-action.png->proof-short-03-mid.png': 10.17, 'proof-short-03-mid.png->proof-short-04-final.png': 14.95}
+
+GATE 4 MOTION (mean absolute pixel difference, MAD):
+Long (landscape):
+  sampled every 20 frames (0..1180): consecutive MAD min 8.428 / mean 8.573; last 10% min 8.521 / mean 8.594
+Short (portrait):
+  sampled every 5 frames (0..595): consecutive MAD min 15.211 / mean 15.367; last 10% min 15.264 / mean 15.352
+Motion layers:
+- mandala rotates continuously while petals breathe in and out
+- colours cycle around the curve and over time
+- centre rings pulse; outer gold dot ring counter-rotates; stars twinkle
+Proofs are frames captured from the RUNNING code under a headless turtle shim (same draw calls), never illustrations.
+Runtimes at code pacing: Long 1200f x 0.03s = ~36s of looped motion plus draw time and typing segment in edit (record the full run). Short 600f x 0.045s = ~27s - within 20-35s, seamless loop.

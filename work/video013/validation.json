@@ -1,0 +1,111 @@
+{
+ "num": "013",
+ "hash_long": "a2edc1dd33ec0161fcdd9304b8cec4654f60fecf3e2ed4a7e666955309f250af",
+ "hash_short": "f0cf432e2bed9886bc88693ef53bc5b579c6b645223c8b6d90f673540e38bd5e",
+ "logic": {
+  "long total rays": 109,
+  "long ray lengths positive": true,
+  "long ray tops in canvas": true,
+  "long loop seam exact (x/top)": true,
+  "long green/teal dominant segs 0-1": true,
+  "long violet only fringe seg": true,
+  "long sway moves rays": true,
+  "short total rays": 53,
+  "short ray lengths positive": true,
+  "short ray tops in canvas": true,
+  "short loop seam exact (x/top)": true,
+  "short green/teal dominant segs 0-1": true,
+  "short violet only fringe seg": true,
+  "short sway moves rays": true
+ },
+ "proofs": {
+  "long": {
+   "proof-long-01-opening.png": {
+    "size_ok": true,
+    "pixel_std": 45.61,
+    "mean": 37.95
+   },
+   "proof-long-02-action.png": {
+    "size_ok": true,
+    "pixel_std": 44.44,
+    "mean": 37.39
+   },
+   "proof-long-03-mid.png": {
+    "size_ok": true,
+    "pixel_std": 43.18,
+    "mean": 36.68
+   },
+   "proof-long-04-final.png": {
+    "size_ok": true,
+    "pixel_std": 48.1,
+    "mean": 38.68
+   },
+   "_pairwise": {
+    "proof-long-01-opening.png->proof-long-02-action.png": 18.59,
+    "proof-long-02-action.png->proof-long-03-mid.png": 9.43,
+    "proof-long-03-mid.png->proof-long-04-final.png": 21.44
+   }
+  },
+  "short": {
+   "proof-short-01-opening.png": {
+    "size_ok": true,
+    "pixel_std": 51.58,
+    "mean": 44.8
+   },
+   "proof-short-02-action.png": {
+    "size_ok": true,
+    "pixel_std": 59.06,
+    "mean": 48.93
+   },
+   "proof-short-03-mid.png": {
+    "size_ok": true,
+    "pixel_std": 59.13,
+    "mean": 48.62
+   },
+   "proof-short-04-final.png": {
+    "size_ok": true,
+    "pixel_std": 53.62,
+    "mean": 45.67
+   },
+   "_pairwise": {
+    "proof-short-01-opening.png->proof-short-02-action.png": 28.89,
+    "proof-short-02-action.png->proof-short-03-mid.png": 13.55,
+    "proof-short-03-mid.png->proof-short-04-final.png": 24.85
+   }
+  }
+ },
+ "thumbs": {
+  "long": {
+   "every": 20,
+   "first": 0,
+   "last": 1180,
+   "consec_min": 13.823,
+   "consec_mean": 15.529,
+   "tail10_min": 14.842,
+   "tail10_mean": 15.753
+  },
+  "short": {
+   "every": 5,
+   "first": 0,
+   "last": 595,
+   "consec_min": 9.782,
+   "consec_mean": 12.417,
+   "tail10_min": 9.847,
+   "tail10_mean": 11.622
+  }
+ },
+ "staged": [
+  "STATUS.txt",
+  "aurora-short.py",
+  "aurora.py",
+  "proof-long-01-opening.png",
+  "proof-long-02-action.png",
+  "proof-long-03-mid.png",
+  "proof-long-04-final.png",
+  "proof-short-01-opening.png",
+  "proof-short-02-action.png",
+  "proof-short-03-mid.png",
+  "proof-short-04-final.png",
+  "recording-instructions.md"
+ ]
+}

@@ -1,0 +1,82 @@
+Video-014 - Ball Escape
+Folder date: Jan 4 (Long 4:30 PM IST + Short 5:30 PM IST)
+Status date: 2026-12-29 | Revision: #1 | Gate 5: PENDING creator recording
+(proof images in pack root - recording a version = approved;
+not recording = revise + fresh proofs, loop until recorded)
+
+LONG version (landscape 1280x720 canvas in code):
+[x] ball_escape.py uploaded to 01_code/
+[x] SHA-256 (ball_escape.py): 6da2d32a7e9e2255ae72c58ecb999fd61d0f5dc44239e9e130f4dbd0fc696288
+[x] Gate 1 syntax PASS (py_compile, zero errors)
+[x] Gate 2 runtime PASS (full headless run, no exceptions, 1200 frames)
+[x] Gate 3 output/accuracy PASS (see below)
+[x] Gate 4 motion PASS (see below)
+[x] proof-long-01-opening.png, proof-long-02-action.png, proof-long-03-mid.png, proof-long-04-final.png in pack ROOT (frames 20, 400, 800, 1150, from running code)
+[ ] Gate 5: creator recorded / revision #1 pending
+
+SHORT version (portrait 720x1280 canvas in code, designed for portrait):
+[x] ball-escape-short.py uploaded to 01_code/
+[x] SHA-256 (ball-escape-short): 7ce27e510c161ef2e34f6607f59a436067d78151101d3abee2374e11cc99a4b0
+[x] Gate 1 syntax PASS (py_compile, zero errors)
+[x] Gate 2 runtime PASS (full headless run, no exceptions, 600 frames)
+[x] Gate 3 output/accuracy PASS (see below)
+[x] Gate 4 motion PASS (see below)
+[x] proof-short-01-opening.png, proof-short-02-action.png, proof-short-03-mid.png, proof-short-04-final.png in pack ROOT (frames 15, 180, 380, 560, from running code)
+[ ] Gate 5: creator recorded / revision #1 pending
+
+SHARED:
+[x] recording-instructions.md uploaded to 01_code/ (hashes inside)
+[x] Correct folder, no folders renamed/moved/deleted
+[x] Fixed seeds in code. No interaction, no pygame, no installs, no external assets.
+
+GATE 3 ACCURACY (validator checks):
+- long ball count: 14
+- long loop seam max err (px): 0.0
+- long loop seamless: True
+- long divider crossings (brute force): 68
+- long all crossings inside gap: True
+- long escapes (brute force): 34
+- long escape events (analytic): 34
+- long events match brute force: True
+- long max balls in lane at once: 10
+- long balls stay inside box: True
+- long speeds positive: True
+- short ball count: 10
+- short loop seam max err (px): 0.0
+- short loop seamless: True
+- short divider crossings (brute force): 20
+- short all crossings inside gap: True
+- short escapes (brute force): 10
+- short escape events (analytic): 10
+- short events match brute force: True
+- short max balls in lane at once: 8
+- short balls stay inside box: True
+- short speeds positive: True
+- Balls tuned so every divider crossing happens inside the one gold-wall gap (brute-force verified in Gate 3).
+- Whole-traversal speeds: frame FRAMES == frame 0 exactly for every ball (seamless loop).
+- Counters are live only (in box / in lane) so nothing jumps at the loop seam.
+Proof image checks:
+Long:
+  proof-long-01-opening.png: size_ok=True pixel_std=40.65 mean=26.07 (frame 20)
+  proof-long-02-action.png: size_ok=True pixel_std=40.85 mean=26.23 (frame 400)
+  proof-long-03-mid.png: size_ok=True pixel_std=40.59 mean=26.06 (frame 800)
+  proof-long-04-final.png: size_ok=True pixel_std=40.98 mean=26.23 (frame 1150)
+  pairwise MAD: {'proof-long-01-opening.png->proof-long-02-action.png': 4.99, 'proof-long-02-action.png->proof-long-03-mid.png': 2.96, 'proof-long-03-mid.png->proof-long-04-final.png': 5.63}
+Short:
+  proof-short-01-opening.png: size_ok=True pixel_std=41.15 mean=26.35 (frame 15)
+  proof-short-02-action.png: size_ok=True pixel_std=41.34 mean=26.45 (frame 180)
+  proof-short-03-mid.png: size_ok=True pixel_std=40.91 mean=26.25 (frame 380)
+  proof-short-04-final.png: size_ok=True pixel_std=41.23 mean=26.4 (frame 560)
+  pairwise MAD: {'proof-short-01-opening.png->proof-short-02-action.png': 4.26, 'proof-short-02-action.png->proof-short-03-mid.png': 4.05, 'proof-short-03-mid.png->proof-short-04-final.png': 4.0}
+
+GATE 4 MOTION (mean absolute pixel difference, MAD):
+Long (landscape):
+  sampled every 20 frames (0..1180): consecutive MAD min 4.818 / mean 5.171; last 10% min 5.067 / mean 5.22
+Short (portrait):
+  sampled every 5 frames (0..595): consecutive MAD min 2.478 / mean 3.121; last 10% min 2.787 / mean 3.182
+Motion layers:
+- balls bounce elastically with fading trails, constantly slipping through the gap
+- gold ring burst at the gap on every escape; gap-end glow dots pulse
+- live counters update every 15 frames
+Proofs are frames captured from the RUNNING code under a headless turtle shim (same draw calls), never illustrations.
+Runtimes at code pacing: Long 1200f x 0.03s = ~36s of looped motion plus draw time and typing segment in edit (record the full run). Short 600f x 0.045s = ~27s - within 20-35s, seamless loop.

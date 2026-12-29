@@ -1,0 +1,89 @@
+Video-015 - Snake
+Folder date: Jan 5 (Long 4:30 PM IST + Short 5:30 PM IST)
+Status date: 2026-12-29 | Revision: #1 | Gate 5: PENDING creator recording
+(proof images in pack root - recording a version = approved;
+not recording = revise + fresh proofs, loop until recorded)
+
+LONG version (landscape 1280x720 canvas in code):
+[x] snake.py uploaded to 01_code/
+[x] SHA-256 (snake.py): cd804ca014f58c1d15872014437cedff68056647418f2ad299c3bac98bc9648c
+[x] Gate 1 syntax PASS (py_compile, zero errors)
+[x] Gate 2 runtime PASS (full headless run, no exceptions, 1200 frames)
+[x] Gate 3 output/accuracy PASS (see below)
+[x] Gate 4 motion PASS (see below)
+[x] proof-long-01-opening.png, proof-long-02-action.png, proof-long-03-mid.png, proof-long-04-final.png in pack ROOT (frames 20, 300, 500, 1000, from running code)
+[ ] Gate 5: creator recorded / revision #1 pending
+
+SHORT version (portrait 720x1280 canvas in code, designed for portrait):
+[x] snake-short.py uploaded to 01_code/
+[x] SHA-256 (snake-short): 5d1c047b1a49a4c65c02b0df2fa89933a8035f39fb995f7b55c8a70c82b00e35
+[x] Gate 1 syntax PASS (py_compile, zero errors)
+[x] Gate 2 runtime PASS (full headless run, no exceptions, 600 frames)
+[x] Gate 3 output/accuracy PASS (see below)
+[x] Gate 4 motion PASS (see below)
+[x] proof-short-01-opening.png, proof-short-02-action.png, proof-short-03-mid.png, proof-short-04-final.png in pack ROOT (frames 15, 180, 380, 560, from running code)
+[ ] Gate 5: creator recorded / revision #1 pending
+
+SHARED:
+[x] recording-instructions.md uploaded to 01_code/ (hashes inside)
+[x] Correct folder, no folders renamed/moved/deleted
+[x] Fixed seeds in code. No interaction, no pygame, no installs, no external assets.
+
+GATE 3 ACCURACY (validator checks):
+- long cycle cells: 416
+- long cycle covers grid: True
+- long cycle adjacency (incl wrap): True
+- long sim frames: 601
+- long apples eaten (forward): 20
+- long final score matches eats: True
+- long max length: 26
+- long length never fills grid: True
+- long length grows by 1 only: True
+- long apple never on body: True
+- long s monotonic forward: True
+- long frame_g(0) is start: True
+- long frame_g(FRAMES-1) is 1: True
+- long reverse playback symmetric: True
+- long loop seam identical state: True
+- short cycle cells: 300
+- short cycle covers grid: True
+- short cycle adjacency (incl wrap): True
+- short sim frames: 301
+- short apples eaten (forward): 15
+- short final score matches eats: True
+- short max length: 20
+- short length never fills grid: True
+- short length grows by 1 only: True
+- short apple never on body: True
+- short s monotonic forward: True
+- short frame_g(0) is start: True
+- short frame_g(FRAMES-1) is 1: True
+- short reverse playback symmetric: True
+- short loop seam identical state: True
+- Snake follows a Hamiltonian cycle (verified: full grid coverage, adjacency incl. wrap) - it can never crash into a wall or itself.
+- Apples never spawn on the body (verified every frame); length grows by exactly 1 per apple.
+- Forward-then-reverse playback: loop seam returns to the identical start state.
+Proof image checks:
+Long:
+  proof-long-01-opening.png: size_ok=True pixel_std=31.55 mean=26.99 (frame 20)
+  proof-long-02-action.png: size_ok=True pixel_std=33.03 mean=27.51 (frame 300)
+  proof-long-03-mid.png: size_ok=True pixel_std=33.86 mean=27.91 (frame 500)
+  proof-long-04-final.png: size_ok=True pixel_std=32.55 mean=27.39 (frame 1000)
+  pairwise MAD: {'proof-long-01-opening.png->proof-long-02-action.png': 1.78, 'proof-long-02-action.png->proof-long-03-mid.png': 2.14, 'proof-long-03-mid.png->proof-long-04-final.png': 2.36}
+Short:
+  proof-short-01-opening.png: size_ok=True pixel_std=32.76 mean=30.43 (frame 15)
+  proof-short-02-action.png: size_ok=True pixel_std=35.38 mean=31.55 (frame 180)
+  proof-short-03-mid.png: size_ok=True pixel_std=35.94 mean=31.77 (frame 380)
+  proof-short-04-final.png: size_ok=True pixel_std=33.21 mean=30.58 (frame 560)
+  pairwise MAD: {'proof-short-01-opening.png->proof-short-02-action.png': 2.75, 'proof-short-02-action.png->proof-short-03-mid.png': 4.21, 'proof-short-03-mid.png->proof-short-04-final.png': 3.48}
+
+GATE 4 MOTION (mean absolute pixel difference, MAD):
+Long (landscape):
+  sampled every 20 frames (0..1180): consecutive MAD min 0.652 / mean 0.97; last 10% min 0.736 / mean 0.836
+Short (portrait):
+  sampled every 5 frames (0..595): consecutive MAD min 0.8 / mean 1.035; last 10% min 0.8 / mean 0.911
+Motion layers:
+- snake glides smoothly along the cycle (interpolated between cells), turning at every cell corner
+- apple pulses; gold burst ring on every eat; counters update every 15 frames
+Proofs are frames captured from the RUNNING code under a headless turtle shim (same draw calls), never illustrations.
+Runtimes at code pacing: Long 1200f x 0.03s = ~36s (forward 18s, reverse 18s). Short 600f x 0.045s = ~27s - within 20-35s. Both loop seamlessly by construction (forward + reverse).

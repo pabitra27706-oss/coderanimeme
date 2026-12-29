@@ -1,0 +1,34 @@
+{
+  "num": "014",
+  "title": "Ball Escape",
+  "slug_long": "ball_escape",
+  "slug_short": "ball-escape-short",
+  "code_long": "/home/user/coderanimeme/work/video014/ball_escape.py",
+  "code_short": "/home/user/coderanimeme/work/video014/ball-escape-short.py",
+  "long_size": [1280, 720],
+  "short_size": [720, 1280],
+  "proof_frames_long": {"proof-long-01-opening.png": 20, "proof-long-02-action.png": 400, "proof-long-03-mid.png": 800, "proof-long-04-final.png": 1150},
+  "proof_frames_short": {"proof-short-01-opening.png": 15, "proof-short-02-action.png": 180, "proof-short-03-mid.png": 380, "proof-short-04-final.png": 560},
+  "sample_long_every": 20,
+  "sample_short_every": 5,
+  "total_long": 1200,
+  "total_short": 600,
+  "checker": "check_logic.py",
+  "logic_lines": [
+    "Balls tuned so every divider crossing happens inside the one gold-wall gap (brute-force verified in Gate 3).",
+    "Whole-traversal speeds: frame FRAMES == frame 0 exactly for every ball (seamless loop).",
+    "Counters are live only (in box / in lane) so nothing jumps at the loop seam."
+  ],
+  "motion_lines": [
+    "balls bounce elastically with fading trails, constantly slipping through the gap",
+    "gold ring burst at the gap on every escape; gap-end glow dots pulse",
+    "live counters update every 15 frames"
+  ],
+  "notes": [
+    "Runtimes at code pacing: Long 1200f x 0.03s = ~36s of looped motion plus draw time and typing segment in edit (record the full run). Short 600f x 0.045s = ~27s - within 20-35s, seamless loop."
+  ],
+  "rec_lines": [
+    "- Long run is a continuous bounce loop (1200 frames) - record the full run; Short loops seamlessly (600 frames).",
+    ""
+  ]
+}

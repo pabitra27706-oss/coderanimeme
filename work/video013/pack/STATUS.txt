@@ -1,0 +1,73 @@
+Video-013 - Aurora Night Sky
+Folder date: Jan 3 (Long 4:30 PM IST + Short 5:30 PM IST)
+Status date: 2026-12-29 | Revision: #1 | Gate 5: PENDING creator recording
+(proof images in pack root - recording a version = approved;
+not recording = revise + fresh proofs, loop until recorded)
+
+LONG version (landscape 1280x720 canvas in code):
+[x] aurora.py uploaded to 01_code/
+[x] SHA-256 (aurora.py): a2edc1dd33ec0161fcdd9304b8cec4654f60fecf3e2ed4a7e666955309f250af
+[x] Gate 1 syntax PASS (py_compile, zero errors)
+[x] Gate 2 runtime PASS (full headless run, no exceptions, 1200 frames)
+[x] Gate 3 output/accuracy PASS (see below)
+[x] Gate 4 motion PASS (see below)
+[x] proof-long-01-opening.png, proof-long-02-action.png, proof-long-03-mid.png, proof-long-04-final.png in pack ROOT (frames 20, 400, 800, 1150, from running code)
+[ ] Gate 5: creator recorded / revision #1 pending
+
+SHORT version (portrait 720x1280 canvas in code, designed for portrait):
+[x] aurora-short.py uploaded to 01_code/
+[x] SHA-256 (aurora-short): f0cf432e2bed9886bc88693ef53bc5b579c6b645223c8b6d90f673540e38bd5e
+[x] Gate 1 syntax PASS (py_compile, zero errors)
+[x] Gate 2 runtime PASS (full headless run, no exceptions, 600 frames)
+[x] Gate 3 output/accuracy PASS (see below)
+[x] Gate 4 motion PASS (see below)
+[x] proof-short-01-opening.png, proof-short-02-action.png, proof-short-03-mid.png, proof-short-04-final.png in pack ROOT (frames 15, 180, 380, 560, from running code)
+[ ] Gate 5: creator recorded / revision #1 pending
+
+SHARED:
+[x] recording-instructions.md uploaded to 01_code/ (hashes inside)
+[x] Correct folder, no folders renamed/moved/deleted
+[x] Fixed seeds in code. No interaction, no pygame, no installs, no external assets.
+
+GATE 3 ACCURACY (validator checks):
+- long total rays: 109
+- long ray lengths positive: True
+- long ray tops in canvas: True
+- long loop seam exact (x/top): True
+- long green/teal dominant segs 0-1: True
+- long violet only fringe seg: True
+- long sway moves rays: True
+- short total rays: 53
+- short ray lengths positive: True
+- short ray tops in canvas: True
+- short loop seam exact (x/top): True
+- short green/teal dominant segs 0-1: True
+- short violet only fringe seg: True
+- short sway moves rays: True
+- Curtains lengthened so rays drape down toward the mountain skyline (no dead dark band).
+- Green/teal dominant; violet only on the bottom fringe segment of each ray.
+Proof image checks:
+Long:
+  proof-long-01-opening.png: size_ok=True pixel_std=45.61 mean=37.95 (frame 20)
+  proof-long-02-action.png: size_ok=True pixel_std=44.44 mean=37.39 (frame 400)
+  proof-long-03-mid.png: size_ok=True pixel_std=43.18 mean=36.68 (frame 800)
+  proof-long-04-final.png: size_ok=True pixel_std=48.1 mean=38.68 (frame 1150)
+  pairwise MAD: {'proof-long-01-opening.png->proof-long-02-action.png': 18.59, 'proof-long-02-action.png->proof-long-03-mid.png': 9.43, 'proof-long-03-mid.png->proof-long-04-final.png': 21.44}
+Short:
+  proof-short-01-opening.png: size_ok=True pixel_std=51.58 mean=44.8 (frame 15)
+  proof-short-02-action.png: size_ok=True pixel_std=59.06 mean=48.93 (frame 180)
+  proof-short-03-mid.png: size_ok=True pixel_std=59.13 mean=48.62 (frame 380)
+  proof-short-04-final.png: size_ok=True pixel_std=53.62 mean=45.67 (frame 560)
+  pairwise MAD: {'proof-short-01-opening.png->proof-short-02-action.png': 28.89, 'proof-short-02-action.png->proof-short-03-mid.png': 13.55, 'proof-short-03-mid.png->proof-short-04-final.png': 24.85}
+
+GATE 4 MOTION (mean absolute pixel difference, MAD):
+Long (landscape):
+  sampled every 20 frames (0..1180): consecutive MAD min 13.823 / mean 15.529; last 10% min 14.842 / mean 15.753
+Short (portrait):
+  sampled every 5 frames (0..595): consecutive MAD min 9.782 / mean 12.417; last 10% min 9.847 / mean 11.622
+Motion layers:
+- curtain rays sway sideways and their tops wave continuously
+- ray lengths breathe; brightness wave travels down every ray
+- stars twinkle over snowy mountain peaks; counter climbs every 30 frames
+Proofs are frames captured from the RUNNING code under a headless turtle shim (same draw calls), never illustrations.
+Runtimes at code pacing: Long 1200f x 0.03s = ~36s of looped motion plus draw time and typing segment in edit (record the full run). Short 600f x 0.045s = ~27s - within 20-35s, seamless loop.
