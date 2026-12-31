@@ -1,0 +1,36 @@
+{
+  "id": "video-014",
+  "title": "Ball Escape Rings in Python 🎱 | Can It Slip Through Every Ring?",
+  "description": "A single ball, a tower of rings, and pure suspense physics. Every bounce matters as the ball fights its way through each ring in this Python simulation.",
+  "longDescription": "A single ball, a tower of rings, and pure suspense physics. Every bounce matters as the ball fights its way through each ring in this Python simulation. In this video I type the complete Python code step by step, then run it to reveal the full animation — no shortcuts, the whole file typed live. Grab the full code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "python",
+    "coding",
+    "animation",
+    "physics simulation",
+    "ball escape",
+    "python animation",
+    "satisfying",
+    "generative art",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-014/thumbnail-final.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2027-01-05",
+  "duration": "03:26",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "ball_escape.py",
+      "path": "assets/code/video/video-014/ball_escape.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-014/ball_escape.py"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "video-012s",
+  "title": "This Black Hole Glows 🕳️ #shorts",
+  "description": "A black hole made of pure code — glowing disk, light jets 🕳️",
+  "longDescription": "A black hole made of pure code — glowing disk, light jets 🕳️ Grab the Short code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "shorts",
+    "python",
+    "coding",
+    "black hole",
+    "space",
+    "satisfying animation",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-012/thumbnail-short.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2027-01-03",
+  "duration": "00:36",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "black-hole-short.py",
+      "path": "assets/code/video/video-012/short/black-hole-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-012/short/black-hole-short.py"
+    }
+  ]
+}

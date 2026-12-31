@@ -1,0 +1,34 @@
+{
+  "id": "video-014s",
+  "title": "Will the Ball Escape? 🎱 #shorts",
+  "description": "One ball vs every ring — will it escape? 🎱",
+  "longDescription": "One ball vs every ring — will it escape? 🎱 Grab the Short code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "shorts",
+    "python",
+    "coding",
+    "ball escape",
+    "physics",
+    "satisfying animation",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-014/thumbnail-short.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2027-01-05",
+  "duration": "00:33",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "ball-escape-short.py",
+      "path": "assets/code/video/video-014/short/ball-escape-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-014/short/ball-escape-short.py"
+    }
+  ]
+}

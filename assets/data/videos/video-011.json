@@ -1,0 +1,38 @@
+{
+  "id": "video-011",
+  "title": "A* vs Dijkstra Maze Race in Python 🏁 | Which Algorithm Wins?",
+  "description": "Two pathfinding algorithms enter the same maze. A* races Dijkstra wall by wall — watch which one finds the exit first, and why the smart heuristic changes everything.",
+  "longDescription": "Two pathfinding algorithms enter the same maze. A* races Dijkstra wall by wall — watch which one finds the exit first, and why the smart heuristic changes everything. In this video I type the complete Python code step by step, then run it to reveal the full animation — no shortcuts, the whole file typed live. Grab the full code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "python",
+    "coding",
+    "animation",
+    "a star algorithm",
+    "dijkstra",
+    "pathfinding",
+    "maze solving",
+    "python animation",
+    "learn python",
+    "satisfying",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-011/thumbnail-final.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2027-01-02",
+  "duration": "06:42",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "maze_race.py",
+      "path": "assets/code/video/video-011/maze_race.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-011/maze_race.py"
+    }
+  ]
+}

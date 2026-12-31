@@ -1,0 +1,36 @@
+{
+  "id": "video-019",
+  "title": "Langton's Ant in Python 🐜 | Simple Rules, Infinite Pattern",
+  "description": "Two tiny rules — turn left, turn right — and one ant builds an infinite highway of pattern. Langton's Ant is chaos and order in a single Python simulation, right down to its strange ending.",
+  "longDescription": "Two tiny rules — turn left, turn right — and one ant builds an infinite highway of pattern. Langton's Ant is chaos and order in a single Python simulation, right down to its strange ending. In this video I type the complete Python code step by step, then run it to reveal the full animation — no shortcuts, the whole file typed live. Grab the full code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "python",
+    "coding",
+    "animation",
+    "langtons ant",
+    "cellular automaton",
+    "generative art",
+    "python simulation",
+    "satisfying",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-019/thumbnail-final.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2027-01-10",
+  "duration": "03:23",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "langtons_ant.py",
+      "path": "assets/code/video/video-019/langtons_ant.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-019/langtons_ant.py"
+    }
+  ]
+}

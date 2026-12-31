@@ -1,0 +1,34 @@
+{
+  "id": "video-018s",
+  "title": "Molten Spiro Lava Rings 🌋 #shorts",
+  "description": "Molten rings flowing like lava 🌋",
+  "longDescription": "Molten rings flowing like lava 🌋 Grab the Short code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "shorts",
+    "python",
+    "coding",
+    "lava lamp",
+    "spiro rings",
+    "satisfying animation",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-018/thumbnail-short.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2027-01-09",
+  "duration": "00:33",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "spiro-lava-short.py",
+      "path": "assets/code/video/video-018/short/spiro-lava-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-018/short/spiro-lava-short.py"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "video-013s",
+  "title": "Spiro Star Mandala Magic ✨ #shorts",
+  "description": "Watch this star mandala bloom from pure math ✨",
+  "longDescription": "Watch this star mandala bloom from pure math ✨ Grab the Short code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "shorts",
+    "python",
+    "coding",
+    "mandala",
+    "spirograph",
+    "satisfying animation",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-013/thumbnail-short.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2027-01-04",
+  "duration": "00:33",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "star-mandala-short.py",
+      "path": "assets/code/video/video-013/short/star-mandala-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-013/short/star-mandala-short.py"
+    }
+  ]
+}

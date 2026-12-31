@@ -1,0 +1,37 @@
+{
+  "id": "video-021",
+  "title": "Ocean Sunset Waves in Python 🌅 | The Sun Sinks and Climbs Back",
+  "description": "A Python ocean sunset with a trick ending: the sun sinks below animated waves, shimmering on the water — then climbs back up and the whole sunset plays in reverse.",
+  "longDescription": "A Python ocean sunset with a trick ending: the sun sinks below animated waves, shimmering on the water — then climbs back up and the whole sunset plays in reverse. In this video I type the complete Python code step by step, then run it to reveal the full animation — no shortcuts, the whole file typed live. Grab the full code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "python",
+    "coding",
+    "animation",
+    "ocean sunset",
+    "generative art",
+    "python animation",
+    "relaxing",
+    "satisfying",
+    "nature art",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-021/thumbnail-final.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2027-01-12",
+  "duration": "04:42",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "ocean_sunset.py",
+      "path": "assets/code/video/video-021/ocean_sunset.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-021/ocean_sunset.py"
+    }
+  ]
+}

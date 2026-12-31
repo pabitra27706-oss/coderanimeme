@@ -1,0 +1,37 @@
+{
+  "id": "video-020",
+  "title": "Double Pendulum Chaos in Python 🌀 | Forward, Then Backward in Time",
+  "description": "The double pendulum: simple physics that explodes into chaos. It dances forward unpredictably — then my RK4 integrator runs time backwards and retraces every step home.",
+  "longDescription": "The double pendulum: simple physics that explodes into chaos. It dances forward unpredictably — then my RK4 integrator runs time backwards and retraces every step home. In this video I type the complete Python code step by step, then run it to reveal the full animation — no shortcuts, the whole file typed live. Grab the full code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "python",
+    "coding",
+    "animation",
+    "double pendulum",
+    "chaos theory",
+    "physics simulation",
+    "rk4",
+    "satisfying",
+    "python animation",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-020/thumbnail-final.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2027-01-11",
+  "duration": "03:10",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "double_pendulum.py",
+      "path": "assets/code/video/video-020/double_pendulum.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-020/double_pendulum.py"
+    }
+  ]
+}

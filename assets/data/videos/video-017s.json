@@ -1,0 +1,34 @@
+{
+  "id": "video-017s",
+  "title": "Circles Draw a Mystery ✏️ #shorts",
+  "description": "Rotating circles secretly draw this picture ✏️",
+  "longDescription": "Rotating circles secretly draw this picture ✏️ Grab the Short code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "shorts",
+    "python",
+    "coding",
+    "fourier",
+    "math art",
+    "satisfying animation",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-017/thumbnail-short.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2027-01-08",
+  "duration": "00:33",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "fourier-short.py",
+      "path": "assets/code/video/video-017/short/fourier-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-017/short/fourier-short.py"
+    }
+  ]
+}
