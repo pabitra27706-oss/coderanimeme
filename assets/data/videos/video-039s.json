@@ -1,0 +1,33 @@
+{
+  "id": "video-039s",
+  "title": "Living Clock in 27 Seconds 🕐 #shorts",
+  "description": "Living clock 🕐",
+  "longDescription": "Living clock 🕐 Grab the Short code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "shorts",
+    "python",
+    "coding",
+    "clock",
+    "satisfying animation",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-039/thumbnail-short.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2027-01-30",
+  "duration": "00:20",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "living-clock-short.py",
+      "path": "assets/code/video/video-039/short/living-clock-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-039/short/living-clock-short.py"
+    }
+  ]
+}

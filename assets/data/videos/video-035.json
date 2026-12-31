@@ -1,0 +1,37 @@
+{
+  "id": "video-035",
+  "title": "Self-Playing Tetris in Python 🧱 | Watch the Well Fill, Then Clear!",
+  "description": "Self-playing Tetris in Python: ten tetrominoes drop straight down (ghost landing preview included), stack into a perfect 4-row block, flash white and gold, then sweep away row by row. Cycle two plays the mirror image, so the run ends with an empty well. Frame 1200 loops seamlessly to frame 0.",
+  "longDescription": "Self-playing Tetris in Python: ten tetrominoes drop straight down (ghost landing preview included), stack into a perfect 4-row block, flash white and gold, then sweep away row by row. Cycle two plays the mirror image, so the run ends with an empty well. Frame 1200 loops seamlessly to frame 0. In this video I type the complete Python code step by step, then run it to reveal the full animation — no shortcuts, the whole file typed live. Grab the full code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "python",
+    "coding",
+    "animation",
+    "tetris",
+    "stacker",
+    "turtle graphics",
+    "python animation",
+    "satisfying",
+    "generative art",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-035/thumbnail-final.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2027-01-26",
+  "duration": "03:16",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "tetris_stacker.py",
+      "path": "assets/code/video/video-035/tetris_stacker.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-035/tetris_stacker.py"
+    }
+  ]
+}

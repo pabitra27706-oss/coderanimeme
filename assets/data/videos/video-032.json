@@ -1,0 +1,37 @@
+{
+  "id": "video-032",
+  "title": "Mandelbrot Deep Zoom in Python 🌀 | The Fractal Zoo, Live!",
+  "description": "The Mandelbrot set in Python: 110x84 escape-time dot field (z -> z^2 + c, max 90 iterations), a continuous gold band sweeping through three hundred twelve periods per run, and a probe riding the main cardioid edge with a fading trail. Frame 1200 loops seamlessly to frame 0.",
+  "longDescription": "The Mandelbrot set in Python: 110x84 escape-time dot field (z -> z^2 + c, max 90 iterations), a continuous gold band sweeping through three hundred twelve periods per run, and a probe riding the main cardioid edge with a fading trail. Frame 1200 loops seamlessly to frame 0. In this video I type the complete Python code step by step, then run it to reveal the full animation — no shortcuts, the whole file typed live. Grab the full code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "python",
+    "coding",
+    "animation",
+    "mandelbrot",
+    "fractal",
+    "turtle graphics",
+    "python animation",
+    "satisfying",
+    "generative art",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-032/thumbnail-final.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2027-01-23",
+  "duration": "02:19",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "mandelbrot.py",
+      "path": "assets/code/video/video-032/mandelbrot.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-032/mandelbrot.py"
+    }
+  ]
+}

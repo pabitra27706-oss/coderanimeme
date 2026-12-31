@@ -1,0 +1,33 @@
+{
+  "id": "video-031s",
+  "title": "Butterfly Loops Over the Meadow 🦋 #shorts",
+  "description": "Butterfly loops over the meadow 🦋",
+  "longDescription": "Butterfly loops over the meadow 🦋 Grab the Short code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "shorts",
+    "python",
+    "coding",
+    "butterfly",
+    "satisfying animation",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-031/thumbnail-short.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2027-01-22",
+  "duration": "00:21",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "butterfly-short.py",
+      "path": "assets/code/video/video-031/short/butterfly-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-031/short/butterfly-short.py"
+    }
+  ]
+}

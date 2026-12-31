@@ -1,0 +1,34 @@
+{
+  "id": "video-022s",
+  "title": "Will the Logo Ever Hit the Corner? 🔁 #shorts",
+  "description": "The bouncing logo changes colour at every hit 🔁",
+  "longDescription": "The bouncing logo changes colour at every hit 🔁 Grab the Short code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "shorts",
+    "python",
+    "coding",
+    "bouncing logo",
+    "screensaver",
+    "satisfying animation",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-022/thumbnail-short.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2027-01-13",
+  "duration": "00:29",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "bouncing-logo-short.py",
+      "path": "assets/code/video/video-022/short/bouncing-logo-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-022/short/bouncing-logo-short.py"
+    }
+  ]
+}

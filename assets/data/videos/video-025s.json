@@ -1,0 +1,34 @@
+{
+  "id": "video-025s",
+  "title": "Counting to 200 in Binary 🌈 #shorts",
+  "description": "Eight rainbow cards count to 200 in binary 🌈",
+  "longDescription": "Eight rainbow cards count to 200 in binary 🌈 Grab the Short code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "shorts",
+    "python",
+    "coding",
+    "binary counter",
+    "binary numbers",
+    "satisfying animation",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-025/thumbnail-short.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2027-01-16",
+  "duration": "00:29",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "binary-counter-short.py",
+      "path": "assets/code/video/video-025/short/binary-counter-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-025/short/binary-counter-short.py"
+    }
+  ]
+}

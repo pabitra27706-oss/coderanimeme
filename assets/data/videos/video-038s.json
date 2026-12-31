@@ -1,0 +1,33 @@
+{
+  "id": "video-038s",
+  "title": "Game of Life Rewind 🧬 #shorts",
+  "description": "Game of Life rewind 🧬",
+  "longDescription": "Game of Life rewind 🧬 Grab the Short code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "shorts",
+    "python",
+    "coding",
+    "game of life",
+    "satisfying animation",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-038/thumbnail-short.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2027-01-29",
+  "duration": "00:19",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "game-of-life-short.py",
+      "path": "assets/code/video/video-038/short/game-of-life-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-038/short/game-of-life-short.py"
+    }
+  ]
+}

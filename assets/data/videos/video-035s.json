@@ -1,0 +1,33 @@
+{
+  "id": "video-035s",
+  "title": "Tetris That Plays Itself 🧱 #shorts",
+  "description": "Tetris that plays itself 🧱",
+  "longDescription": "Tetris that plays itself 🧱 Grab the Short code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "shorts",
+    "python",
+    "coding",
+    "tetris",
+    "satisfying animation",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-035/thumbnail-short.jpg",
+  "youtubeUrl": null,
+  "youtubeId": null,
+  "datePublished": "2027-01-26",
+  "duration": "00:19",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "tetris-stacker-short.py",
+      "path": "assets/code/video/video-035/short/tetris-stacker-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-035/short/tetris-stacker-short.py"
+    }
+  ]
+}
