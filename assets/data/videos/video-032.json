@@ -1,8 +1,8 @@
 {
   "id": "video-032",
   "title": "Mandelbrot Deep Zoom in Python 🌀 | The Fractal Zoo, Live!",
-  "description": "The Mandelbrot set in Python: 110x84 escape-time dot field (z -> z^2 + c, max 90 iterations), a continuous gold band sweeping through three hundred twelve periods per run, and a probe riding the main cardioid edge with a fading trail. Frame 1200 loops seamlessly to frame 0.",
-  "longDescription": "The Mandelbrot set in Python: 110x84 escape-time dot field (z -> z^2 + c, max 90 iterations), a continuous gold band sweeping through three hundred twelve periods per run, and a probe riding the main cardioid edge with a fading trail. Frame 1200 loops seamlessly to frame 0. In this video I type the complete Python code step by step, then run it to reveal the full animation — no shortcuts, the whole file typed live. Grab the full code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "description": "The Mandelbrot set in Python: 110x84 escape-time dot field (z becomes z^2 + c, max 90 iterations), a continuous gold band sweeping through three hundred twelve periods per run, and a probe riding the main cardioid edge with a fading trail. Frame 1200 loops seamlessly to frame 0.",
+  "longDescription": "The Mandelbrot set in Python: 110x84 escape-time dot field (z becomes z^2 + c, max 90 iterations), a continuous gold band sweeping through three hundred twelve periods per run, and a probe riding the main cardioid edge with a fading trail. Frame 1200 loops seamlessly to frame 0. In this video I type the complete Python code step by step, then run it to reveal the full animation — no shortcuts, the whole file typed live. Grab the full code below, change the numbers, and make it yours. Code. Create. Grow.",
   "category": "tutorial",
   "tags": [
     "python",
