@@ -1,0 +1,35 @@
+{
+  "id": "video-011s",
+  "title": "A* vs Dijkstra Race to the Exit 🏁 #shorts",
+  "description": "A* vs Dijkstra race through the same maze — the smart algorithm wins! 🏁",
+  "longDescription": "A* vs Dijkstra race through the same maze — the smart algorithm wins! 🏁 Grab the Short code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "shorts",
+    "python",
+    "coding",
+    "a star",
+    "dijkstra",
+    "maze race",
+    "satisfying animation",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-011/thumbnail-short.jpg",
+  "youtubeUrl": "https://www.youtube.com/shorts/MclAj1c1fF0",
+  "youtubeId": "MclAj1c1fF0",
+  "datePublished": "2027-01-02",
+  "duration": "00:30",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "maze-race-short.py",
+      "path": "assets/code/video/video-011/short/maze-race-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-011/short/maze-race-short.py"
+    }
+  ]
+}

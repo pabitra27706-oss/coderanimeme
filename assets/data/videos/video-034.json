@@ -1,0 +1,37 @@
+{
+  "id": "video-034",
+  "title": "Domino Wave in Python 🀄 | Topple, Rest, Rise Again!",
+  "description": "A domino wave in Python: 13 rainbow-hued dominoes topple left to right with a gravity ease (u-squared), rest flat, then stand back up right to left - a seamless ping-pong loop. Bunting sways, dust motes drift, shadows stretch, and each landing pops a gold sparkle. Frame 1200 loops seamlessly to frame 0.",
+  "longDescription": "A domino wave in Python: 13 rainbow-hued dominoes topple left to right with a gravity ease (u-squared), rest flat, then stand back up right to left - a seamless ping-pong loop. Bunting sways, dust motes drift, shadows stretch, and each landing pops a gold sparkle. Frame 1200 loops seamlessly to frame 0. In this video I type the complete Python code step by step, then run it to reveal the full animation — no shortcuts, the whole file typed live. Grab the full code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "python",
+    "coding",
+    "animation",
+    "dominoes",
+    "wave",
+    "turtle graphics",
+    "python animation",
+    "satisfying",
+    "generative art",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-034/thumbnail-final.jpg",
+  "youtubeUrl": "https://www.youtube.com/watch?v=pKQo6I1E7xo",
+  "youtubeId": "pKQo6I1E7xo",
+  "datePublished": "2027-01-25",
+  "duration": "02:56",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "domino_wave.py",
+      "path": "assets/code/video/video-034/domino_wave.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-034/domino_wave.py"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "video-023s",
+  "title": "Four Sorts Race — Who Wins? 🏁 #shorts",
+  "description": "Four sorts race — quick sort wins in 140 operations 🏁",
+  "longDescription": "Four sorts race — quick sort wins in 140 operations 🏁 Grab the Short code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "shorts",
+    "python",
+    "coding",
+    "sorting algorithms",
+    "bubble sort",
+    "quick sort",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-023/thumbnail-short.jpg",
+  "youtubeUrl": "https://www.youtube.com/watch?v=di7y-UrJ4mM",
+  "youtubeId": "di7y-UrJ4mM",
+  "datePublished": "2027-01-14",
+  "duration": "00:27",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "sorting-race-short.py",
+      "path": "assets/code/video/video-023/short/sorting-race-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-023/short/sorting-race-short.py"
+    }
+  ]
+}

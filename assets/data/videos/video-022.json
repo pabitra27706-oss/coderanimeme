@@ -1,0 +1,37 @@
+{
+  "id": "video-022",
+  "title": "Bouncing Logo Screensaver in Python 🔁 | Will It Hit the Corner?",
+  "description": "The classic bouncing-logo screensaver, coded live in Python: a big CODE badge ricochets around the screen, changing colour at every wall hit, trailing ghost plates behind it, while the HITS counter climbs to fourteen. Will it ever hit the exact corner?",
+  "longDescription": "The classic bouncing-logo screensaver, coded live in Python: a big CODE badge ricochets around the screen, changing colour at every wall hit, trailing ghost plates behind it, while the HITS counter climbs to fourteen. Will it ever hit the exact corner? In this video I type the complete Python code step by step, then run it to reveal the full animation — no shortcuts, the whole file typed live. Grab the full code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "python",
+    "coding",
+    "animation",
+    "bouncing logo",
+    "screensaver",
+    "dvd logo",
+    "python animation",
+    "satisfying",
+    "generative art",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-022/thumbnail-final.jpg",
+  "youtubeUrl": "https://www.youtube.com/watch?v=wVyOaJ-rvB0",
+  "youtubeId": "wVyOaJ-rvB0",
+  "datePublished": "2027-01-13",
+  "duration": "03:34",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "bouncing_logo.py",
+      "path": "assets/code/video/video-022/bouncing_logo.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-022/bouncing_logo.py"
+    }
+  ]
+}

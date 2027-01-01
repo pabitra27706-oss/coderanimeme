@@ -1,0 +1,34 @@
+{
+  "id": "video-024s",
+  "title": "Squeeze... Whoosh! 🪼 Three Jellyfish #shorts",
+  "description": "Three jellyfish pulse and loop seamlessly 🪼",
+  "longDescription": "Three jellyfish pulse and loop seamlessly 🪼 Grab the Short code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "shorts",
+    "python",
+    "coding",
+    "jellyfish",
+    "turtle graphics",
+    "satisfying animation",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-024/thumbnail-short.jpg",
+  "youtubeUrl": "https://www.youtube.com/watch?v=Q9bF5W-3AcE",
+  "youtubeId": "Q9bF5W-3AcE",
+  "datePublished": "2027-01-15",
+  "duration": "00:27",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "jellyfish-short.py",
+      "path": "assets/code/video/video-024/short/jellyfish-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-024/short/jellyfish-short.py"
+    }
+  ]
+}

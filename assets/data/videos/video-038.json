@@ -1,0 +1,37 @@
+{
+  "id": "video-038",
+  "title": "Game of Life in Python 🧬 | Evolve, Then Rewind!",
+  "description": "Conway's Game of Life on a toroidal grid in Python: an R-pentomino, glider, blinker and block evolve forward 150 generations with age-coloured cells and a gold flash for newborns, then the stored history rewinds back to the exact seed - a seamless ping-pong loop where frame 1200 equals frame 0.",
+  "longDescription": "Conway's Game of Life on a toroidal grid in Python: an R-pentomino, glider, blinker and block evolve forward 150 generations with age-coloured cells and a gold flash for newborns, then the stored history rewinds back to the exact seed - a seamless ping-pong loop where frame 1200 equals frame 0. In this video I type the complete Python code step by step, then run it to reveal the full animation — no shortcuts, the whole file typed live. Grab the full code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "python",
+    "coding",
+    "animation",
+    "game of life",
+    "cellular automaton",
+    "turtle graphics",
+    "python animation",
+    "satisfying",
+    "generative art",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-038/thumbnail-final.jpg",
+  "youtubeUrl": "https://www.youtube.com/watch?v=kjF52BgMvHU",
+  "youtubeId": "kjF52BgMvHU",
+  "datePublished": "2027-01-29",
+  "duration": "02:04",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "game_of_life.py",
+      "path": "assets/code/video/video-038/game_of_life.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-038/game_of_life.py"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "video-037s",
+  "title": "Pixel Rocket Liftoff 🚀 #shorts",
+  "description": "Pixel rocket liftoff 🚀",
+  "longDescription": "Pixel rocket liftoff 🚀 Grab the Short code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "shorts",
+    "python",
+    "coding",
+    "rocket launch",
+    "satisfying animation",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-037/thumbnail-short.jpg",
+  "youtubeUrl": "https://www.youtube.com/watch?v=Otu5aIiOKjE",
+  "youtubeId": "Otu5aIiOKjE",
+  "datePublished": "2027-01-28",
+  "duration": "00:20",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "pixel-rocket-short.py",
+      "path": "assets/code/video/video-037/short/pixel-rocket-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-037/short/pixel-rocket-short.py"
+    }
+  ]
+}

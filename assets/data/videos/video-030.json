@@ -1,0 +1,37 @@
+{
+  "id": "video-030",
+  "title": "Prime Number Spiral in Python 🔢 | Primes Hide in the Spiral!",
+  "description": "The Ulam prime spiral in Python: numbers 1 to 1681 wind outward from the centre, primes light up gold, and diagonal streaks appear all by themselves. 263 primes found by the sieve, then a wipe erases the grid for a seamless restart.",
+  "longDescription": "The Ulam prime spiral in Python: numbers 1 to 1681 wind outward from the centre, primes light up gold, and diagonal streaks appear all by themselves. 263 primes found by the sieve, then a wipe erases the grid for a seamless restart. In this video I type the complete Python code step by step, then run it to reveal the full animation — no shortcuts, the whole file typed live. Grab the full code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "python",
+    "coding",
+    "animation",
+    "prime numbers",
+    "ulam spiral",
+    "turtle graphics",
+    "python animation",
+    "satisfying",
+    "generative art",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-030/thumbnail-final.jpg",
+  "youtubeUrl": "https://www.youtube.com/watch?v=_yAyQA8omck",
+  "youtubeId": "_yAyQA8omck",
+  "datePublished": "2027-01-21",
+  "duration": "02:59",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "prime_spiral.py",
+      "path": "assets/code/video/video-030/prime_spiral.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-030/prime_spiral.py"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "video-016",
+  "title": "Kaleidoscope Mirror Art in Python 🔮 | Endless Mirror Patterns",
+  "description": "Turn one small drawing into endless mirrored symmetry. This Python kaleidoscope folds every stroke into a living mandala of color and light.",
+  "longDescription": "Turn one small drawing into endless mirrored symmetry. This Python kaleidoscope folds every stroke into a living mandala of color and light. In this video I type the complete Python code step by step, then run it to reveal the full animation — no shortcuts, the whole file typed live. Grab the full code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "python",
+    "coding",
+    "animation",
+    "kaleidoscope",
+    "mirror art",
+    "generative art",
+    "mandala",
+    "python animation",
+    "satisfying",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-016/thumbnail-final.jpg",
+  "youtubeUrl": "https://www.youtube.com/watch?v=cENi4zjeLI0",
+  "youtubeId": "cENi4zjeLI0",
+  "datePublished": "2027-01-07",
+  "duration": "02:44",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "kaleidoscope.py",
+      "path": "assets/code/video/video-016/kaleidoscope.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-016/kaleidoscope.py"
+    }
+  ]
+}

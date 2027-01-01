@@ -1,0 +1,36 @@
+{
+  "id": "video-015",
+  "title": "Self-Playing Snake in Python 🐍 | It Finds Food by Itself!",
+  "description": "No keyboard, no player — this snake plans its own path, hunts its food and never crashes. I coded a self-playing snake AI in Python and it genuinely plays better than most humans.",
+  "longDescription": "No keyboard, no player — this snake plans its own path, hunts its food and never crashes. I coded a self-playing snake AI in Python and it genuinely plays better than most humans. In this video I type the complete Python code step by step, then run it to reveal the full animation — no shortcuts, the whole file typed live. Grab the full code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "python",
+    "coding",
+    "animation",
+    "snake game",
+    "ai game",
+    "self playing snake",
+    "python game",
+    "satisfying",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-015/thumbnail-final.jpg",
+  "youtubeUrl": "https://www.youtube.com/watch?v=Hj3SwLdWd7M",
+  "youtubeId": "Hj3SwLdWd7M",
+  "datePublished": "2027-01-06",
+  "duration": "03:34",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "snake.py",
+      "path": "assets/code/video/video-015/snake.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-015/snake.py"
+    }
+  ]
+}

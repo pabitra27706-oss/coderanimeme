@@ -1,0 +1,37 @@
+{
+  "id": "video-013",
+  "title": "Spirograph Star Mandala in Python ✨ | Celestial Spiro Art",
+  "description": "Rigid circles, impossible patterns. This celestial spiro mandala blooms petal by petal in Python — hypnotic geometry drawn one line at a time.",
+  "longDescription": "Rigid circles, impossible patterns. This celestial spiro mandala blooms petal by petal in Python — hypnotic geometry drawn one line at a time. In this video I type the complete Python code step by step, then run it to reveal the full animation — no shortcuts, the whole file typed live. Grab the full code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "python",
+    "coding",
+    "animation",
+    "spirograph",
+    "mandala",
+    "generative art",
+    "geometry art",
+    "python animation",
+    "satisfying",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-013/thumbnail-final.jpg",
+  "youtubeUrl": "https://www.youtube.com/watch?v=xhUgp6VBeg8",
+  "youtubeId": "xhUgp6VBeg8",
+  "datePublished": "2027-01-04",
+  "duration": "04:17",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "star_mandala.py",
+      "path": "assets/code/video/video-013/star_mandala.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-013/star_mandala.py"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "video-039",
+  "title": "Living Clock in Python 🕐 | The Hands Are Alive!",
+  "description": "A living analog clock in Python: the hour hand makes one turn while the minute hand laps it twelve times and a glowing comet laps the dial 36 times, every hand carrying a faint sine wobble. Gold bezel rings, a counter-rotating dot ring, a comet trail and a spinning centre star - twelve hours in 36 seconds, looping seamlessly.",
+  "longDescription": "A living analog clock in Python: the hour hand makes one turn while the minute hand laps it twelve times and a glowing comet laps the dial 36 times, every hand carrying a faint sine wobble. Gold bezel rings, a counter-rotating dot ring, a comet trail and a spinning centre star - twelve hours in 36 seconds, looping seamlessly. In this video I type the complete Python code step by step, then run it to reveal the full animation — no shortcuts, the whole file typed live. Grab the full code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "python",
+    "coding",
+    "animation",
+    "analog clock",
+    "living clock",
+    "turtle graphics",
+    "python animation",
+    "satisfying",
+    "generative art",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-039/thumbnail-final.jpg",
+  "youtubeUrl": "https://www.youtube.com/watch?v=bY01azWPyNk",
+  "youtubeId": "bY01azWPyNk",
+  "datePublished": "2027-01-30",
+  "duration": "02:39",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "living_clock.py",
+      "path": "assets/code/video/video-039/living_clock.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-039/living_clock.py"
+    }
+  ]
+}

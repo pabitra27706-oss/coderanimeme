@@ -13,6 +13,306 @@
   ],
   "videos": [
     {
+      "id": "video-040",
+      "file": "assets/data/videos/video-040.json",
+      "featured": true
+    },
+    {
+      "id": "video-040s",
+      "file": "assets/data/videos/video-040s.json",
+      "featured": false
+    },
+    {
+      "id": "video-039",
+      "file": "assets/data/videos/video-039.json",
+      "featured": true
+    },
+    {
+      "id": "video-039s",
+      "file": "assets/data/videos/video-039s.json",
+      "featured": false
+    },
+    {
+      "id": "video-038",
+      "file": "assets/data/videos/video-038.json",
+      "featured": true
+    },
+    {
+      "id": "video-038s",
+      "file": "assets/data/videos/video-038s.json",
+      "featured": false
+    },
+    {
+      "id": "video-037",
+      "file": "assets/data/videos/video-037.json",
+      "featured": true
+    },
+    {
+      "id": "video-037s",
+      "file": "assets/data/videos/video-037s.json",
+      "featured": false
+    },
+    {
+      "id": "video-036",
+      "file": "assets/data/videos/video-036.json",
+      "featured": true
+    },
+    {
+      "id": "video-036s",
+      "file": "assets/data/videos/video-036s.json",
+      "featured": false
+    },
+    {
+      "id": "video-035",
+      "file": "assets/data/videos/video-035.json",
+      "featured": true
+    },
+    {
+      "id": "video-035s",
+      "file": "assets/data/videos/video-035s.json",
+      "featured": false
+    },
+    {
+      "id": "video-034",
+      "file": "assets/data/videos/video-034.json",
+      "featured": true
+    },
+    {
+      "id": "video-034s",
+      "file": "assets/data/videos/video-034s.json",
+      "featured": false
+    },
+    {
+      "id": "video-033",
+      "file": "assets/data/videos/video-033.json",
+      "featured": true
+    },
+    {
+      "id": "video-033s",
+      "file": "assets/data/videos/video-033s.json",
+      "featured": false
+    },
+    {
+      "id": "video-032",
+      "file": "assets/data/videos/video-032.json",
+      "featured": true
+    },
+    {
+      "id": "video-032s",
+      "file": "assets/data/videos/video-032s.json",
+      "featured": false
+    },
+    {
+      "id": "video-031",
+      "file": "assets/data/videos/video-031.json",
+      "featured": true
+    },
+    {
+      "id": "video-031s",
+      "file": "assets/data/videos/video-031s.json",
+      "featured": false
+    },
+    {
+      "id": "video-030",
+      "file": "assets/data/videos/video-030.json",
+      "featured": true
+    },
+    {
+      "id": "video-030s",
+      "file": "assets/data/videos/video-030s.json",
+      "featured": false
+    },
+    {
+      "id": "video-029",
+      "file": "assets/data/videos/video-029.json",
+      "featured": true
+    },
+    {
+      "id": "video-029s",
+      "file": "assets/data/videos/video-029s.json",
+      "featured": false
+    },
+    {
+      "id": "video-028",
+      "file": "assets/data/videos/video-028.json",
+      "featured": true
+    },
+    {
+      "id": "video-028s",
+      "file": "assets/data/videos/video-028s.json",
+      "featured": false
+    },
+    {
+      "id": "video-027",
+      "file": "assets/data/videos/video-027.json",
+      "featured": true
+    },
+    {
+      "id": "video-027s",
+      "file": "assets/data/videos/video-027s.json",
+      "featured": false
+    },
+    {
+      "id": "video-026",
+      "file": "assets/data/videos/video-026.json",
+      "featured": true
+    },
+    {
+      "id": "video-026s",
+      "file": "assets/data/videos/video-026s.json",
+      "featured": false
+    },
+    {
+      "id": "video-025",
+      "file": "assets/data/videos/video-025.json",
+      "featured": true
+    },
+    {
+      "id": "video-025s",
+      "file": "assets/data/videos/video-025s.json",
+      "featured": false
+    },
+    {
+      "id": "video-024",
+      "file": "assets/data/videos/video-024.json",
+      "featured": true
+    },
+    {
+      "id": "video-024s",
+      "file": "assets/data/videos/video-024s.json",
+      "featured": false
+    },
+    {
+      "id": "video-023",
+      "file": "assets/data/videos/video-023.json",
+      "featured": true
+    },
+    {
+      "id": "video-023s",
+      "file": "assets/data/videos/video-023s.json",
+      "featured": false
+    },
+    {
+      "id": "video-022",
+      "file": "assets/data/videos/video-022.json",
+      "featured": true
+    },
+    {
+      "id": "video-022s",
+      "file": "assets/data/videos/video-022s.json",
+      "featured": false
+    },
+    {
+      "id": "video-021",
+      "file": "assets/data/videos/video-021.json",
+      "featured": true
+    },
+    {
+      "id": "video-021s",
+      "file": "assets/data/videos/video-021s.json",
+      "featured": false
+    },
+    {
+      "id": "video-020",
+      "file": "assets/data/videos/video-020.json",
+      "featured": true
+    },
+    {
+      "id": "video-020s",
+      "file": "assets/data/videos/video-020s.json",
+      "featured": false
+    },
+    {
+      "id": "video-019",
+      "file": "assets/data/videos/video-019.json",
+      "featured": true
+    },
+    {
+      "id": "video-019s",
+      "file": "assets/data/videos/video-019s.json",
+      "featured": false
+    },
+    {
+      "id": "video-018",
+      "file": "assets/data/videos/video-018.json",
+      "featured": true
+    },
+    {
+      "id": "video-018s",
+      "file": "assets/data/videos/video-018s.json",
+      "featured": false
+    },
+    {
+      "id": "video-017",
+      "file": "assets/data/videos/video-017.json",
+      "featured": true
+    },
+    {
+      "id": "video-017s",
+      "file": "assets/data/videos/video-017s.json",
+      "featured": false
+    },
+    {
+      "id": "video-016",
+      "file": "assets/data/videos/video-016.json",
+      "featured": true
+    },
+    {
+      "id": "video-016s",
+      "file": "assets/data/videos/video-016s.json",
+      "featured": false
+    },
+    {
+      "id": "video-015",
+      "file": "assets/data/videos/video-015.json",
+      "featured": true
+    },
+    {
+      "id": "video-015s",
+      "file": "assets/data/videos/video-015s.json",
+      "featured": false
+    },
+    {
+      "id": "video-014",
+      "file": "assets/data/videos/video-014.json",
+      "featured": true
+    },
+    {
+      "id": "video-014s",
+      "file": "assets/data/videos/video-014s.json",
+      "featured": false
+    },
+    {
+      "id": "video-013",
+      "file": "assets/data/videos/video-013.json",
+      "featured": true
+    },
+    {
+      "id": "video-013s",
+      "file": "assets/data/videos/video-013s.json",
+      "featured": false
+    },
+    {
+      "id": "video-012",
+      "file": "assets/data/videos/video-012.json",
+      "featured": true
+    },
+    {
+      "id": "video-012s",
+      "file": "assets/data/videos/video-012s.json",
+      "featured": false
+    },
+    {
+      "id": "video-011",
+      "file": "assets/data/videos/video-011.json",
+      "featured": true
+    },
+    {
+      "id": "video-011s",
+      "file": "assets/data/videos/video-011s.json",
+      "featured": false
+    },
+    {
       "id": "video-010",
       "file": "assets/data/videos/video-010.json",
       "featured": true

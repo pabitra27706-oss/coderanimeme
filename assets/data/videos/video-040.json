@@ -1,0 +1,37 @@
+{
+  "id": "video-040",
+  "title": "Fireflies Forest in Python ✨ | A Summer Night, Alive with Light!",
+  "description": "A firefly meadow at night in Python: 26 fireflies wander on double-sine paths with whole-cycle frequencies, pulse through three halo rings, and trail fading ghosts over layered hills, swaying grass, twinkling stars and a glowing crescent moon. Every wander, flash and twinkle loops seamlessly - frame 1200 equals frame 0.",
+  "longDescription": "A firefly meadow at night in Python: 26 fireflies wander on double-sine paths with whole-cycle frequencies, pulse through three halo rings, and trail fading ghosts over layered hills, swaying grass, twinkling stars and a glowing crescent moon. Every wander, flash and twinkle loops seamlessly - frame 1200 equals frame 0. In this video I type the complete Python code step by step, then run it to reveal the full animation — no shortcuts, the whole file typed live. Grab the full code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "python",
+    "coding",
+    "animation",
+    "fireflies",
+    "generative art",
+    "turtle graphics",
+    "python animation",
+    "satisfying",
+    "night meadow",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-040/thumbnail-final.jpg",
+  "youtubeUrl": "https://www.youtube.com/watch?v=90rNkNP0FZs",
+  "youtubeId": "90rNkNP0FZs",
+  "datePublished": "2027-01-31",
+  "duration": "02:37",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "fireflies.py",
+      "path": "assets/code/video/video-040/fireflies.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-040/fireflies.py"
+    }
+  ]
+}

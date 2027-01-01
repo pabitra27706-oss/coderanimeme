@@ -1,0 +1,37 @@
+{
+  "id": "video-017",
+  "title": "Fourier Mystery Drawing in Python ✏️ | Circles That Draw a Picture",
+  "description": "Rotating circles drawing a picture — that's Fourier series magic. Watch linked circles trace a mystery shape over and over until the drawing reveals itself.",
+  "longDescription": "Rotating circles drawing a picture — that's Fourier series magic. Watch linked circles trace a mystery shape over and over until the drawing reveals itself. In this video I type the complete Python code step by step, then run it to reveal the full animation — no shortcuts, the whole file typed live. Grab the full code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "python",
+    "coding",
+    "animation",
+    "fourier series",
+    "epicycles",
+    "math art",
+    "python animation",
+    "satisfying",
+    "generative art",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-017/thumbnail-final.jpg",
+  "youtubeUrl": "https://www.youtube.com/watch?v=L1ohsbuTQOc",
+  "youtubeId": "L1ohsbuTQOc",
+  "datePublished": "2027-01-08",
+  "duration": "03:37",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "fourier.py",
+      "path": "assets/code/video/video-017/fourier.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-017/fourier.py"
+    }
+  ]
+}

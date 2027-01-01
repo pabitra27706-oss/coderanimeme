@@ -1,0 +1,33 @@
+{
+  "id": "video-029s",
+  "title": "Eight Planets Orbit One Sun 🪐 #shorts",
+  "description": "Eight planets orbit one sun 🪐",
+  "longDescription": "Eight planets orbit one sun 🪐 Grab the Short code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "shorts",
+    "python",
+    "coding",
+    "solar system",
+    "satisfying animation",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-029/thumbnail-short.jpg",
+  "youtubeUrl": "https://www.youtube.com/watch?v=YFMg-uSWh5Y",
+  "youtubeId": "YFMg-uSWh5Y",
+  "datePublished": "2027-01-20",
+  "duration": "00:25",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "solar-system-short.py",
+      "path": "assets/code/video/video-029/short/solar-system-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-029/short/solar-system-short.py"
+    }
+  ]
+}

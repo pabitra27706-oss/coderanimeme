@@ -1,0 +1,33 @@
+{
+  "id": "video-033s",
+  "title": "Music You Can See 🎵 #shorts",
+  "description": "Music you can see 🎵",
+  "longDescription": "Music you can see 🎵 Grab the Short code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "shorts",
+    "python",
+    "coding",
+    "equalizer",
+    "satisfying animation",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-033/thumbnail-short.jpg",
+  "youtubeUrl": "https://www.youtube.com/watch?v=xudqeIck1L8",
+  "youtubeId": "xudqeIck1L8",
+  "datePublished": "2027-01-24",
+  "duration": "00:22",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "equalizer-short.py",
+      "path": "assets/code/video/video-033/short/equalizer-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-033/short/equalizer-short.py"
+    }
+  ]
+}

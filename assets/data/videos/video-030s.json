@@ -1,0 +1,33 @@
+{
+  "id": "video-030s",
+  "title": "Primes Hide in the Spiral 🔢 #shorts",
+  "description": "Primes hiding in a spiral 🔢",
+  "longDescription": "Primes hiding in a spiral 🔢 Grab the Short code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "shorts",
+    "python",
+    "coding",
+    "prime numbers",
+    "satisfying animation",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-030/thumbnail-short.jpg",
+  "youtubeUrl": "https://www.youtube.com/watch?v=Ry4Z1zYp8N4",
+  "youtubeId": "Ry4Z1zYp8N4",
+  "datePublished": "2027-01-21",
+  "duration": "00:26",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "prime-spiral-short.py",
+      "path": "assets/code/video/video-030/short/prime-spiral-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-030/short/prime-spiral-short.py"
+    }
+  ]
+}

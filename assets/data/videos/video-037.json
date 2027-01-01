@@ -1,0 +1,37 @@
+{
+  "id": "video-037",
+  "title": "Pixel Rocket Launch in Python 🚀 | Countdown, Liftoff, Starfield!",
+  "description": "A pixel-art rocket countdown and launch in Python: it ignites with a flickering pixel flame and billowing exhaust smoke, then climbs on an accelerating quadratic curve past parallax clouds and the moon into a darkening starfield, dissolving to black so frame 1200 loops seamlessly back to the pad at frame 0.",
+  "longDescription": "A pixel-art rocket countdown and launch in Python: it ignites with a flickering pixel flame and billowing exhaust smoke, then climbs on an accelerating quadratic curve past parallax clouds and the moon into a darkening starfield, dissolving to black so frame 1200 loops seamlessly back to the pad at frame 0. In this video I type the complete Python code step by step, then run it to reveal the full animation — no shortcuts, the whole file typed live. Grab the full code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "python",
+    "coding",
+    "animation",
+    "pixel art",
+    "rocket launch",
+    "turtle graphics",
+    "python animation",
+    "satisfying",
+    "generative art",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-037/thumbnail-final.jpg",
+  "youtubeUrl": "https://www.youtube.com/watch?v=kPY0M0DuOUo",
+  "youtubeId": "kPY0M0DuOUo",
+  "datePublished": "2027-01-28",
+  "duration": "03:48",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "pixel_rocket.py",
+      "path": "assets/code/video/video-037/pixel_rocket.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-037/pixel_rocket.py"
+    }
+  ]
+}

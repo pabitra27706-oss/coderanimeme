@@ -1,0 +1,33 @@
+{
+  "id": "video-032s",
+  "title": "Mandelbrot in Nine Thousand Dots 🌀 #shorts",
+  "description": "Mandelbrot in nine thousand dots 🌀",
+  "longDescription": "Mandelbrot in nine thousand dots 🌀 Grab the Short code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "shorts",
+    "python",
+    "coding",
+    "mandelbrot",
+    "satisfying animation",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-032/thumbnail-short.jpg",
+  "youtubeUrl": "https://www.youtube.com/watch?v=dG1OuLvL3O0",
+  "youtubeId": "dG1OuLvL3O0",
+  "datePublished": "2027-01-23",
+  "duration": "00:24",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "mandelbrot-short.py",
+      "path": "assets/code/video/video-032/short/mandelbrot-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-032/short/mandelbrot-short.py"
+    }
+  ]
+}

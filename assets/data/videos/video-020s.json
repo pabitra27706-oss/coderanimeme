@@ -1,0 +1,34 @@
+{
+  "id": "video-020s",
+  "title": "Chaotic Double Pendulum Dance 🌀 #shorts",
+  "description": "Chaos pendulum… then time runs backwards 🌀",
+  "longDescription": "Chaos pendulum… then time runs backwards 🌀 Grab the Short code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "shorts",
+    "python",
+    "coding",
+    "double pendulum",
+    "chaos",
+    "satisfying animation",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-020/thumbnail-short.jpg",
+  "youtubeUrl": "https://www.youtube.com/shorts/wfuE_9JfWDA",
+  "youtubeId": "wfuE_9JfWDA",
+  "datePublished": "2027-01-11",
+  "duration": "00:33",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "double-pendulum-short.py",
+      "path": "assets/code/video/video-020/short/double-pendulum-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-020/short/double-pendulum-short.py"
+    }
+  ]
+}

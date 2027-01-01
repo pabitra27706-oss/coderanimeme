@@ -1,0 +1,34 @@
+{
+  "id": "video-019s",
+  "title": "One Ant Builds Infinity 🐜 #shorts",
+  "description": "Two rules. One ant. Infinite pattern 🐜",
+  "longDescription": "Two rules. One ant. Infinite pattern 🐜 Grab the Short code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "shorts",
+    "python",
+    "coding",
+    "langtons ant",
+    "automaton",
+    "satisfying animation",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-019/thumbnail-short.jpg",
+  "youtubeUrl": "https://www.youtube.com/shorts/80ecobkyWzg",
+  "youtubeId": "80ecobkyWzg",
+  "datePublished": "2027-01-10",
+  "duration": "00:33",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "langtons-ant-short.py",
+      "path": "assets/code/video/video-019/short/langtons-ant-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-019/short/langtons-ant-short.py"
+    }
+  ]
+}

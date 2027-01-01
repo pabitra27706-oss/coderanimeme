@@ -1,0 +1,37 @@
+{
+  "id": "video-036",
+  "title": "Rotating Snakes Illusion in Python 🐍 | The Rings Crawl on Their Own!",
+  "description": "The Rotating Snakes peripheral-drift illusion in Python: six rings of asymmetric ink/blue-grey/white/pale sub-arcs (0.40/0.18/0.16/0.26) seem to crawl in peripheral vision, while each ring also really rotates (integer alternating turns) - follow the red marker wedge. A gold star counter-rotates at the centre. Frame 1200 loops seamlessly to frame 0.",
+  "longDescription": "The Rotating Snakes peripheral-drift illusion in Python: six rings of asymmetric ink/blue-grey/white/pale sub-arcs (0.40/0.18/0.16/0.26) seem to crawl in peripheral vision, while each ring also really rotates (integer alternating turns) - follow the red marker wedge. A gold star counter-rotates at the centre. Frame 1200 loops seamlessly to frame 0. In this video I type the complete Python code step by step, then run it to reveal the full animation — no shortcuts, the whole file typed live. Grab the full code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "python",
+    "coding",
+    "animation",
+    "optical illusion",
+    "rotating snakes",
+    "turtle graphics",
+    "python animation",
+    "satisfying",
+    "generative art",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-036/thumbnail-final.jpg",
+  "youtubeUrl": "https://www.youtube.com/watch?v=r1Odd9YwWU4",
+  "youtubeId": "r1Odd9YwWU4",
+  "datePublished": "2027-01-27",
+  "duration": "01:53",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "rotating_snakes.py",
+      "path": "assets/code/video/video-036/rotating_snakes.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-036/rotating_snakes.py"
+    }
+  ]
+}

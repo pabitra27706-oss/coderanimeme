@@ -1,0 +1,37 @@
+{
+  "id": "video-029",
+  "title": "Solar System Orbits in Python 🪐 | Eight Planets, One Sun!",
+  "description": "The sun and eight planets in Python: elliptical orbits with Kepler-ordered speeds (Mercury 30 laps, Neptune 1), an asteroid belt, 130 twinkling stars, rotating sun rays, Saturn's ring, and Earth's moon lapping 42 times a run. Frame 1200 loops seamlessly to frame 0.",
+  "longDescription": "The sun and eight planets in Python: elliptical orbits with Kepler-ordered speeds (Mercury 30 laps, Neptune 1), an asteroid belt, 130 twinkling stars, rotating sun rays, Saturn's ring, and Earth's moon lapping 42 times a run. Frame 1200 loops seamlessly to frame 0. In this video I type the complete Python code step by step, then run it to reveal the full animation — no shortcuts, the whole file typed live. Grab the full code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "tutorial",
+  "tags": [
+    "python",
+    "coding",
+    "animation",
+    "solar system",
+    "planets",
+    "turtle graphics",
+    "python animation",
+    "satisfying",
+    "generative art",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-029/thumbnail-final.jpg",
+  "youtubeUrl": "https://www.youtube.com/watch?v=cmAXevx6ztY",
+  "youtubeId": "cmAXevx6ztY",
+  "datePublished": "2027-01-20",
+  "duration": "02:53",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "solar_system.py",
+      "path": "assets/code/video/video-029/solar_system.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-029/solar_system.py"
+    }
+  ]
+}

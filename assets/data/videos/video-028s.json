@@ -1,0 +1,33 @@
+{
+  "id": "video-028s",
+  "title": "Fractal Lightning Strikes ⚡ #shorts",
+  "description": "Fractal lightning strikes the hills ⚡",
+  "longDescription": "Fractal lightning strikes the hills ⚡ Grab the Short code below, change the numbers, and make it yours. Code. Create. Grow.",
+  "category": "short",
+  "tags": [
+    "shorts",
+    "python",
+    "coding",
+    "lightning",
+    "satisfying animation",
+    "coderanimeme"
+  ],
+  "thumbnail": "assets/images/videos/video-028/thumbnail-short.jpg",
+  "youtubeUrl": "https://www.youtube.com/watch?v=z7Cd3WGRdzw",
+  "youtubeId": "z7Cd3WGRdzw",
+  "datePublished": "2027-01-19",
+  "duration": "00:27",
+  "relatedProject": null,
+  "sourceRepo": "https://github.com/pabitra27706-oss/coderanimeme",
+  "hasLiveLink": false,
+  "liveLink": null,
+  "folderLink": null,
+  "files": [
+    {
+      "name": "lightning-short.py",
+      "path": "assets/code/video/video-028/short/lightning-short.py",
+      "language": "python",
+      "directLink": "https://raw.githubusercontent.com/pabitra27706-oss/coderanimeme/main/assets/code/video/video-028/short/lightning-short.py"
+    }
+  ]
+}
